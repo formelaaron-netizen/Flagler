@@ -1,6 +1,8 @@
 import { h, svg, card, badge, demoBadge, note, link, ext, setSelected, getSelected, getCompare, setCompare } from '../ui.js';
 import { derive, score, fmt, num, validLink, eff, isDemoNode, pathOf, indexDb, series, FACTOR_LABELS, MISSING_TEXT, WEIGHTS, THRESH } from '../model.js';
 import { conclusion } from './pulpit.js';
+import { getMarketStats } from '../api.js';
+import { statsCard, techCard, parentHint } from './stats_blocks.js';
 
 const open = { how: false, tab: 'przeglad' };
 
@@ -63,6 +65,8 @@ export async function render({ db, arg, rerender }) {
   const path = pathOf(db, id, byId);
   const profiled = db.nodes.filter((x) => x.p);
   const demo = isDemoNode(n);
+  let stats = null, statsErr = null;
+  try { stats = await getMarketStats(id); } catch (e) { statsErr = e; }
 
   const sel = h('select', { 'aria-label': 'Wybierz rynek', onChange: (e) => { location.hash = '#/rynek/' + encodeURIComponent(e.target.value); } },
     profiled.concat(n.p ? [] : [n]).map((x) => h('option', Object.assign({ value: x.id }, x.id === id ? { selected: 'selected' } : {}), x.name)));
@@ -125,5 +129,7 @@ export async function render({ db, arg, rerender }) {
     h('div', { class: 'row' }, h('h1', { style: 'margin:0' }, n.name), demo ? demoBadge() : null),
     h('p', { class: 'muted' }, 'Rynek polski · PKD ' + n.code + ' '), h('label', { class: 'f', style: 'max-width:340px;margin-bottom:12px' }, 'Zmień rynek', sel),
     demo ? note('warn', 'Dane tego profilu są w większości demonstracyjne (źródła oznaczone „demo”). Nie traktuj ich jako faktów.') : null,
-    verdict, kpis, altBar, card('Wartość rynku w czasie', chart(d)), attr, structure, leaders, realCard(n), chain, hyp, kidsCard, steps);
+    verdict, kpis, altBar, card('Wartość rynku w czasie', chart(d)), attr, structure, leaders, realCard(n),
+    stats ? [statsCard(stats, parentHint(db, n, byId)), techCard(stats)] : card('Wskaźniki rynku (Polska, PLN)', note('warn', 'Nie udało się wczytać wskaźników rynku: ' + (statsErr && statsErr.message ? statsErr.message : 'błąd serwera') + '. Reszta profilu działa.')),
+    chain, hyp, kidsCard, steps);
 }

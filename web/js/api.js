@@ -17,3 +17,11 @@ export const getSegment = (id) => req('/api/segments/' + encodeURIComponent(id))
 export const getHealth = () => req('/api/health');
 export const getMe = () => req('/api/auth/me').catch(() => null);
 export const postWaitlist = (payload) => req('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+// Wskaźniki rynku (GUS/Eurostat, PLN) i technologie w branży.
+const cache = {};
+function cached(key, path) {
+  if (!cache[key]) cache[key] = req(path).catch((e) => { delete cache[key]; throw e; });
+  return cache[key];
+}
+export const getMarketStats = (id) => cached('s:' + id, '/api/market-stats/' + encodeURIComponent(id));
+export const getMarketList = (level) => cached('l:' + level, '/api/market-stats?level=' + encodeURIComponent(level) + '&sort=turnover_pln');

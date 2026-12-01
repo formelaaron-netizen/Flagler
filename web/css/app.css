@@ -80,3 +80,8 @@ svg text { font-family: inherit; }
 .hyp .badge { margin-left: 4px; }
 textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 input[type=text], input[type=url] { font: inherit; padding: 8px 10px; border: 1px solid #b9c1ce; border-radius: 10px; background: #fff; min-width: 0; }
+.kpi svg { display: block; margin-top: 6px; }
+th[aria-sort] button::after { content: ''; }
+th[aria-sort="descending"] button::after { content: ' ↓'; }
+th[aria-sort="ascending"] button::after { content: ' ↑'; }
+td sup { color: #1a43bd; }
