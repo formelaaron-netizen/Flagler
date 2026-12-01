@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Flagler: Market Intelligence Platform</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#ffffff;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+a{color:#1f4fd8}a:hover{color:#16389c}
+button,input,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1f4fd8;outline-offset:2px}
+.dark a:focus-visible,.dark button:focus-visible{outline-color:#ffffff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.card{background:#ffffff;border:1px solid #e1e5ec;border-radius:14px}
+.b{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;line-height:1.4}
+.b-ok{background:#dff3e8;color:#0b6b41}
+.b-ai{background:#fcefd0;color:#7a4d00}
+.b-est{background:#e9e6fb;color:#4338a0}
+.b-fc{background:#d9eff4;color:#0a5f73}
+.b-demo{background:#f8e1e1;color:#8a2a2a}
+.b-own{background:#e8eeff;color:#1a43bd}
+.b-part{background:#e0f2f1;color:#0b5a57}
+.b-soon{background:#eceef2;color:#3a424f}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:#1f4fd8;color:#ffffff;text-decoration:none;font-size:16px;font-weight:600;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:#16389c;color:#ffffff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid #1f4fd8;color:#1a43bd;background:#ffffff;text-decoration:none;font-size:15px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1a43bd;margin-bottom:12px}
+.h2{margin:0 0 16px;font-size:34px;line-height:1.2;letter-spacing:-0.02em;font-weight:700}
+.lead{margin:0 0 32px;font-size:17px;line-height:1.65;color:#3a424f;max-width:760px}
+.p{margin:0;font-size:15px;line-height:1.65;color:#3a424f}
+.sec{padding:80px 0}
+.mini{background:#ffffff;border:1px solid #e1e5ec;border-radius:16px;padding:16px}
+.scroll{overflow-x:auto}
+.row{display:grid;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid #edf0f5;font-size:14px}
+.th{font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+.tour{display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:64px}
+.tour .txt{flex:1 1 380px;min-width:0}
+.tour .vis{flex:1.2 1 460px;min-width:0}
+.tour h3{margin:0 0 12px;font-size:24px;line-height:1.25;letter-spacing:-0.01em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.navl{color:#d9e2f5;text-decoration:none;padding:12px 10px;font-size:14px}
+.navl:hover{color:#ffffff}
+.ul{list-style:none;margin:0;padding:0}
+.li{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid #edf0f5;font-size:15px;line-height:1.5;color:#3a424f}
+.li .b{flex:none;margin-top:1px}
+.mut{font-size:13px;line-height:1.5;color:#566170}
+.cap{font-size:12px;line-height:1.5;color:#566170;margin-top:8px}
+.chip{display:inline-block;font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #c9ced6;background:#ffffff;color:#3a424f}
+.chip-on{background:#e8eeff;border-color:#1f4fd8;color:#1a43bd;font-weight:600}
+.bar{height:6px;border-radius:3px;background:#e6e9ef}
+.bar i{display:block;height:6px;border-radius:3px;background:#1f4fd8}
+</style>
+</helmet>
+<div style="min-height:5300px;background:#ffffff">
+
+  <div style="background:#fdf3dc;color:#3a2f10;font-size:13px;line-height:1.5;padding:10px 24px;text-align:center">Makieta strony: formularz nie jest podłączony i nie wysyła danych. Znaczniki w nawiasach kwadratowych to brakujące informacje do uzupełnienia.</div>
+
+  <!-- HERO -->
+  <header class="dark" style="background:#0f1a2e;color:#ffffff">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:20px 0">
+        <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff;min-height:44px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;letter-spacing:-0.02em">Flagler</span></a>
+        <nav aria-label="Sekcje strony" style="display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center">
+          <a class="navl" href="#filary">Filary i możliwości</a>
+          <a class="navl" href="LandingApp2.dc.html">Ekrany</a>
+          <a class="navl" href="LandingApp2.dc.html">Dlaczego i dane</a>
+          <a class="navl" href="LandingApp3.dc.html">Cennik</a>
+          <a class="navl" href="LandingApp3.dc.html">FAQ</a>
+          <a href="LandingApp3.dc.html" style="color:#ffffff;text-decoration:none;padding:12px 16px;border:1px solid #5b86f0;border-radius:10px;font-weight:600;font-size:14px">Wczesny dostęp</a>
+        </nav>
+      </div>
+
+      <div id="top" style="padding:48px 0 32px;max-width:820px">
+        <div style="font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7da2ff;margin-bottom:14px">Your market. Your advantage.</div>
+        <h1 style="margin:0 0 20px;font-size:48px;line-height:1.1;letter-spacing:-0.03em;font-weight:700">Poznaj swój rynek, zrozum jego ekonomikę i dostrzeż nowe możliwości.</h1>
+        <p style="margin:0 0 28px;font-size:18px;line-height:1.6;color:#d9e2f5">Flagler to platforma Market Intelligence, która pomaga przedsiębiorcom analizować rynki, rozumieć ich ekonomikę, monitorować konkurencję i identyfikować możliwości biznesowe. Łączy ustrukturyzowane dane gospodarcze, wyspecjalizowany research AI i narzędzia wspierające decyzje strategiczne.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <a class="btn" href="LandingApp3.dc.html">Dołącz do listy oczekujących na wczesny dostęp</a>
+          <a href="#filary" style="display:inline-flex;align-items:center;min-height:48px;padding:0 12px;color:#ffffff;font-size:16px;font-weight:500">Zobacz, co jest, a co w przygotowaniu</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT VISUAL: Profil rynku -->
+      <div style="padding-bottom:72px">
+        <div class="scroll" style="border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.35)">
+          <div style="min-width:760px;display:flex;background:#f3f5f9;color:#14181f;border-radius:16px;overflow:hidden">
+            <div style="flex:0 0 176px;background:#0f1a2e;color:#c9d3e6;padding:16px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;border-right:1px solid #22304d">
+              <div style="display:flex;align-items:center;gap:8px;padding:2px 8px 12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:16px;color:#ffffff">Flagler</span></div>
+              <span style="padding:8px 10px;font-size:13px">Mapa rynków</span>
+              <span style="padding:8px 10px;font-size:13px;background:#1f4fd8;color:#ffffff;border-radius:8px;font-weight:600">Profil rynku</span>
+              <span style="padding:8px 10px;font-size:13px">Profil firmy</span>
+              <span style="padding:8px 10px;font-size:13px">Porównanie</span>
+              <span style="padding:8px 10px;font-size:13px">Okazje</span>
+              <span style="padding:8px 10px;font-size:13px">Źródła</span>
+              <span style="padding:8px 10px;font-size:13px">Wprowadzanie danych</span>
+              <span style="padding:8px 10px;font-size:13px">Nauka</span>
+            </div>
+            <div style="flex:1;min-width:0;padding:18px 20px">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Działalność weterynaryjna (PL)</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:flex;gap:18px;border-bottom:1px solid #dde2ea;margin-bottom:14px;font-size:13px;color:#3a424f"><span style="padding:6px 2px;font-weight:600;color:#1a43bd;border-bottom:3px solid #1f4fd8">Przegląd</span><span style="padding:6px 2px">Wielkość i wzrost</span><span style="padding:6px 2px">Liderzy</span><span style="padding:6px 2px">Łańcuch wartości</span><span style="padding:6px 2px">Źródła</span></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+                <div class="card" style="padding:12px"><div style="font-size:12px;color:#566170">Wartość rynku 2025</div><div style="font-size:20px;font-weight:700;margin:2px 0 6px">8,4 mld zł</div><span class="b b-est">Szacunek</span></div>
+                <div class="card" style="padding:12px"><div style="font-size:12px;color:#566170">Wzrost 2020–25</div><div style="font-size:20px;font-weight:700;margin:2px 0 6px">+7,2%</div><span class="b b-own">Obliczone</span></div>
+                <div class="card" style="padding:12px"><div style="font-size:12px;color:#566170">Marża EBITDA</div><div style="font-size:20px;font-weight:700;margin:2px 0 6px">18%</div><span class="b b-ai">AI · niezweryfikowane</span></div>
+                <div class="card" style="padding:12px"><div style="font-size:12px;color:#566170">Koncentracja (CR5)</div><div style="font-size:20px;font-weight:700;margin:2px 0 6px">14,9%</div><span class="b b-ai">AI · niezweryfikowane</span></div>
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div class="card" style="flex:1.3 1 300px;padding:14px">
+                  <div style="font-size:14px;font-weight:600;margin-bottom:8px">Wielkość rynku i prognoza (mld zł)</div>
+                  <div style="display:flex;align-items:flex-end;gap:5px;height:140px;border-bottom:1px solid #dde2ea">
+                    <div style="flex:1;height:67px;background:#1f4fd8;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:72px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:77px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:83px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:88px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:95px;background:#1f4fd8;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:101px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:107px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:114px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:122px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:130px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;color:#566170;padding-top:4px"><span>2020</span><span>2025</span><span>2030</span></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:#3a424f">
+                    <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:12px;height:12px;background:#1f4fd8;display:inline-block;border-radius:2px"></span>Dane</span>
+                    <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#9db6f5 0 3px,#d3dffc 3px 6px);display:inline-block;border-radius:2px"></span>Interpolacja</span>
+                    <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:12px;height:12px;background:#e3ebff;border:1px dashed #5b86f0;display:inline-block;box-sizing:border-box;border-radius:2px"></span>Prognoza</span>
+                  </div>
+                </div>
+                <div class="card" style="flex:1 1 260px;padding:14px">
+                  <div style="font-size:14px;font-weight:600;margin-bottom:8px">Liderzy</div>
+                  <div style="display:grid;grid-template-columns:minmax(0,1.5fr) 1fr;gap:6px 10px;font-size:13px;align-items:center">
+                    <span style="font-weight:600">VetGroup (demo)</span><span>500 mln zł</span>
+                    <span style="font-weight:600">ZooMed Kliniki (demo)</span><span>310 mln zł</span>
+                    <span style="font-weight:600">VetNova Sieć (demo)</span><span>190 mln zł</span>
+                    <span style="font-weight:600">Centrum Zwierzak (demo)</span><span>130 mln zł</span>
+                    <span style="font-weight:600">PetCare Polska (demo)</span><span>120 mln zł</span>
+                  </div>
+                  <div style="margin-top:10px"><span class="b b-ai">Struktura: rozdrobniona</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#b8c4dc;margin-top:8px">Miniatura ekranu Profil rynku. Dane demonstracyjne.</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- WIDEO DEMO -->
+  <section id="demo" class="sec" style="background:#f3f5f9">
+    <div class="wrap">
+      <div class="eyebrow">Demo</div>
+      <h2 class="h2" style="max-width:760px">Zobacz Flaglera w działaniu</h2>
+      <p class="lead">Krótkie wideo pokaże ścieżkę od mapy rynków do tabeli danych w około 90 sekund. Wideo jest w przygotowaniu, poniżej widzisz kadr i scenariusz.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+        <div style="flex:1.5 1 480px;min-width:0">
+          <div style="position:relative;aspect-ratio:16/9;background:#0f1a2e;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(15,26,46,.25)">
+            <!-- plakat: kadr aplikacji -->
+            <div style="position:absolute;inset:0;display:flex;background:#f3f5f9;color:#14181f">
+              <div style="flex:0 0 22%;background:#0f1a2e;color:#c9d3e6;padding:12px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;font-size:12px;overflow:hidden">
+                <div style="display:flex;align-items:center;gap:6px;padding:0 6px 8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;color:#ffffff;font-size:13px">Flagler</span></div>
+                <span style="padding:6px 8px;background:#1f4fd8;color:#ffffff;border-radius:6px;font-weight:600">Mapa rynków</span>
+                <span style="padding:6px 8px">Profil rynku</span>
+                <span style="padding:6px 8px">Porównanie</span>
+                <span style="padding:6px 8px">Źródła</span>
+              </div>
+              <div style="flex:1;min-width:0;padding:12px 14px;box-sizing:border-box;overflow:hidden">
+                <div style="font-size:15px;font-weight:700;margin-bottom:8px">Mapa rynków</div>
+                <div style="display:flex;gap:8px;margin-bottom:8px"><div style="flex:1;background:#ffffff;border:1px solid #e1e5ec;border-radius:8px;padding:8px;font-size:12px"><div style="color:#566170">Sekcje z profilem</div><b style="font-size:16px">3 z 18</b></div><div style="flex:1;background:#ffffff;border:1px solid #e1e5ec;border-radius:8px;padding:8px;font-size:12px"><div style="color:#566170">Gotowe profile</div><b style="font-size:16px">3</b></div></div>
+                <div style="background:#ffffff;border:1px solid #e1e5ec;border-radius:8px;overflow:hidden;font-size:12px">
+                  <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px;padding:6px 8px;color:#566170;font-weight:600"><span>Pozycja</span><span>Wartość</span><span>CAGR</span></div>
+                  <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px;padding:6px 8px;border-top:1px solid #edf0f5"><span>75 Weterynaria</span><span>8,4 mld zł</span><span>+7,2%</span></div>
+                  <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px;padding:6px 8px;border-top:1px solid #edf0f5"><span>93.13.Z Fitness</span><span>5,1 mld zł</span><span>+4,1%</span></div>
+                </div>
+              </div>
+            </div>
+            <div style="position:absolute;inset:0;background:rgba(15,26,46,.45)"></div>
+            <sc-if value="{{notPlayed}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{onPlay}}" aria-label="Odtwórz demo wideo (wideo jest w przygotowaniu)" style="position:absolute;left:50%;top:50%;margin:-42px 0 0 -42px;width:84px;height:84px;border-radius:50%;background:#1f4fd8;border:3px solid #ffffff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#ffffff"/></svg></button>
+              <div style="position:absolute;left:16px;bottom:14px;right:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#ffffff;font-size:13px"><span>Flagler w 90 sekund</span><span>1:30</span></div>
+            </sc-if>
+            <sc-if value="{{played}}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="position:absolute;inset:0;background:rgba(15,26,46,.94);color:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center">
+                <div style="font-size:20px;font-weight:700;max-width:420px;line-height:1.3">Demo wideo jest w przygotowaniu. Zostaw e-mail, powiadomimy Cię.</div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+                  <a class="btn" href="LandingApp3.dc.html">Przejdź do formularza</a>
+                  <button type="button" onClick="{{onClose}}" style="min-height:48px;padding:0 20px;border-radius:12px;border:1px solid #5b86f0;background:transparent;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer">Zamknij</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <div class="cap">Kadr z makiety aplikacji. Dane demonstracyjne. [DO UZUPEŁNIENIA: plik wideo]</div>
+        </div>
+        <div style="flex:1 1 340px;min-width:0">
+          <h3 style="margin:0 0 6px;font-size:20px">Scenariusz demo, około 90 sekund</h3>
+          <p class="mut" style="margin:0 0 10px">Planowane sceny. Wideo jeszcze nie istnieje.</p>
+          <ol class="ul">
+            <li class="li"><span><b>0:00</b> Hasło i mapa rynków</span><span class="b b-soon">Scena 1</span></li>
+            <li class="li"><span><b>0:15</b> Filtry grup i wartości</span><span class="b b-soon">Scena 2</span></li>
+            <li class="li"><span><b>0:30</b> Profil rynku i wnioski z etykietami</span><span class="b b-soon">Scena 3</span></li>
+            <li class="li"><span><b>0:50</b> Liderzy i struktura liczona z danych</span><span class="b b-soon">Scena 4</span></li>
+            <li class="li"><span><b>1:10</b> Porównanie według własnych kryteriów</span><span class="b b-soon">Scena 5</span></li>
+            <li class="li"><span><b>1:25</b> Tabela danych i źródła</span><span class="b b-soon">Scena 6</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRZY FILARY -->
+  <section id="filary" class="sec" style="background:#ffffff">
+    <div class="wrap">
+      <div class="eyebrow">Discover. Analyze. Monitor.</div>
+      <h2 class="h2" style="max-width:780px">Discover markets. Understand economics. Monitor change.</h2>
+      <p class="lead">Przy każdej pozycji widać, czy istnieje już jako ekran makiety, czy jest w przygotowaniu. Filar Monitor jest w całości w przygotowaniu.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px">
+        <div class="card" style="padding:24px">
+          <h3 style="margin:0 0 4px;font-size:22px">Discover</h3>
+          <p class="mut" style="margin:0 0 12px">Eksploruj rynki i szukaj możliwości.</p>
+          <ul class="ul">
+            <li class="li"><span>Branże, segmenty i nisze: mapa rynków oparta na PKD</span><span class="b b-own">W makiecie</span></li>
+            <li class="li"><span>Rosnące kategorie produktowe</span><span class="b b-soon">W przygotowaniu</span></li>
+            <li class="li"><span>Możliwości biznesowe: ocena atrakcyjności okazji</span><span class="b b-own">W makiecie</span></li>
+          </ul>
+        </div>
+        <div class="card" style="padding:24px">
+          <h3 style="margin:0 0 4px;font-size:22px">Analyze</h3>
+          <p class="mut" style="margin:0 0 12px">Zrozum wielkość, strukturę i ekonomikę rynku.</p>
+          <ul class="ul">
+            <li class="li"><span>Wielkość, wzrost i struktura rynków</span><span class="b b-own">W makiecie</span></li>
+            <li class="li"><span>Przedsiębiorstwa, konkurencja i modele biznesowe: profil firmy i lista liderów</span><span class="b b-own">W makiecie</span></li>
+            <li class="li"><span>Marże, łańcuchy wartości i atrakcyjność rynku</span><span class="b b-own">W makiecie</span></li>
+            <li class="li"><span>Porównanie rynków obok siebie</span><span class="b b-own">W makiecie</span></li>
+            <li class="li"><span>Ranking według własnych kryteriów i wag</span><span class="b b-own">W makiecie</span></li>
+            <li class="li"><span>Wyspecjalizowane narzędzia AI</span><span class="b b-soon">W przygotowaniu</span></li>
+          </ul>
+        </div>
+        <div class="card" style="padding:24px">
+          <h3 style="margin:0 0 4px;font-size:22px">Monitor</h3>
+          <p class="mut" style="margin:0 0 12px">Obserwuj zmiany po stronie konkurencji i rynku.</p>
+          <ul class="ul">
+            <li class="li"><span>Konkurencja</span><span class="b b-soon">W przygotowaniu</span></li>
+            <li class="li"><span>Zmiany technologiczne i regulacyjne</span><span class="b b-soon">W przygotowaniu</span></li>
+            <li class="li"><span>Trendy i sygnały rynkowe</span><span class="b b-soon">W przygotowaniu</span></li>
+            <li class="li"><span>Cykliczne aktualizacje branży</span><span class="b b-soon">W przygotowaniu</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="mut" style="margin:0;max-width:760px">W makiecie: istnieje jako ekran w makiecie aplikacji. W przygotowaniu: zaplanowane, jeszcze niedostępne. Terminy: [DO POTWIERDZENIA]. Docelowo: cała wiedza o Twojej branży w jednym miejscu.</p>
+    </div>
+  </section>
+
+  <!-- CO MOŻESZ ZROBIĆ -->
+  <section id="mozliwosci" class="sec" style="background:#f3f5f9">
+    <div class="wrap">
+      <div class="eyebrow">Możliwości</div>
+      <h2 class="h2" style="max-width:780px">Co możesz zrobić we Flaglerze</h2>
+      <p class="lead">Pięć sytuacji, w których Flagler ma pomóc. Przy każdej widać, co istnieje w makiecie, a co jest w przygotowaniu.</p>
+
+      <!-- 1 -->
+      <div class="tour">
+        <div class="txt">
+          <div class="eyebrow">Scenariusz 1</div>
+          <h3>Wybierz rynek do wejścia</h3>
+          <p class="p">Zacznij od mapy rynków opartej na PKD, zawęź listę według wartości i wzrostu i otwórz profil rynku, który wygląda obiecująco. Pozycje z gotowym profilem są oznaczone.</p>
+          <div class="tags"><span class="b b-own">W makiecie: tabela PKD, wyszukiwarka, profile, grupy gospodarki i filtry</span></div>
+        </div>
+        <div class="vis"><div class="mini">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"><span class="chip chip-on">Wszystkie grupy</span><span class="chip">Usługi</span><span class="chip">Przemysł i energia</span><span class="chip">Handel</span><span class="chip">Technologia i media</span><span class="chip">Zdrowie i edukacja</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:13px;color:#3a424f"><span class="chip">Wartość rynku: od 1 mld zł</span><span class="chip">CAGR: od 4%</span><span class="chip">Status: dowolny</span></div>
+          <div class="scroll"><div style="min-width:460px">
+            <div class="row th" style="grid-template-columns:minmax(0,1.6fr) 90px 70px 120px"><span>Pozycja</span><span>Wartość</span><span>CAGR</span><span>Status</span></div>
+            <div class="row" style="grid-template-columns:minmax(0,1.6fr) 90px 70px 120px"><span style="font-weight:600">75 · Weterynaria</span><span>8,4 mld zł</span><span>+7,2%</span><span><span class="b b-est">Szacunek</span></span></div>
+            <div class="row" style="grid-template-columns:minmax(0,1.6fr) 90px 70px 120px"><span style="font-weight:600">93.13.Z · Kluby fitness</span><span>5,1 mld zł</span><span>+4,1%</span><span><span class="b b-ok">Zweryfikowane</span></span></div>
+          </div></div>
+          <div class="cap">Dane demonstracyjne. Rynek bez CAGR (brak wartości z 2020) odpada przy filtrze wzrostu.</div>
+        </div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="tour" style="flex-direction:row-reverse">
+        <div class="txt">
+          <div class="eyebrow">Scenariusz 2</div>
+          <h3>Oceń konkurencję i strukturę rynku</h3>
+          <p class="p">Zobacz top 10 firm na rynku lub w segmencie, ich udziały i wzrost. Struktura rynku wynika ze wskaźnika CR5 liczonego z danych o firmach, a nie z ręcznej opinii.</p>
+          <div class="tags"><span class="b b-own">W makiecie</span></div>
+        </div>
+        <div class="vis"><div class="mini">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <div class="card" style="padding:10px 14px;background:#f3f5f9"><div style="font-size:12px;color:#566170">CR5</div><div style="font-size:20px;font-weight:700">14,9%</div></div>
+            <div class="card" style="padding:10px 14px;background:#f3f5f9"><div style="font-size:12px;color:#566170">CR10</div><div style="font-size:20px;font-weight:700">20,4%</div></div>
+            <div class="card" style="padding:10px 14px;background:#f3f5f9"><div style="font-size:12px;color:#566170">Struktura</div><div style="font-size:16px;font-weight:700;padding-top:3px">Rozdrobniona</div></div>
+          </div>
+          <div class="scroll"><div style="min-width:440px">
+            <div class="row" style="grid-template-columns:24px minmax(0,1.6fr) 80px 70px"><span>1</span><span style="font-weight:600">VetGroup (demo)</span><span>500 mln zł</span><span>6,0%</span></div>
+            <div class="row" style="grid-template-columns:24px minmax(0,1.6fr) 80px 70px"><span>2</span><span style="font-weight:600">ZooMed Kliniki (demo)</span><span>310 mln zł</span><span>3,7%</span></div>
+            <div class="row" style="grid-template-columns:24px minmax(0,1.6fr) 80px 70px"><span>3</span><span style="font-weight:600">VetNova Sieć (demo)</span><span>190 mln zł</span><span>2,3%</span></div>
+            <div class="row" style="grid-template-columns:24px minmax(0,1.6fr) 80px 70px"><span>4</span><span style="font-weight:600">Centrum Zwierzak (demo)</span><span>130 mln zł</span><span>1,5%</span></div>
+            <div class="row" style="grid-template-columns:24px minmax(0,1.6fr) 80px 70px"><span>5</span><span style="font-weight:600">PetCare Polska (demo)</span><span>120 mln zł</span><span>1,4%</span></div>
+          </div></div>
+          <div class="cap">Dane demonstracyjne. Próg rozdrobnienia (CR5 poniżej 40%) to założenie robocze.</div>
+        </div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="tour">
+        <div class="txt">
+          <div class="eyebrow">Scenariusz 3</div>
+          <h3>Porównaj rynki według własnych kryteriów</h3>
+          <p class="p">Zestaw do pięciu pozycji z dowolnego poziomu hierarchii (sekcje, działy, segmenty, nisze), sprawdź ostrzeżenia, na przykład gdy marże mają różne definicje, i ułóż ranking według wag, które ustawiasz sam.</p>
+          <div class="tags"><span class="b b-own">W makiecie: porównanie, ostrzeżenia, własne wagi i presety</span></div>
+        </div>
+        <div class="vis"><div class="mini">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">Wagi kryteriów (domyślne)</div>
+          <div style="display:grid;grid-template-columns:130px 1fr 44px;gap:8px 12px;align-items:center;font-size:13px;margin-bottom:14px">
+            <span>Wzrost</span><div class="bar" style="position:relative"><i style="width:30%"></i><span style="position:absolute;left:30%;top:-5px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #1f4fd8;margin-left:-7px"></span></div><b>30%</b>
+            <span>Rozdrobnienie</span><div class="bar" style="position:relative"><i style="width:25%"></i><span style="position:absolute;left:25%;top:-5px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #1f4fd8;margin-left:-7px"></span></div><b>25%</b>
+            <span>Marża</span><div class="bar" style="position:relative"><i style="width:25%"></i><span style="position:absolute;left:25%;top:-5px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #1f4fd8;margin-left:-7px"></span></div><b>25%</b>
+            <span>Bariery wejścia</span><div class="bar" style="position:relative"><i style="width:20%"></i><span style="position:absolute;left:20%;top:-5px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #1f4fd8;margin-left:-7px"></span></div><b>20%</b>
+          </div>
+          <div class="scroll"><div style="min-width:420px">
+            <div class="row" style="grid-template-columns:24px minmax(0,1.5fr) 60px minmax(0,1.6fr)"><b>1</b><span style="font-weight:600">Weterynaria</span><b>77</b><span class="mut">pewność danych 40/100</span></div>
+            <div class="row" style="grid-template-columns:24px minmax(0,1.5fr) 60px minmax(0,1.6fr)"><b>2</b><span style="font-weight:600">Kluby fitness</span><b>46</b><span class="mut">pewność danych 63/100</span></div>
+            <div class="row" style="grid-template-columns:24px minmax(0,1.5fr) 60px minmax(0,1.6fr)"><b>3</b><span style="font-weight:600">Oprogramowanie HR</span><b>n/d</b><span class="mut">brak danych o firmach i wzroście</span></div>
+          </div></div>
+          <div class="cap">Dane demonstracyjne. Rynek bez kompletu danych nie dostaje oceny, żeby jej nie zgadywać.</div>
+        </div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="tour" style="flex-direction:row-reverse">
+        <div class="txt">
+          <div class="eyebrow">Scenariusz 4</div>
+          <h3>Sprawdź, skąd pochodzi liczba</h3>
+          <p class="p">Przy liczbie widać źródło, link, datę publikacji, okres i definicję oraz status dowodu. Wartość pochodna, na przykład CAGR, dziedziczy najsłabszy status danych, z których powstała.</p>
+          <div class="tags"><span class="b b-own">W makiecie</span></div>
+        </div>
+        <div class="vis"><div class="mini">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px"><div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">8,4 mld zł</div><span class="b b-est">Szacunek</span></div>
+          <div style="font-size:13px;color:#566170;margin-bottom:10px">Wartość rynku weterynarii, 2025</div>
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px;line-height:1.5">
+            <span class="mut">Źródło</span><span>Raport branżowy X (demo)</span>
+            <span class="mut">Link</span><span style="color:#1a43bd">example.com/raport-vet</span>
+            <span class="mut">Publikacja</span><span>2025-09</span>
+            <span class="mut">Okres</span><span>2025</span>
+            <span class="mut">Definicja</span><span>Usługi kliniczne, bez sprzedaży online</span>
+          </div>
+          <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f3f5f9;font-size:13px;line-height:1.5">CAGR 2020–25 <b>+7,2%</b> jest obliczony z dwóch wartości powyżej i dziedziczy ich status: <span class="b b-est">Szacunek</span></div>
+          <div class="cap">Dane demonstracyjne.</div>
+        </div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="tour" style="margin-bottom:48px">
+        <div class="txt">
+          <div class="eyebrow">Scenariusz 5</div>
+          <h3>Zbuduj własną bazę o rynku</h3>
+          <p class="p">Dane wpisujesz w tabeli jak w arkuszu kalkulacyjnym: z formułami, walidacją, wklejaniem z Excela i wykrywaniem konfliktów. Aplikacja czyta z tej tabeli. Własna baza wiedzy z notatkami jest planowana.</p>
+          <div class="tags"><span class="b b-own">W makiecie: tabela danych</span><span class="b b-soon">W przygotowaniu: własna baza wiedzy</span></div>
+        </div>
+        <div class="vis"><div class="mini">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13px"><span style="padding:4px 10px;border:1px solid #c9ced6;border-radius:6px;background:#f3f5f9;font-weight:600">F3</span><span style="color:#1a43bd;font-weight:700">fx</span><span style="flex:1;padding:4px 10px;border:1px solid #c9ced6;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace">=(E3/D3)^(1/5)-1</span></div>
+          <div class="scroll"><div style="min-width:480px;border:1px solid #d9dde4;border-radius:8px;overflow:hidden;font-size:13px">
+            <div style="display:grid;grid-template-columns:32px 1.5fr 70px 70px 70px;background:#f3f5f9;color:#566170;font-weight:600;border-bottom:1px solid #d9dde4"><span style="padding:6px;border-right:1px solid #d9dde4"></span><span style="padding:6px;border-right:1px solid #d9dde4">B Nazwa</span><span style="padding:6px;border-right:1px solid #d9dde4">D 2020</span><span style="padding:6px;border-right:1px solid #d9dde4">E 2025</span><span style="padding:6px">F CAGR fx</span></div>
+            <div style="display:grid;grid-template-columns:32px 1.5fr 70px 70px 70px;border-bottom:1px solid #edf0f5"><span style="padding:6px;border-right:1px solid #edf0f5;background:#f3f5f9;color:#566170">2</span><span style="padding:6px;border-right:1px solid #edf0f5">Weterynaria</span><span style="padding:6px;border-right:1px solid #edf0f5">5,93</span><span style="padding:6px;border-right:1px solid #edf0f5">8,4</span><span style="padding:6px;background:#eef0f4;font-style:italic">7,2%</span></div>
+            <div style="display:grid;grid-template-columns:32px 1.5fr 70px 70px 70px;border-bottom:1px solid #edf0f5"><span style="padding:6px;border-right:1px solid #edf0f5;background:#f3f5f9;color:#566170">3</span><span style="padding:6px;border-right:1px solid #edf0f5">Kluby fitness</span><span style="padding:6px;border-right:1px solid #edf0f5">4,17</span><span style="padding:6px;border-right:1px solid #edf0f5">5,1</span><span style="padding:6px;background:#eef0f4;font-style:italic;outline:2px solid #1f4fd8;outline-offset:-2px">4,1%</span></div>
+            <div style="display:grid;grid-template-columns:32px 1.5fr 70px 70px 70px"><span style="padding:6px;border-right:1px solid #edf0f5;background:#f3f5f9;color:#566170">4</span><span style="padding:6px;border-right:1px solid #edf0f5">Oprogramowanie HR</span><span style="padding:6px;border-right:1px solid #edf0f5;background:#fdf3dc"></span><span style="padding:6px;border-right:1px solid #edf0f5">1,2</span><span style="padding:6px;background:#eef0f4;font-style:italic">n/d</span></div>
+          </div></div>
+          <div class="cap">Dane demonstracyjne. Puste pole z 2020 roku jest oznaczone jako brak, więc CAGR nie jest liczony.</div>
+        </div></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn2" href="LandingApp2.dc.html">Zobacz ekrany aplikacji</a>
+        <a class="btn" href="LandingApp3.dc.html">Dołącz do listy oczekujących</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = Object.assign({ played: false }, this.state || {});
+    return {
+      played: S.played, notPlayed: !S.played,
+      onPlay: () => this.setState({ played: true }),
+      onClose: () => this.setState({ played: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

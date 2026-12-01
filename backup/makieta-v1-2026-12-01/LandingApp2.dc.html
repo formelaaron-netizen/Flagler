@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Flagler: ekrany aplikacji</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#ffffff;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+a{color:#1f4fd8}a:hover{color:#16389c}
+button,input,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1f4fd8;outline-offset:2px}
+.dark a:focus-visible,.dark button:focus-visible{outline-color:#ffffff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.card{background:#ffffff;border:1px solid #e1e5ec;border-radius:14px}
+.b{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;line-height:1.4}
+.b-ok{background:#dff3e8;color:#0b6b41}
+.b-ai{background:#fcefd0;color:#7a4d00}
+.b-est{background:#e9e6fb;color:#4338a0}
+.b-fc{background:#d9eff4;color:#0a5f73}
+.b-demo{background:#f8e1e1;color:#8a2a2a}
+.b-own{background:#e8eeff;color:#1a43bd}
+.b-part{background:#e0f2f1;color:#0b5a57}
+.b-soon{background:#eceef2;color:#3a424f}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:#1f4fd8;color:#ffffff;text-decoration:none;font-size:16px;font-weight:600;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:#16389c;color:#ffffff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid #1f4fd8;color:#1a43bd;background:#ffffff;text-decoration:none;font-size:15px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1a43bd;margin-bottom:12px}
+.h2{margin:0 0 16px;font-size:34px;line-height:1.2;letter-spacing:-0.02em;font-weight:700}
+.lead{margin:0 0 32px;font-size:17px;line-height:1.65;color:#3a424f;max-width:760px}
+.p{margin:0;font-size:15px;line-height:1.65;color:#3a424f}
+.sec{padding:80px 0}
+.scroll{overflow-x:auto}
+.row{display:grid;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid #edf0f5;font-size:14px}
+.th{font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+.navl{color:#d9e2f5;text-decoration:none;padding:12px 10px;font-size:14px}
+.navl:hover{color:#ffffff}
+.ul{list-style:none;margin:0;padding:0}
+.li{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid #edf0f5;font-size:15px;line-height:1.5;color:#3a424f}
+.li .b{flex:none;margin-top:1px}
+.mut{font-size:13px;line-height:1.5;color:#566170}
+.cap{font-size:12px;line-height:1.5;color:#566170;margin-top:8px}
+.chip{display:inline-block;font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #c9ced6;background:#ffffff;color:#3a424f}
+.chip-on{background:#e8eeff;border-color:#1f4fd8;color:#1a43bd;font-weight:600}
+.bar{height:6px;border-radius:3px;background:#e6e9ef}
+.bar i{display:block;height:6px;border-radius:3px;background:#1f4fd8}
+.sub{font-size:12px;color:#566170}
+.kpi{padding:12px}
+.kpi .v{font-size:20px;font-weight:700;margin:2px 0 6px}
+.cell{padding:7px 8px;border-right:1px solid #edf0f5;font-size:13px}
+</style>
+</helmet>
+<div style="min-height:5000px;background:#ffffff">
+
+  <header class="dark" style="background:#0f1a2e;color:#ffffff">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:20px 0">
+        <a href="LandingApp.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff;min-height:44px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;letter-spacing:-0.02em">Flagler</span></a>
+        <nav aria-label="Sekcje strony" style="display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center">
+          <a class="navl" href="LandingApp.dc.html">Filary i możliwości</a>
+          <a class="navl" href="#ekrany">Ekrany</a>
+          <a class="navl" href="#dlaczego">Dlaczego i dane</a>
+          <a class="navl" href="LandingApp3.dc.html">Cennik</a>
+          <a class="navl" href="LandingApp3.dc.html">FAQ</a>
+          <a href="LandingApp3.dc.html" style="color:#ffffff;text-decoration:none;padding:12px 16px;border:1px solid #5b86f0;border-radius:10px;font-weight:600;font-size:14px">Wczesny dostęp</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- EKRANY -->
+  <section id="ekrany" class="sec" style="background:#f3f5f9">
+    <div class="wrap">
+      <div class="eyebrow">Ekrany aplikacji</div>
+      <h2 class="h2" style="max-width:780px">Przejdź przez Flaglera ekran po ekranie</h2>
+      <p class="lead">Osiem ekranów makiety zbudowanych tak, jak wyglądają w aplikacji. Wybierz zakładkę. Wszystkie liczby są demonstracyjne.</p>
+
+      <div role="tablist" aria-label="Ekrany aplikacji" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="8">
+          <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+
+      <div class="scroll" style="border-radius:16px;box-shadow:0 20px 40px rgba(15,26,46,.22)">
+        <div style="min-width:900px;display:flex;background:#f3f5f9;color:#14181f;min-height:640px;border-radius:16px;overflow:hidden;border:1px solid #d9dde4">
+          <div style="flex:0 0 188px;background:#0f1a2e;color:#c9d3e6;padding:16px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;border-right:1px solid #22304d">
+            <div style="display:flex;align-items:center;gap:8px;padding:2px 8px 12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:16px;color:#ffffff">Flagler</span></div>
+            <sc-for list="{{navItems}}" as="n" hint-placeholder-count="8"><span style="{{n.style}}">{{n.label}}</span></sc-for>
+          </div>
+          <div style="flex:1;min-width:0;padding:18px 22px;box-sizing:border-box">
+
+            <!-- MAPA -->
+            <sc-if value="{{tMapa}}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Mapa rynków</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"><span class="chip chip-on">Wszystkie grupy</span><span class="chip">Usługi</span><span class="chip">Przemysł i energia</span><span class="chip">Handel</span><span class="chip">Transport i logistyka</span><span class="chip">Budownictwo i nieruchomości</span><span class="chip">Technologia i media</span><span class="chip">Finanse i ubezpieczenia</span><span class="chip">Zdrowie i edukacja</span><span class="chip">Rolnictwo i leśnictwo</span><span class="chip">Sektor publiczny</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px"><span class="chip">Wartość rynku: od 1 mld zł</span><span class="chip">Wzrost CAGR: od 4%</span><span class="chip">Status danych: dowolny</span><span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3a424f"><span style="width:34px;height:18px;border-radius:9px;background:#c9ced6;display:inline-block;position:relative"><span style="position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#ffffff"></span></span>Wszystkie poziomy naraz</span></div>
+              <div style="display:flex;gap:18px;border-bottom:1px solid #dde2ea;margin-bottom:10px;font-size:14px"><span style="padding:6px 2px;font-weight:600;color:#1a43bd;border-bottom:3px solid #1f4fd8">Struktura rynku</span><span style="padding:6px 2px;color:#3a424f">Treemap</span></div>
+              <div class="card" style="overflow:hidden">
+                <div class="row th" style="grid-template-columns:70px minmax(0,1.7fr) 100px 70px 90px 140px 100px"><span>Kod</span><span>Sekcja PKD</span><span>Wartość</span><span>CAGR</span><span>Udział</span><span>Status</span><span>Profil</span></div>
+                <div class="row" style="grid-template-columns:70px minmax(0,1.7fr) 100px 70px 90px 140px 100px"><span>C</span><span style="font-weight:600">Przetwórstwo przemysłowe</span><span>1 900 mld zł</span><span>n/d</span><span>27,2%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span><span class="mut">brak</span></div>
+                <div class="row" style="grid-template-columns:70px minmax(0,1.7fr) 100px 70px 90px 140px 100px"><span>G</span><span style="font-weight:600">Handel hurtowy i detaliczny</span><span>1 800 mld zł</span><span>n/d</span><span>25,8%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span><span class="mut">brak</span></div>
+                <div class="row" style="grid-template-columns:70px minmax(0,1.7fr) 100px 70px 90px 140px 100px"><span>F</span><span style="font-weight:600">Budownictwo</span><span>420 mld zł</span><span>n/d</span><span>6,0%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span><span class="mut">brak</span></div>
+                <div class="row" style="grid-template-columns:70px minmax(0,1.7fr) 100px 70px 90px 140px 100px"><span>M</span><span style="font-weight:600">Działalność profesjonalna, naukowa i techniczna</span><span>330 mld zł</span><span>n/d</span><span>4,7%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span><span style="font-size:12px;color:#1a43bd;font-weight:600">1 w środku</span></div>
+                <div class="row" style="grid-template-columns:70px minmax(0,1.7fr) 100px 70px 90px 140px 100px"><span>J</span><span style="font-weight:600">Informacja i komunikacja</span><span>310 mld zł</span><span>n/d</span><span>4,4%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span><span style="font-size:12px;color:#1a43bd;font-weight:600">1 w środku</span></div>
+              </div>
+              <div style="display:flex;gap:4px;margin-top:12px;height:64px">
+                <div style="flex:1900;background:#eceef2;border:1px solid #d5d9e0;border-radius:6px;padding:6px 8px;font-size:12px;box-sizing:border-box;overflow:hidden">Przetwórstwo przemysłowe</div>
+                <div style="flex:1800;background:#eceef2;border:1px solid #d5d9e0;border-radius:6px;padding:6px 8px;font-size:12px;box-sizing:border-box;overflow:hidden">Handel hurtowy i detaliczny</div>
+                <div style="flex:420;background:#eceef2;border:1px solid #d5d9e0;border-radius:6px;box-sizing:border-box"></div>
+                <div style="flex:330;background:#dfe9ff;border:1px solid #9db6f5;border-radius:6px;box-sizing:border-box"></div>
+                <div style="flex:310;background:#dfe9ff;border:1px solid #9db6f5;border-radius:6px;box-sizing:border-box"></div>
+              </div>
+              <div class="cap">Podgląd treemapy: pole to wartość rynku, niebieski kolor to sekcja zawierająca profil rynku.</div>
+            </sc-if>
+
+            <!-- PROFIL -->
+            <sc-if value="{{tProfil}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Działalność weterynaryjna (PL)</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:flex;gap:18px;border-bottom:1px solid #dde2ea;margin-bottom:14px;font-size:14px;color:#3a424f"><span style="padding:6px 2px;font-weight:600;color:#1a43bd;border-bottom:3px solid #1f4fd8">Przegląd</span><span style="padding:6px 2px">Wielkość i wzrost</span><span style="padding:6px 2px">Liderzy</span><span style="padding:6px 2px">Łańcuch wartości</span><span style="padding:6px 2px">Źródła</span></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+                <div class="card kpi"><div class="sub">Wartość rynku 2025</div><div class="v">8,4 mld zł</div><span class="b b-est">Szacunek</span></div>
+                <div class="card kpi"><div class="sub">Wzrost 2020–25</div><div class="v">+7,2%</div><span class="b b-own">Obliczone</span></div>
+                <div class="card kpi"><div class="sub">Marża EBITDA</div><div class="v">18%</div><span class="b b-ai">AI · niezweryfikowane</span></div>
+                <div class="card kpi"><div class="sub">Koncentracja (CR5)</div><div class="v">14,9%</div><span class="b b-ai">AI · niezweryfikowane</span></div>
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div class="card" style="flex:1.2 1 300px;padding:14px">
+                  <div style="font-size:14px;font-weight:600;margin-bottom:8px">Wielkość rynku i prognoza (mld zł)</div>
+                  <div style="display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:1px solid #dde2ea">
+                    <div style="flex:1;height:72px;background:#1f4fd8;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:78px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:83px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:89px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:96px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:102px;background:#1f4fd8;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:109px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:116px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:123px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:131px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                    <div style="flex:1;height:140px;background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box;border-radius:4px 4px 0 0"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;color:#566170;padding-top:4px"><span>2020</span><span>2025</span><span>2030</span></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:#3a424f"><span>Pełny słupek: dane</span><span>Kreskowany: interpolacja</span><span>Obrys: prognoza</span></div>
+                </div>
+                <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
+                  <div class="card" style="padding:14px">
+                    <div style="font-size:14px;font-weight:600;margin-bottom:6px">Wnioski</div>
+                    <div style="padding:6px 0;border-top:1px solid #edf0f5;font-size:13px;line-height:1.5">Rynek jest rozdrobniony: top 5 ma razem 14,9%.<div style="margin-top:4px"><span class="b b-ai">Wniosek z danych: AI · niezweryfikowane</span></div></div>
+                    <div style="padding:6px 0;border-top:1px solid #edf0f5;font-size:13px;line-height:1.5">Scenariusz zakłada wzrost 6,5% rocznie do 2030.<div style="margin-top:4px"><span class="b b-fc">Prognoza (założenie)</span></div></div>
+                    <div style="padding:6px 0;border-top:1px solid #edf0f5;font-size:13px;line-height:1.5">Popyt rośnie, bo przybywa zwierząt domowych.<div style="margin-top:4px"><span class="b b-demo">Hipoteza: do zweryfikowania</span></div></div>
+                  </div>
+                  <div class="card" style="padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                    <div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(#1f4fd8 0 77%,#e6e9ef 0);display:flex;align-items:center;justify-content:center;flex:none"><div style="width:60px;height:60px;border-radius:50%;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:20px">77</b><span class="sub">/ 100</span></div></div>
+                    <div style="flex:1 1 150px;font-size:13px;line-height:1.55"><b>Atrakcyjność</b><br>wzrost 30%, rozdrobnienie 25%, marża 25%, bariery 20%<br><b>Pewność danych: 40/100</b></div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- LIDERZY -->
+            <sc-if value="{{tLiderzy}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Top 10 liderów</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><span class="chip chip-on">Rynek: Działalność weterynaryjna</span><span class="chip">Segment: Kliniki dla zwierząt domowych</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+                <div class="card kpi" style="min-width:120px"><div class="sub">Wielkość</div><div class="v">8,4 mld zł</div></div>
+                <div class="card kpi" style="min-width:100px"><div class="sub">CR5</div><div class="v">14,9%</div></div>
+                <div class="card kpi" style="min-width:100px"><div class="sub">CR10</div><div class="v">20,4%</div></div>
+                <div class="card kpi" style="min-width:160px"><div class="sub">Struktura (z danych o firmach)</div><div class="v" style="font-size:18px">Rozdrobniona</div></div>
+              </div>
+              <div class="card" style="overflow:hidden">
+                <div class="row th" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>#</span><span>Firma</span><span>Przychody</span><span>Udział</span><span>Wzrost</span><span>Status</span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>1</span><b>VetGroup (demo)</b><span>500 mln zł</span><span>6,0%</span><span>+22%</span><span><span class="b b-est">Szacunek</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>2</span><b>ZooMed Kliniki (demo)</b><span>310 mln zł</span><span>3,7%</span><span>+9%</span><span><span class="b b-ok">Zweryfikowane</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>3</span><b>VetNova Sieć (demo)</b><span>190 mln zł</span><span>2,3%</span><span>+12%</span><span><span class="b b-est">Szacunek</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>4</span><b>Centrum Zwierzak (demo)</b><span>130 mln zł</span><span>1,5%</span><span>+31%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>5</span><b>PetCare Polska (demo)</b><span>120 mln zł</span><span>1,4%</span><span>+6%</span><span><span class="b b-est">Szacunek</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>6</span><b>Weterynarz24 (demo)</b><span>110 mln zł</span><span>1,3%</span><span>+18%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>7</span><b>Animal Plus (demo)</b><span>100 mln zł</span><span>1,2%</span><span>+14%</span><span><span class="b b-est">Szacunek</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>8</span><b>Zdrowy Pupil (demo)</b><span>95 mln zł</span><span>1,1%</span><span>+5%</span><span><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>9</span><b>LabVet Diagnostyka (demo)</b><span>90 mln zł</span><span>1,1%</span><span>+21%</span><span><span class="b b-est">Szacunek</span></span></div>
+                <div class="row" style="grid-template-columns:28px minmax(0,1.6fr) 100px 70px 80px 140px"><span>10</span><b>Łapa i Pazur (demo)</b><span>70 mln zł</span><span>0,8%</span><span>+3%</span><span><span class="b b-est">Szacunek</span></span></div>
+              </div>
+              <div class="cap">Przykład: gdy przychód pierwszej firmy wzrośnie do 3000 mln zł, CR5 rośnie do 44,6% i struktura zmienia się na umiarkowanie skoncentrowaną.</div>
+            </sc-if>
+
+            <!-- POROWNANIE -->
+            <sc-if value="{{tPorownanie}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Porównanie rynków</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><span style="flex:1 1 260px;padding:9px 12px;border:1px solid #c9ced6;border-radius:10px;background:#ffffff;color:#566170;font-size:14px">Dodaj dowolną pozycję hierarchii (do 5)…</span><span class="b b-own">W makiecie</span></div>
+              <div class="card" style="overflow:hidden;margin-bottom:12px">
+                <div class="row th" style="grid-template-columns:130px 1fr 1fr 1fr"><span>Metryka</span><span>Weterynaria</span><span>Kluby fitness</span><span>Oprogramowanie HR</span></div>
+                <div class="row" style="grid-template-columns:130px 1fr 1fr 1fr;align-items:start"><b>Wartość 2025</b><span>8,4 mld zł <span class="b b-est">Szacunek</span></span><span>5,1 mld zł <span class="b b-ok">Zweryfikowane</span></span><span>1,2 mld zł <span class="b b-ai">AI · niezweryfikowane</span></span></div>
+                <div class="row" style="grid-template-columns:130px 1fr 1fr 1fr;align-items:start"><b>CAGR 2020–25</b><span>+7,2% <span class="b b-own">Obliczone</span></span><span>+4,1% <span class="b b-own">Obliczone</span></span><span>n/d</span></div>
+                <div class="row" style="grid-template-columns:130px 1fr 1fr 1fr;align-items:start"><b>Struktura</b><span>Rozdrobniona, CR5 14,9%</span><span>Rozdrobniona, CR5 38,0%</span><span>Brak danych o firmach</span></div>
+                <div class="row" style="grid-template-columns:130px 1fr 1fr 1fr;align-items:start"><b>Marża</b><span>18% EBITDA</span><span>14% EBITDA</span><span>72% brutto</span></div>
+                <div class="row" style="grid-template-columns:130px 1fr 1fr 1fr;align-items:start"><b>Atrakcyjność</b><span><b>77</b> / 100, pewność 40</span><span><b>46</b> / 100, pewność 63</span><span>n/d, brakuje danych</span></div>
+              </div>
+              <div style="padding:12px 14px;border-radius:10px;background:#fdf3dc;color:#3a2f10;font-size:13px;line-height:1.55;margin-bottom:12px"><b>Ostrzeżenia porównania.</b> Marża brutto i EBITDA mają różne definicje, więc nie porównuj ich wprost. Część wartości ma status „AI · niezweryfikowane”. Brakuje danych o firmach dla rynku Oprogramowanie HR.</div>
+              <div class="card" style="padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><b style="font-size:14px">Ranking z własnymi wagami</b><span class="chip">Preset: wzrost</span><span class="chip">Preset: stabilność</span><span class="chip">Preset: marża</span><span class="b b-own">W makiecie</span></div>
+            </sc-if>
+
+            <!-- TABELA -->
+            <sc-if value="{{tTabela}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Wprowadzanie danych</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"><span class="chip chip-on">Wszystko (4)</span><span class="chip">Z brakami (3)</span><span class="chip">Zweryfikowane (1)</span><span class="chip">Bez linku (2)</span></div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13px"><span style="padding:4px 10px;border:1px solid #c9ced6;border-radius:6px;background:#ffffff;font-weight:600">E1</span><span style="color:#1a43bd;font-weight:700">fx</span><span style="flex:1;padding:4px 10px;border:1px solid #c9ced6;border-radius:6px;background:#ffffff;font-family:ui-monospace,Menlo,Consolas,monospace">=(D1/C1)^(1/5)-1</span></div>
+              <div class="scroll"><div style="min-width:760px;border:1px solid #d9dde4;border-radius:8px;overflow:hidden;background:#ffffff">
+                <div style="display:grid;grid-template-columns:40px 1.8fr 80px 72px 72px 80px 80px 70px 1.2fr 130px;background:#f3f5f9;color:#566170;font-weight:600;font-size:12px;border-bottom:1px solid #d9dde4"><span class="cell"></span><span class="cell">A Nazwa</span><span class="cell">B Kod</span><span class="cell">C 2020</span><span class="cell">D 2025</span><span class="cell">E CAGR fx</span><span class="cell">F Udział fx</span><span class="cell">G EBITDA</span><span class="cell">H Link</span><span class="cell" style="border-right:0">I Status</span></div>
+                <div style="display:grid;grid-template-columns:40px 1.8fr 80px 72px 72px 80px 80px 70px 1.2fr 130px;border-bottom:1px solid #edf0f5"><span class="cell" style="background:#f3f5f9;color:#566170">1</span><span class="cell">Weterynaria</span><span class="cell">75</span><span class="cell">5,93</span><span class="cell">8,4</span><span class="cell" style="background:#eef0f4;font-style:italic;box-shadow:inset 0 0 0 2px #1f4fd8">7,2%</span><span class="cell" style="background:#eef0f4;font-style:italic">2,5%</span><span class="cell">18</span><span class="cell" style="color:#1a43bd">example.com/raport-vet</span><span class="cell" style="border-right:0"><span class="b b-est">Szacunek</span></span></div>
+                <div style="display:grid;grid-template-columns:40px 1.8fr 80px 72px 72px 80px 80px 70px 1.2fr 130px;border-bottom:1px solid #edf0f5"><span class="cell" style="background:#f3f5f9;color:#566170">2</span><span class="cell">Kliniki dla zwierząt domowych</span><span class="cell">—</span><span class="cell">3,49</span><span class="cell">5,1</span><span class="cell" style="background:#eef0f4;font-style:italic">7,9%</span><span class="cell" style="background:#eef0f4;font-style:italic">60,7%</span><span class="cell"></span><span class="cell" style="background:#fdf3dc;color:#7a4d00">brak linku</span><span class="cell" style="border-right:0"><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+                <div style="display:grid;grid-template-columns:40px 1.8fr 80px 72px 72px 80px 80px 70px 1.2fr 130px;border-bottom:1px solid #edf0f5"><span class="cell" style="background:#f3f5f9;color:#566170">3</span><span class="cell">Kluby fitness</span><span class="cell">93.13.Z</span><span class="cell">4,17</span><span class="cell">5,1</span><span class="cell" style="background:#eef0f4;font-style:italic">4,1%</span><span class="cell" style="background:#eef0f4;font-style:italic">42,5%</span><span class="cell">14</span><span class="cell" style="color:#1a43bd">example.com/fit</span><span class="cell" style="border-right:0"><span class="b b-ok">Zweryfikowane</span></span></div>
+                <div style="display:grid;grid-template-columns:40px 1.8fr 80px 72px 72px 80px 80px 70px 1.2fr 130px"><span class="cell" style="background:#f3f5f9;color:#566170">4</span><span class="cell">Oprogramowanie HR</span><span class="cell">—</span><span class="cell" style="background:#fdf3dc"></span><span class="cell">1,2</span><span class="cell" style="background:#eef0f4;font-style:italic">n/d</span><span class="cell" style="background:#eef0f4;font-style:italic">2,5%</span><span class="cell">72</span><span class="cell" style="background:#fdf3dc;color:#7a4d00">brak linku</span><span class="cell" style="border-right:0"><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+              </div></div>
+              <div class="card" style="padding:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#fdf3dc;border-color:#ecd9a6">
+                <div style="flex:1 1 320px;font-size:13px;line-height:1.5;color:#3a2f10"><b>Konflikt po wklejeniu z Excela.</b> Weterynaria, wartość 2025: obecnie 8,4, nowa wartość 9,6. Nic nie zostało nadpisane.</div>
+                <span style="padding:8px 14px;border-radius:8px;border:1px solid #c9ced6;background:#ffffff;font-size:13px;font-weight:600">Zostaw obecną</span><span style="padding:8px 14px;border-radius:8px;background:#14181f;color:#ffffff;font-size:13px;font-weight:600">Przyjmij nową</span>
+              </div>
+            </sc-if>
+
+            <!-- ZRODLA -->
+            <sc-if value="{{tZrodla}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Źródła i dowody</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="padding:14px 16px;border-radius:12px;background:#fdf3dc;border:1px solid #ecd9a6;margin-bottom:14px;color:#3a2f10">
+                <div style="font-size:14px;font-weight:600;margin-bottom:8px">Rozbieżność: wartość rynku weterynarii 2025</div>
+                <div style="display:flex;flex-wrap:wrap;gap:28px;margin-bottom:8px"><div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">8,4 mld zł</div><div style="font-size:13px">usługi kliniczne</div></div><div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">9,6 mld zł</div><div style="font-size:13px">usługi i produkty w gabinetach</div></div></div>
+                <div style="font-size:13px;line-height:1.5">Powód to definicja rynku. Flagler pokazuje obie wartości, a nie wybiera jednej.</div>
+              </div>
+              <div class="card" style="overflow:hidden">
+                <div class="row th" style="grid-template-columns:minmax(0,1.3fr) 100px 90px minmax(0,1.5fr) 140px"><span>Źródło</span><span>Wartość</span><span>Publikacja</span><span>Definicja</span><span>Status</span></div>
+                <div class="row" style="grid-template-columns:minmax(0,1.3fr) 100px 90px minmax(0,1.5fr) 140px"><span style="color:#1a43bd;font-weight:600">Raport branżowy X (demo)</span><span>8,4 mld zł</span><span>2025-09</span><span>Usługi kliniczne, bez sprzedaży online</span><span><span class="b b-est">Szacunek</span></span></div>
+                <div class="row" style="grid-template-columns:minmax(0,1.3fr) 100px 90px minmax(0,1.5fr) 140px"><span style="color:#1a43bd;font-weight:600">Wywiad z prezesem izby (demo)</span><span>9,6 mld zł</span><span>2025-06</span><span>Usługi i produkty w gabinetach</span><span><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+                <div class="row" style="grid-template-columns:minmax(0,1.3fr) 100px 90px minmax(0,1.5fr) 140px"><span>Obliczone z dwóch wartości 2020 i 2025</span><span>+7,2%</span><span>—</span><span>CAGR nominalny, wartościowy</span><span><span class="b b-own">Obliczone</span></span></div>
+                <div class="row" style="grid-template-columns:minmax(0,1.3fr) 100px 90px minmax(0,1.5fr) 140px"><span class="mut">Odpowiedź AI, brak linku</span><span>1,2 mld zł</span><span>—</span><span>Nieokreślona</span><span><span class="b b-ai">AI · niezweryfikowane</span></span></div>
+              </div>
+            </sc-if>
+
+            <!-- OKAZJE -->
+            <sc-if value="{{tOkazje}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">Okazje</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div class="card" style="padding:16px;margin-bottom:12px">
+                <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start"><div><div style="font-size:17px;font-weight:600">Konsolidacja małych klinik weterynaryjnych</div><div class="sub">Rynek: Działalność weterynaryjna</div></div><div style="text-align:right"><div style="font-size:32px;font-weight:700;color:#1f4fd8;line-height:1">77</div><div class="sub">pewność danych 40/100</div></div></div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;font-size:12px;color:#3a424f"><div>Wzrost 87<div class="bar" style="margin-top:3px"><i style="width:87%"></i></div></div><div>Rozdrobnienie 75<div class="bar" style="margin-top:3px"><i style="width:75%"></i></div></div><div>Marża 72<div class="bar" style="margin-top:3px"><i style="width:72%"></i></div></div><div>Bariery 70<div class="bar" style="margin-top:3px"><i style="width:70%"></i></div></div></div>
+                <div class="cap">Wynik = 0,3×87 + 0,25×75 + 0,25×72 + 0,2×70 = 77</div>
+              </div>
+              <div class="card" style="padding:16px;margin-bottom:12px">
+                <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start"><div><div style="font-size:17px;font-weight:600">Oprogramowanie HR dla firm 50–200 osób</div><div class="sub">Rynek: Oprogramowanie HR</div></div><div style="text-align:right"><div style="font-size:32px;font-weight:700;color:#1f4fd8;line-height:1">n/d</div><div class="sub">pewność danych 30/100</div></div></div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;font-size:12px;color:#3a424f"><div>Wzrost n/d<div class="bar" style="margin-top:3px"><i style="width:0%"></i></div></div><div>Rozdrobnienie n/d<div class="bar" style="margin-top:3px"><i style="width:0%"></i></div></div><div>Marża n/d<div class="bar" style="margin-top:3px"><i style="width:0%"></i></div></div><div>Bariery 35<div class="bar" style="margin-top:3px"><i style="width:35%"></i></div></div></div>
+                <div style="margin-top:10px;padding:8px 12px;border-radius:8px;background:#fdf3dc;color:#3a2f10;font-size:13px">Brakuje danych o wzroście, rozdrobnieniu i marży, więc wyniku nie liczymy, żeby go nie zgadywać.</div>
+              </div>
+              <div class="card" style="padding:16px">
+                <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start"><div><div style="font-size:17px;font-weight:600">Boutique fitness w miastach 100–300 tys.</div><div class="sub">Rynek: Kluby fitness</div></div><div style="text-align:right"><div style="font-size:32px;font-weight:700;color:#1f4fd8;line-height:1">46</div><div class="sub">pewność danych 63/100</div></div></div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;font-size:12px;color:#3a424f"><div>Wzrost 49<div class="bar" style="margin-top:3px"><i style="width:49%"></i></div></div><div>Rozdrobnienie 37<div class="bar" style="margin-top:3px"><i style="width:37%"></i></div></div><div>Marża 56<div class="bar" style="margin-top:3px"><i style="width:56%"></i></div></div><div>Bariery 40<div class="bar" style="margin-top:3px"><i style="width:40%"></i></div></div></div>
+              </div>
+            </sc-if>
+
+            <!-- FIRMA -->
+            <sc-if value="{{tFirma}}" hint-placeholder-val="{{ false }}">
+              <div class="sub" style="margin-bottom:6px">Rynek: Działalność weterynaryjna (PL)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px"><span style="font-size:20px;font-weight:700;letter-spacing:-0.02em">VetGroup Sp. z o.o. (demo)</span><span class="b b-demo">Dane demonstracyjne</span></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+                <div class="card kpi"><div class="sub">Przychody 2025</div><div class="v">500 mln zł</div><span class="b b-est">Szacunek</span></div>
+                <div class="card kpi"><div class="sub">Marża brutto</div><div class="v">44%</div><span class="b b-est">Szacunek</span></div>
+                <div class="card kpi"><div class="sub">Marża EBITDA</div><div class="v">17%</div><span class="b b-ai">AI · niezweryfikowane</span></div>
+                <div class="card kpi"><div class="sub">Liczba klinik</div><div class="v">48</div><span class="b b-ok">Zweryfikowane</span></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px">
+                <div class="card" style="flex:1 1 260px;padding:14px">
+                  <div style="font-size:14px;font-weight:600;margin-bottom:8px">Przychody (mln zł)</div>
+                  <div style="display:flex;align-items:flex-end;gap:10px;height:130px;border-bottom:1px solid #dde2ea">
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px"><span class="sub">210</span><div style="width:100%;height:46px;background:#9db6f5;border-radius:4px 4px 0 0"></div></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px"><span class="sub">260</span><div style="width:100%;height:57px;background:#9db6f5;border-radius:4px 4px 0 0"></div></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px"><span class="sub">330</span><div style="width:100%;height:73px;background:#9db6f5;border-radius:4px 4px 0 0"></div></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px"><span class="sub">410</span><div style="width:100%;height:90px;background:#9db6f5;border-radius:4px 4px 0 0"></div></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px"><b style="font-size:12px">500</b><div style="width:100%;height:110px;background:#1f4fd8;border-radius:4px 4px 0 0"></div></div>
+                  </div>
+                  <div style="display:flex;gap:10px;padding-top:4px" class="sub"><span style="flex:1;text-align:center">2021</span><span style="flex:1;text-align:center">2022</span><span style="flex:1;text-align:center">2023</span><span style="flex:1;text-align:center">2024</span><span style="flex:1;text-align:center">2025</span></div>
+                  <div class="cap">Wartości 2021–24 wpisane ręcznie, status: Szacunek.</div>
+                </div>
+                <div class="card" style="flex:1.4 1 340px;overflow:hidden">
+                  <div style="padding:12px 12px 6px;font-size:14px;font-weight:600">Konkurenci</div>
+                  <div class="row th" style="grid-template-columns:minmax(0,1.4fr) 70px 90px minmax(0,1.2fr)"><span>Firma</span><span>Placówki</span><span>Przychody</span><span>Model</span></div>
+                  <div class="row" style="grid-template-columns:minmax(0,1.4fr) 70px 90px minmax(0,1.2fr)"><b>ZooMed Kliniki (demo)</b><span>35</span><span>310 mln zł</span><span>Franczyza</span></div>
+                  <div class="row" style="grid-template-columns:minmax(0,1.4fr) 70px 90px minmax(0,1.2fr)"><b>VetNova Sieć (demo)</b><span>22</span><span>190 mln zł</span><span>Kliniki premium</span></div>
+                  <div class="row" style="grid-template-columns:minmax(0,1.4fr) 70px 90px minmax(0,1.2fr)"><b>Łapa i Pazur (demo)</b><span>12</span><span>70 mln zł</span><span>Sieć regionalna</span></div>
+                </div>
+              </div>
+            </sc-if>
+
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;margin-top:28px;align-items:flex-start">
+        <div style="flex:2 1 520px;min-width:0">
+          <h3 style="margin:0 0 6px;font-size:20px">Co tu zrobisz: {{tabLabel}}</h3>
+          <ul class="ul" style="margin-top:8px">
+            <sc-for list="{{points}}" as="pt" hint-placeholder-count="3"><li class="li"><span>{{pt.text}}</span></li></sc-for>
+          </ul>
+        </div>
+        <div style="flex:1 1 300px;min-width:0">
+          <h3 style="margin:0 0 10px;font-size:16px">Stan funkcji</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{statusTags}}" as="st" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:flex-start"><span class="{{st.cls}}" style="white-space:normal;flex:none">{{st.label}}</span><span class="mut">{{st.text}}</span></div></sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRZEPŁYW PRACY -->
+  <section class="sec" style="background:#ffffff">
+    <div class="wrap">
+      <div class="eyebrow">Przykładowy przepływ pracy</div>
+      <h2 class="h2" style="max-width:760px">Od pytania o rynek do zapisanych danych</h2>
+      <p class="lead">Tak ekrany łączą się w jedną ścieżkę. Każdy krok istnieje w makiecie.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+        <div class="card" style="padding:20px"><div style="width:34px;height:34px;border-radius:50%;background:#e8eeff;color:#1a43bd;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px">1</div><h3 style="margin:0 0 6px;font-size:17px">Wybierz rynek</h3><p class="p" style="font-size:14px">W mapie rynków znajdź pozycję po nazwie lub kodzie PKD.</p></div>
+        <div class="card" style="padding:20px"><div style="width:34px;height:34px;border-radius:50%;background:#e8eeff;color:#1a43bd;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px">2</div><h3 style="margin:0 0 6px;font-size:17px">Zrozum go</h3><p class="p" style="font-size:14px">W profilu rynku sprawdź wielkość, wzrost, wnioski i ocenę.</p></div>
+        <div class="card" style="padding:20px"><div style="width:34px;height:34px;border-radius:50%;background:#e8eeff;color:#1a43bd;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px">3</div><h3 style="margin:0 0 6px;font-size:17px">Sprawdź konkurencję</h3><p class="p" style="font-size:14px">Zobacz liderów, strukturę rynku i profile firm.</p></div>
+        <div class="card" style="padding:20px"><div style="width:34px;height:34px;border-radius:50%;background:#e8eeff;color:#1a43bd;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px">4</div><h3 style="margin:0 0 6px;font-size:17px">Porównaj i oceń</h3><p class="p" style="font-size:14px">Zestaw rynki obok siebie i przejrzyj ranking okazji.</p></div>
+        <div class="card" style="padding:20px"><div style="width:34px;height:34px;border-radius:50%;background:#e8eeff;color:#1a43bd;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px">5</div><h3 style="margin:0 0 6px;font-size:17px">Zapisz dane</h3><p class="p" style="font-size:14px">Uzupełnij tabelę danych ze źródłem i statusem dowodu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROZPROSZONY RESEARCH A FLAGLER -->
+  <section class="sec" style="background:#f3f5f9">
+    <div class="wrap">
+      <div class="eyebrow">Zamiast rozproszonego researchu</div>
+      <h2 class="h2" style="max-width:780px">Ten sam research, ale w jednym środowisku</h2>
+      <p class="lead">Flagler ma zastąpić rozproszony research w ChatGPT, Excelu, Notion i wyszukiwarkach. Poniżej, jak to wygląda w praktyce przy pięciu pytaniach.</p>
+      <div class="card scroll" style="overflow-x:auto"><div style="min-width:640px">
+        <div class="row th" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr)"><span>Pytanie</span><span>Rozproszony research</span><span>We Flaglerze</span></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);align-items:start"><b>Skąd jest ta liczba?</b><span class="p" style="font-size:14px">Liczba w notatce lub rozmowie, często bez źródła.</span><span class="p" style="font-size:14px">Źródło, link, data, definicja i status dowodu przy liczbie.</span></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);align-items:start"><b>Co gdy źródła się różnią?</b><span class="p" style="font-size:14px">Zwykle zostaje jedna wartość, a przyczyna różnicy ginie.</span><span class="p" style="font-size:14px">Obie wartości z definicjami obok siebie.</span></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);align-items:start"><b>Co ze starymi danymi?</b><span class="p" style="font-size:14px">Plik jest nadpisywany nową wersją.</span><span class="p" style="font-size:14px">Nowa wartość nie kasuje starej.</span></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);align-items:start"><b>Jak ocenić strukturę rynku?</b><span class="p" style="font-size:14px">Opinia wpisana ręcznie.</span><span class="p" style="font-size:14px">CR5 liczone z danych o firmach.</span></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);align-items:start"><b>Gdzie jest cała wiedza?</b><span class="p" style="font-size:14px">W wielu narzędziach naraz.</span><span class="p" style="font-size:14px">W jednej tabeli, z której czyta aplikacja.</span></div>
+      </div></div>
+      <div class="cap">Zestawienie ogólne, opisuje typowe praktyki, a nie konkretne produkty.</div>
+    </div>
+  </section>
+
+  <!-- DLACZEGO FLAGLER -->
+  <section id="dlaczego" class="sec" style="background:#ffffff">
+    <div class="wrap">
+      <div class="eyebrow">Dlaczego Flagler</div>
+      <h2 class="h2" style="max-width:780px">Research jest funkcją. Przewagą jest informacja.</h2>
+      <p class="lead">Wartość daje zgromadzona i uporządkowana wiedza o rynkach, a nie sam agent AI.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Ustrukturyzowana baza danych</h3><span class="b b-own">W makiecie</span></div><p class="p">Dane o rynkach i firmach trafiają do jednej tabeli, z której czyta cała aplikacja.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Historyczne dane rynkowe</h3><span class="b b-part">Częściowo</span></div><p class="p">Nowa wartość nie kasuje starej. W makiecie widać wartości z 2020 i 2025 oraz prognozę, pełne serie w przygotowaniu.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Powiązania w danych</h3><span class="b b-part">Częściowo</span></div><p class="p">Rynki i firmy są powiązane już w makiecie, a produkty i technologie są w przygotowaniu.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Transparentność źródeł</h3><span class="b b-own">W makiecie</span></div><p class="p">Przy liczbach widać źródło, datę, definicję i status dowodu.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Wyspecjalizowana metodyka</h3><span class="b b-own">W makiecie</span></div><p class="p">Ekrany odzwierciedlają kolejne kroki analizy rynku: wielkość, wzrost, struktura, łańcuch wartości i okazje.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Automatyczny monitoring</h3><span class="b b-soon">W przygotowaniu</span></div><p class="p">Śledzenie konkurencji, zmian regulacyjnych i trendów jest zaplanowane, ale jeszcze niedostępne.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Własna baza wiedzy</h3><span class="b b-soon">W przygotowaniu</span></div><p class="p">Miejsce na Twoje notatki i wnioski, które z czasem budują przewagę informacyjną.</p></div>
+        <div class="card" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px"><h3 style="margin:0;font-size:17px">Konfigurowalne modele decyzyjne</h3><span class="b b-soon">W przygotowaniu</span></div><p class="p">Frameworki i modele wspierające decyzje strategiczne, które dopasujesz do własnych kryteriów.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DANE -->
+  <section id="dane" class="sec" style="background:#f3f5f9">
+    <div class="wrap">
+      <div class="eyebrow">Dane</div>
+      <h2 class="h2" style="max-width:760px">Dane, którym można ufać</h2>
+      <p class="lead">Przy liczbach Flagler pokazuje źródło, link, datę publikacji, okres, definicję, jednostkę i status dowodu. Status mówi, jak bardzo można zaufać liczbie.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:32px">
+        <div class="card" style="padding:22px"><span class="b b-ok">Zweryfikowane</span><p class="p" style="margin-top:14px">Źródło zostało sprawdzone, a link do niego jest dostępny.</p></div>
+        <div class="card" style="padding:22px"><span class="b b-est">Szacunek</span><p class="p" style="margin-top:14px">Obliczenie własne lub oszacowanie z jawnymi założeniami.</p></div>
+        <div class="card" style="padding:22px"><span class="b b-ai">AI · niezweryfikowane</span><p class="p" style="margin-top:14px">Liczba z odpowiedzi AI, której źródła jeszcze nie sprawdzono.</p></div>
+        <div class="card" style="padding:22px"><span class="b b-fc">Prognoza</span><p class="p" style="margin-top:14px">Wartość przyszła, zależna od przyjętego scenariusza.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:32px">
+        <div class="card" style="padding:22px"><h3 style="margin:0 0 8px;font-size:17px">AI nie wymyśla danych</h3><p class="p">AI wspiera research, ale nie przedstawia niepotwierdzonych informacji jako faktów.</p></div>
+        <div class="card" style="padding:22px"><h3 style="margin:0 0 8px;font-size:17px">Historia nie jest nadpisywana po cichu</h3><p class="p">Nowa wartość nie kasuje starej, więc zmiany w czasie pozostają widoczne.</p></div>
+        <div class="card" style="padding:22px"><h3 style="margin:0 0 8px;font-size:17px">Wartość pochodna dziedziczy najsłabszy status</h3><p class="p">Wskaźnik policzony z danych o niższej pewności nie może wyglądać na pewniejszy niż jego składniki.</p></div>
+      </div>
+      <div class="card" style="padding:24px">
+        <h3 style="margin:0 0 8px;font-size:18px">Jedna tabela danych</h3>
+        <p class="p" style="max-width:820px">Dane wpisujesz w tabeli w stylu arkusza kalkulacyjnego: z formułami, walidacją, wklejaniem z Excela, wykrywaniem konfliktów i cofaniem zmian. Aplikacja czyta dane z tej tabeli, więc profil rynku, mapa i lista liderów korzystają z tych samych liczb.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DLA KOGO -->
+  <section class="sec" style="background:#ffffff">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:32px">Dla kogo jest Flagler</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:40px">
+        <div class="card" style="padding:26px">
+          <h3 style="margin:0 0 12px;font-size:19px">Dla Ciebie, jeśli jesteś</h3>
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3a424f"><li>właścicielem lub zarządzającym firmą z sektora MŚP,</li><li>founderem lub CEO,</li><li>dyrektorem strategii lub business development,</li><li>analitykiem lub konsultantem biznesowym,</li><li>przedsiębiorcą szukającym nowych możliwości rynkowych.</li></ul>
+        </div>
+        <div class="card" style="padding:26px">
+          <h3 style="margin:0 0 12px;font-size:19px">To nie jest dla Ciebie, jeśli</h3>
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3a424f"><li>szukasz gotowych raportów generowanych przez AI,</li><li>oczekujesz mentoringu biznesowego lub motywacji,</li><li>chcesz, żeby narzędzie podjęło decyzję za Ciebie.</li></ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn2" href="LandingApp.dc.html">Wróć do możliwości</a>
+        <a class="btn" href="LandingApp3.dc.html">Zobacz cennik i dołącz do listy</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = Object.assign({ tab: 'mapa' }, this.state || {});
+    const T = [
+      { k: 'mapa', label: 'Mapa rynków', nav: 0 },
+      { k: 'profil', label: 'Profil rynku', nav: 1 },
+      { k: 'liderzy', label: 'Liderzy', nav: 1 },
+      { k: 'porownanie', label: 'Porównanie', nav: 3 },
+      { k: 'tabela', label: 'Tabela danych', nav: 6 },
+      { k: 'zrodla', label: 'Źródła', nav: 5 },
+      { k: 'okazje', label: 'Okazje', nav: 4 },
+      { k: 'firma', label: 'Profil firmy', nav: 2 }
+    ];
+    const cur = T.find((t) => t.k === S.tab) || T[0];
+    const NAV = ['Mapa rynków', 'Profil rynku', 'Profil firmy', 'Porównanie', 'Okazje', 'Źródła', 'Wprowadzanie danych', 'Nauka'];
+    const own = { cls: 'b b-own', label: 'W makiecie' };
+    const soon = { cls: 'b b-soon', label: 'W przygotowaniu' };
+    const P = {
+      mapa: { pts: ['Przejdź od sekcji PKD do działów, klas, segmentów i nisz.', 'Szukaj po nazwie lub kodzie PKD, także poza filtrem profilu.', 'Przełącz widok tabeli i treemapy.'], tags: [Object.assign({ text: 'Tabela PKD, wyszukiwarka, treemap, filtr „Tylko z profilem”.' }, own), Object.assign({ text: 'Grupy gospodarki, filtry wartości, wzrostu i statusu danych, przełącznik wszystkich poziomów naraz oraz zaznaczanie pozycji do porównania.' }, own)] },
+      profil: { pts: ['Zobacz wielkość, wzrost i strukturę rynku na jednym ekranie.', 'Odróżnij dane, interpolację i prognozę.', 'Sprawdź wniosek z etykietą i ocenę atrakcyjności z osobną pewnością danych.'], tags: [Object.assign({ text: 'Zakładki, kafelki, wykres, wnioski i ocena.' }, own)] },
+      liderzy: { pts: ['Zobacz top 10 firm z przychodami, udziałem i wzrostem.', 'Sprawdź CR5 i CR10.', 'Zmień przychód firmy w tabeli danych i obserwuj zmianę struktury rynku.'], tags: [Object.assign({ text: 'Lista liderów dla rynku i segmentu, struktura liczona z danych.' }, own)] },
+      porownanie: { pts: ['Zestaw do pięciu pozycji z dowolnego poziomu hierarchii obok siebie.', 'Przeczytaj ostrzeżenia o różnych definicjach, nakładaniu się pozycji i niezweryfikowanych wartościach.', 'Ułóż ranking według własnych wag i presetów.'], tags: [Object.assign({ text: 'Wyszukiwarka dowolnych pozycji hierarchii, tabela metryk, ostrzeżenia, ranking z wagami i presety.' }, own)] },
+      tabela: { pts: ['Wpisuj dane jak w arkuszu: formuły, walidacja, widoki.', 'Wklej wiersze z Excela i rozstrzygnij konflikty.', 'Cofnij zmiany. Aplikacja czyta z tej samej tabeli.'], tags: [Object.assign({ text: 'Numery wierszy, litery kolumn, pasek formuły, kolumny fx, widoki, wklejanie, konflikty, cofanie.' }, own)] },
+      zrodla: { pts: ['Zobacz obie wartości tej samej metryki obok siebie.', 'Sprawdź definicję, datę i status każdego źródła.', 'Wróć do danych źródłowych przez link.'], tags: [Object.assign({ text: 'Źródła, rozbieżności i statusy dowodu.' }, own)] },
+      okazje: { pts: ['Przejrzyj ranking okazji z rozbiciem na czynniki.', 'Zobacz osobno pewność danych.', 'Otwórz rynek, którego dotyczy okazja.'], tags: [Object.assign({ text: 'Ranking okazji z jawnym wzorem.' }, own)] },
+      firma: { pts: ['Sprawdź przychody i marże firmy ze statusem danych.', 'Zobacz historię przychodów.', 'Porównaj firmę z konkurentami z rynku.'], tags: [Object.assign({ text: 'Profil firmy, przychody i konkurenci.' }, own)] }
+    };
+    const tabStyle = (on) => 'min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer;font-size:14px;font-weight:600;border:1px solid ' + (on ? '#1f4fd8' : '#c3c9d4') + ';background:' + (on ? '#e8eeff' : '#ffffff') + ';color:' + (on ? '#1a43bd' : '#14181f');
+    return {
+      tabs: T.map((t) => ({ label: t.label, selected: S.tab === t.k, pick: () => this.setState({ tab: t.k }), style: tabStyle(S.tab === t.k) })),
+      navItems: NAV.map((l, i) => ({ label: l, style: 'padding:8px 10px;font-size:13px;border-radius:8px;' + (i === cur.nav ? 'background:#1f4fd8;color:#ffffff;font-weight:600' : '') })),
+      tMapa: cur.k === 'mapa', tProfil: cur.k === 'profil', tLiderzy: cur.k === 'liderzy', tPorownanie: cur.k === 'porownanie',
+      tTabela: cur.k === 'tabela', tZrodla: cur.k === 'zrodla', tOkazje: cur.k === 'okazje', tFirma: cur.k === 'firma',
+      tabLabel: cur.label,
+      points: P[cur.k].pts.map((text) => ({ text })),
+      statusTags: P[cur.k].tags
+    };
+  }
+}
+</script>
+</body>
+</html>

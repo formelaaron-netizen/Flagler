@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kurs Market Intelligence — landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#f4f5f7}
+a{color:#1f4fd8}a:hover{color:#16389c}
+.btn-primary:hover{background:#16389c !important}
+.btn-secondary:hover{border-color:#1f4fd8 !important}
+.navlink:hover{color:#1f4fd8 !important}
+.mod:hover{border-color:#9db6f5}
+</style>
+</helmet>
+
+<div style="background:#f4f5f7;color:#14181f">
+
+  <!-- top bar -->
+  <header style="background:#ffffff;border-bottom:1px solid #e1e4e9">
+    <div style="max-width:1120px;margin:0 auto;padding:16px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-weight:700;font-size:20px;letter-spacing:-0.02em">Flagler</span>
+        <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:#f8e1e1;color:#8a2a2a">Wersja robocza</span>
+      </div>
+      <nav aria-label="Sekcje strony" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px">
+        <a class="navlink" href="#program" style="color:#14181f;text-decoration:none;font-size:14px">Program</a>
+        <a class="navlink" href="#jak" style="color:#14181f;text-decoration:none;font-size:14px">Jak to działa</a>
+        <a class="navlink" href="#faq" style="color:#14181f;text-decoration:none;font-size:14px">Pytania</a>
+        <a class="btn-primary" href="#zapis" style="padding:10px 16px;border-radius:10px;background:#1f4fd8;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600">Zapisz się</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section style="background:#ffffff;border-bottom:1px solid #e1e4e9">
+    <div style="max-width:1120px;margin:0 auto;padding:72px 32px 80px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+      <div style="flex:1 1 440px;min-width:0">
+        <div style="display:inline-block;font-size:13px;font-weight:600;color:#1a43bd;background:#e8eeff;padding:6px 12px;border-radius:99px;margin-bottom:20px">Kurs · Market Intelligence</div>
+        <h1 style="margin:0 0 18px;font-size:52px;line-height:1.08;letter-spacing:-0.03em;font-weight:800">Analiza rynku, którą da się obronić źródłem</h1>
+        <p style="margin:0 0 28px;font-size:18px;line-height:1.55;color:#3a424f;max-width:540px">Osiem modułów: od granic rynku po własny system researchu. Każda lekcja kończy się zadaniem, które wykonujesz na danych we Flaglerze, z podanym źródłem i statusem dowodu.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <a class="btn-primary" href="#zapis" style="padding:15px 24px;border-radius:12px;background:#1f4fd8;color:#ffffff;text-decoration:none;font-size:16px;font-weight:600">Zapisz się na kurs</a>
+          <a class="btn-secondary" href="Lekcja.dc.html" style="padding:14px 22px;border-radius:12px;background:#ffffff;border:1px solid #c5cad3;color:#14181f;text-decoration:none;font-size:16px;font-weight:600">Zobacz przykładową lekcję</a>
+        </div>
+      </div>
+
+      <!-- lesson preview card -->
+      <div style="flex:1 1 360px;min-width:0;max-width:480px">
+        <div style="background:#f4f5f7;border:1px solid #e1e4e9;border-radius:20px;padding:20px">
+          <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px">
+            <div style="font-size:12px;font-weight:600;color:#566170;margin-bottom:6px">MODUŁ 2 · WIELKOŚĆ RYNKU</div>
+            <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;margin-bottom:14px">TAM, SAM, SOM</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e1e4e9;border-radius:10px;font-size:14px"><span style="width:24px;height:24px;border-radius:99px;background:#e8eeff;color:#1a43bd;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">1</span>Definicje</div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e1e4e9;border-radius:10px;font-size:14px"><span style="width:24px;height:24px;border-radius:99px;background:#e8eeff;color:#1a43bd;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">2</span>Dwie metody szacowania</div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e1e4e9;border-radius:10px;font-size:14px"><span style="width:24px;height:24px;border-radius:99px;background:#e8eeff;color:#1a43bd;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span>Najczęstsze błędy</div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #9db6f5;border-radius:10px;font-size:14px;background:#e8eeff;font-weight:600;color:#14307f"><span style="width:24px;height:24px;border-radius:99px;background:#1f4fd8;color:#ffffff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">4</span>Zastosuj we Flaglerze</div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e1e4e9;border-radius:10px;font-size:14px"><span style="width:24px;height:24px;border-radius:99px;background:#e8eeff;color:#1a43bd;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">5</span>Zadanie</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:#566170;margin-top:12px;line-height:1.5">Tak wygląda każda lekcja: pojęcie, metoda, błędy, praktyka w narzędziu i zadanie.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- errors -->
+  <section style="max-width:1120px;margin:0 auto;padding:80px 32px 24px;box-sizing:border-box">
+    <div style="max-width:640px;margin-bottom:32px">
+      <h2 style="margin:0 0 12px;font-size:34px;line-height:1.15;letter-spacing:-0.02em;font-weight:700">Większość złych analiz rynku zaczyna się od jednej liczby bez źródła</h2>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#3a424f">Na kursie uczysz się rozpoznawać błędy, które najczęściej psują szacunki, zanim trafią do prezentacji.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:24px">
+        <div style="font-size:17px;font-weight:600;margin-bottom:8px">Mieszanie definicji rynku</div>
+        <div style="font-size:14px;line-height:1.6;color:#3a424f">Raz same usługi, raz usługi i produkty. Dwie liczby o „tym samym rynku” opisują dwa różne rynki.</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:24px">
+        <div style="font-size:17px;font-weight:600;margin-bottom:8px">Brak okresu i waluty</div>
+        <div style="font-size:14px;line-height:1.6;color:#3a424f">Liczby z różnych raportów zestawiane bez sprawdzenia roku i waluty nie nadają się do porównania.</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:24px">
+        <div style="font-size:17px;font-weight:600;margin-bottom:8px">SOM jako „1% rynku”</div>
+        <div style="font-size:14px;line-height:1.6;color:#3a424f">Udział, którego nie uzasadnia ani kanał sprzedaży, ani budżet, to życzenie, a nie szacunek.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section id="jak" style="max-width:1120px;margin:0 auto;padding:64px 32px 24px;box-sizing:border-box">
+    <h2 style="margin:0 0 8px;font-size:34px;line-height:1.15;letter-spacing:-0.02em;font-weight:700">Wiedza i dane w jednym narzędziu</h2>
+    <p style="margin:0 0 32px;font-size:16px;line-height:1.6;color:#3a424f;max-width:640px">Uczysz się pojęcia, a potem od razu stosujesz je na prawdziwym rynku w platformie.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+      <div style="background:#e8eeff;border:1px solid #c9d8fb;border-radius:14px;padding:24px">
+        <div style="font-size:13px;font-weight:700;color:#1a43bd;margin-bottom:10px">KROK 1</div>
+        <div style="font-size:18px;font-weight:600;color:#14307f;margin-bottom:8px">Poznajesz pojęcie</div>
+        <div style="font-size:14px;line-height:1.6;color:#243a78">Krótka lekcja z definicjami, metodami i typowymi błędami.</div>
+      </div>
+      <div style="background:#e8eeff;border:1px solid #c9d8fb;border-radius:14px;padding:24px">
+        <div style="font-size:13px;font-weight:700;color:#1a43bd;margin-bottom:10px">KROK 2</div>
+        <div style="font-size:18px;font-weight:600;color:#14307f;margin-bottom:8px">Stosujesz we Flaglerze</div>
+        <div style="font-size:14px;line-height:1.6;color:#243a78">Otwierasz profil rynku, sprawdzasz, skąd pochodzi liczba, i porównujesz ją z własnym szacunkiem.</div>
+      </div>
+      <div style="background:#e8eeff;border:1px solid #c9d8fb;border-radius:14px;padding:24px">
+        <div style="font-size:13px;font-weight:700;color:#1a43bd;margin-bottom:10px">KROK 3</div>
+        <div style="font-size:18px;font-weight:600;color:#14307f;margin-bottom:8px">Zapisujesz wynik z dowodem</div>
+        <div style="font-size:14px;line-height:1.6;color:#243a78">Wynik trafia do platformy ze źródłem i statusem dowodu, więc możesz go obronić.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- program -->
+  <section id="program" style="max-width:1120px;margin:0 auto;padding:64px 32px 24px;box-sizing:border-box">
+    <h2 style="margin:0 0 8px;font-size:34px;line-height:1.15;letter-spacing:-0.02em;font-weight:700">Program kursu</h2>
+    <p style="margin:0 0 28px;font-size:14px;line-height:1.6;color:#566170">Program roboczy: lista i kolejność modułów mogą się jeszcze zmienić.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 1</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Podstawy rynku</div><div style="font-size:14px;line-height:1.5;color:#3a424f">Rynek, branża, segment, nisza. Jak wyznaczać granice rynku.</div></div>
+      <a class="mod" href="Lekcja.dc.html" style="background:#ffffff;border:1px solid #9db6f5;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#14181f"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 2</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Wielkość rynku</div><div style="font-size:14px;line-height:1.5;color:#3a424f">TAM, SAM, SOM. Metody top-down i bottom-up oraz typowe błędy.</div><span style="align-self:flex-start;margin-top:auto;font-size:12px;font-weight:600;color:#1a43bd">Zobacz przykładową lekcję →</span></a>
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 3</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Wzrost rynku</div><div style="font-size:14px;line-height:1.5;color:#3a424f">CAGR, wzrost nominalny i realny, czynniki wzrostu, scenariusze.</div></div>
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 4</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Struktura i konkurencja</div><div style="font-size:14px;line-height:1.5;color:#3a424f">Fragmentacja, koncentracja, udziały, konsolidacja.</div></div>
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 5</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Łańcuch wartości</div><div style="font-size:14px;line-height:1.5;color:#3a424f">Kto zarabia na rynku i dlaczego. Rozkład marż między uczestnikami.</div></div>
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 6</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Modele biznesowe i ekonomika jednostkowa</div><div style="font-size:14px;line-height:1.5;color:#3a424f">CAC, LTV, marże, retencja. Jak ocenić, czy model się opłaca.</div></div>
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 7</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Mapowanie okazji</div><div style="font-size:14px;line-height:1.5;color:#3a424f">Luki rynkowe, rosnące segmenty, ocena atrakcyjności okazji.</div></div>
+      <div class="mod" style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:#566170">MODUŁ 8</div><div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Własny system researchu</div><div style="font-size:14px;line-height:1.5;color:#3a424f">Organizacja danych, źródła, AI Skills i praca we Flaglerze na co dzień.</div></div>
+    </div>
+  </section>
+
+  <!-- toolkit -->
+  <section style="max-width:1120px;margin:0 auto;padding:64px 32px 24px;box-sizing:border-box">
+    <h2 style="margin:0 0 8px;font-size:34px;line-height:1.15;letter-spacing:-0.02em;font-weight:700">Biblioteka narzędzi na co dzień</h2>
+    <p style="margin:0 0 28px;font-size:16px;line-height:1.6;color:#3a424f;max-width:640px">Materiały, z których korzystasz także poza lekcjami.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px"><div style="font-size:16px;font-weight:600;margin-bottom:6px">Frameworki</div><div style="font-size:14px;line-height:1.5;color:#566170">Gotowe schematy analizy rynku do wypełnienia.</div></div>
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px"><div style="font-size:16px;font-weight:600;margin-bottom:6px">Kalkulatory</div><div style="font-size:14px;line-height:1.5;color:#566170">Wielkość rynku, CAGR, ekonomika jednostkowa.</div></div>
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px"><div style="font-size:16px;font-weight:600;margin-bottom:6px">Case studies</div><div style="font-size:14px;line-height:1.5;color:#566170">Rozbiory rynków i firm z danymi i źródłami.</div></div>
+      <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:14px;padding:20px"><div style="font-size:16px;font-weight:600;margin-bottom:6px">AI Skills</div><div style="font-size:14px;line-height:1.5;color:#566170">Instrukcje dla AI do researchu z wymogiem źródeł.</div></div>
+    </div>
+  </section>
+
+  <!-- audience + instructor placeholders -->
+  <section style="max-width:1120px;margin:0 auto;padding:64px 32px 24px;box-sizing:border-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+      <div style="border:2px dashed #c5cad3;border-radius:14px;padding:24px;background:#ffffff">
+        <div style="font-size:12px;font-weight:700;color:#8a2a2a;margin-bottom:8px">DO UZUPEŁNIENIA</div>
+        <div style="font-size:19px;font-weight:600;margin-bottom:8px">Dla kogo jest ten kurs</div>
+        <div style="font-size:14px;line-height:1.6;color:#566170">[DLA KOGO: rola, branża, poziom doświadczenia, 2–3 sytuacje, w których kurs się przydaje]</div>
+      </div>
+      <div style="border:2px dashed #c5cad3;border-radius:14px;padding:24px;background:#ffffff">
+        <div style="font-size:12px;font-weight:700;color:#8a2a2a;margin-bottom:8px">DO UZUPEŁNIENIA</div>
+        <div style="font-size:19px;font-weight:600;margin-bottom:8px">Kto prowadzi</div>
+        <div style="font-size:14px;line-height:1.6;color:#566170">[PROWADZĄCY: imię, doświadczenie, jedno zdanie o tym, dlaczego warto mu zaufać]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- signup -->
+  <section id="zapis" style="max-width:1120px;margin:0 auto;padding:64px 32px 24px;box-sizing:border-box">
+    <div style="background:#14181f;color:#ffffff;border-radius:20px;padding:48px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+      <div style="flex:1 1 380px;min-width:0">
+        <h2 style="margin:0 0 12px;font-size:34px;line-height:1.15;letter-spacing:-0.02em;font-weight:700">Zacznij analizować rynki ze źródłem w ręku</h2>
+        <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#d3d8e0">Zapisz się, a damy znać, kiedy ruszy pierwsza edycja.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:13px;padding:6px 12px;border-radius:99px;border:1px dashed #8d97a6;color:#d3d8e0">[CENA]</span>
+          <span style="font-size:13px;padding:6px 12px;border-radius:99px;border:1px dashed #8d97a6;color:#d3d8e0">[TERMIN STARTU]</span>
+          <span style="font-size:13px;padding:6px 12px;border-radius:99px;border:1px dashed #8d97a6;color:#d3d8e0">[FORMA DOSTĘPU]</span>
+        </div>
+      </div>
+      <form style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px" action="#zapis">
+        <label for="email" style="font-size:14px;font-weight:600">Adres e-mail</label>
+        <input id="email" type="email" placeholder="imie@firma.pl" style="font:inherit;font-size:16px;padding:14px 16px;border-radius:10px;border:1px solid #8d97a6;background:#ffffff;color:#14181f;min-height:48px;box-sizing:border-box;width:100%">
+        <button class="btn-primary" type="button" style="font:inherit;font-size:16px;font-weight:600;padding:14px 20px;min-height:48px;border-radius:10px;border:0;background:#1f4fd8;color:#ffffff;cursor:pointer">Zapisz się na kurs</button>
+        <span style="font-size:12px;line-height:1.5;color:#b5bcc8">[ZGODA / POLITYKA PRYWATNOŚCI: do uzupełnienia]</span>
+      </form>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section id="faq" style="max-width:820px;margin:0 auto;padding:64px 32px 24px;box-sizing:border-box">
+    <h2 style="margin:0 0 24px;font-size:34px;line-height:1.15;letter-spacing:-0.02em;font-weight:700">Pytania</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+        <div style="background:#ffffff;border:1px solid #e1e4e9;border-radius:12px">
+          <button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.isOpen }}" style="font:inherit;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;min-height:56px;border:0;background:transparent;cursor:pointer;color:#14181f;font-size:16px;font-weight:600">
+            <span>{{ f.q }}</span>
+            <span aria-hidden="true" style="font-size:22px;color:#1f4fd8;line-height:1">{{ f.mark }}</span>
+          </button>
+          <sc-if value="{{ f.isOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 20px 20px;font-size:14px;line-height:1.65;color:#3a424f">{{ f.a }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer style="max-width:1120px;margin:0 auto;padding:48px 32px 56px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:#566170">
+    <span style="font-weight:700;font-size:16px;color:#14181f;letter-spacing:-0.02em">Flagler</span>
+    <span>Makieta robocza. Treści oznaczone w nawiasach kwadratowych wymagają uzupełnienia.</span>
+  </footer>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3700}}'>
+class Component extends DCLogic {
+renderVals() {
+  const open = (this.state && this.state.open !== undefined) ? this.state.open : 0;
+  const items = [
+    { q: 'Na jakich danych wykonuję zadania?', a: 'Zadania wykonujesz na danych we Flaglerze. Każdy wynik zapisujesz ze źródłem i statusem dowodu, żeby dało się go zweryfikować.' },
+    { q: 'Czy są materiały poza lekcjami?', a: 'Tak. Biblioteka narzędzi zawiera frameworki, kalkulatory, case studies i AI Skills, z których korzystasz także poza kursem.' },
+    { q: 'Czy program jest już ostateczny?', a: 'Nie. Lista i kolejność ośmiu modułów to wersja robocza, którą zawężamy przed produkcją. Przykładowa lekcja pokazuje docelowy format.' },
+    { q: 'Ile to kosztuje i kiedy start?', a: '[CENA I TERMIN: do uzupełnienia przed publikacją]' }
+  ];
+  return {
+    faqs: items.map((it, i) => ({
+      q: it.q,
+      a: it.a,
+      isOpen: open === i,
+      mark: open === i ? '–' : '+',
+      toggle: () => this.setState({ open: open === i ? -1 : i })
+    }))
+  };
+}
+}
+</script>
+</body>
+</html>
