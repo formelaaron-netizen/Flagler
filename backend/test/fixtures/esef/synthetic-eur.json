@@ -1,0 +1,57 @@
+{
+ "documentInfo": {
+  "note": "SYNTETYCZNY plik testowy (nie jest realnym raportem)"
+ },
+ "facts": {
+  "a": {
+   "value": "100000000",
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:SYNTHEURLEI",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   }
+  },
+  "b": {
+   "value": "20000000",
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+    "entity": "scheme:SYNTHEURLEI",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   }
+  },
+  "c": {
+   "value": "5000000",
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DepreciationAndAmortisationExpense",
+    "entity": "scheme:SYNTHEURLEI",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   }
+  },
+  "d": {
+   "value": "312",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:AverageNumberOfEmployees",
+    "entity": "scheme:SYNTHEURLEI",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "xbrli:pure"
+   }
+  },
+  "e": {
+   "value": "999",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:SYNTHEURLEI",
+    "period": "2023-01-01T00:00:00/2023-04-01T00:00:00",
+    "unit": "iso4217:EUR"
+   }
+  }
+ }
+}

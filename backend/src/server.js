@@ -264,6 +264,7 @@ function createServer(db, opts) {
       D.logEdit(db, 'public', 'waitlist_unsubscribe', 'waitlist', row.id, { email_hash: A.sha256(row.email).slice(0, 16) });
       return send(res, 200, { ok: true, unsubscribed: true });
     }
+    if (p.startsWith('/api/listed')) return require('./listed').handle({ db, req, res, p, m, url, send, requireWriter, HttpError, readBody, needLogin });
     if (p.startsWith('/api/ingest')) return require('./ingest/routes').handle({ db, req, res, p, m, url, send, requireWriter, HttpError });
     if (p.startsWith('/api')) throw new HttpError(404, 'Nie ma takiego zasobu');
 

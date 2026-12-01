@@ -22,7 +22,7 @@ function start() {
       });
       r.on('error', reject); if (data) r.write(data); r.end();
     });
-    res({ db, srv, call, close: () => srv.close() });
+    res({ db, srv, call, close: () => { srv.closeAllConnections(); srv.close(); } });
   }));
 }
 

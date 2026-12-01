@@ -1,0 +1,123 @@
+{
+ "data": [
+  {
+   "type": "filing",
+   "id": "15396",
+   "attributes": {
+    "period_end": "2024-03-31",
+    "country": "PL",
+    "fxo_id": "2594003WC65THEMYJH09-2024-03-31-ESEF-PL-0",
+    "date_added": "2024-07-04 14:31:45.196109",
+    "processed": "2024-07-04 15:02:18.177783",
+    "published": null,
+    "sha256": "a8d87fa7d6cf13cd7275103685f9b90efdbae7a69df24397446867b0ea44af29",
+    "viewer_url": "/2594003WC65THEMYJH09/2024-03-31/ESEF/PL/0/fte-2024-03-31-pl/reports/ixbrlviewer.html",
+    "package_url": "/2594003WC65THEMYJH09/2024-03-31/ESEF/PL/0/fte-2024-03-31-pl.zip",
+    "report_url": "/2594003WC65THEMYJH09/2024-03-31/ESEF/PL/0/fte-2024-03-31-pl/reports/fte-2024-03-31-pl.xhtml",
+    "json_url": "/2594003WC65THEMYJH09/2024-03-31/ESEF/PL/0/fte-2024-03-31-pl.json",
+    "error_count": 0,
+    "warning_count": 0,
+    "inconsistency_count": 0
+   },
+   "relationships": {
+    "entity": {
+     "links": {
+      "related": "/api/entities/2594003WC65THEMYJH09"
+     },
+     "data": {
+      "type": "entity",
+      "id": "577"
+     }
+    },
+    "validation_messages": {
+     "links": {
+      "related": "/api/filings/15396/validation_messages"
+     }
+    }
+   },
+   "links": {
+    "self": "/api/filings/15396"
+   }
+  },
+  {
+   "type": "filing",
+   "id": "15397",
+   "attributes": {
+    "period_end": "2024-03-31",
+    "country": "PL",
+    "fxo_id": "259400BRMBG9E27RG043-2024-03-31-ESEF-PL-0",
+    "date_added": "2024-07-04 14:31:47.658037",
+    "processed": "2024-07-04 15:02:45.392941",
+    "published": null,
+    "sha256": "054014fa5313b866983f4a2a73f3eaccde9962df958ff21d14d62e0418fc7427",
+    "viewer_url": "/259400BRMBG9E27RG043/2024-03-31/ESEF/PL/0/bcm-2024-03-31-pl/reports/ixbrlviewer.html",
+    "package_url": "/259400BRMBG9E27RG043/2024-03-31/ESEF/PL/0/bcm-2024-03-31-pl.zip",
+    "report_url": "/259400BRMBG9E27RG043/2024-03-31/ESEF/PL/0/bcm-2024-03-31-pl/reports/bcm-2024-03-31-pl.xhtml",
+    "json_url": "/259400BRMBG9E27RG043/2024-03-31/ESEF/PL/0/bcm-2024-03-31-pl.json",
+    "error_count": 0,
+    "warning_count": 0,
+    "inconsistency_count": 0
+   },
+   "relationships": {
+    "entity": {
+     "links": {
+      "related": "/api/entities/259400BRMBG9E27RG043"
+     },
+     "data": {
+      "type": "entity",
+      "id": "2482"
+     }
+    },
+    "validation_messages": {
+     "links": {
+      "related": "/api/filings/15397/validation_messages"
+     }
+    }
+   },
+   "links": {
+    "self": "/api/filings/15397"
+   }
+  }
+ ],
+ "included": [
+  {
+   "type": "entity",
+   "id": "577",
+   "attributes": {
+    "identifier": "2594003WC65THEMYJH09",
+    "name": "FABRYKI MEBLI FORTE S.A."
+   },
+   "relationships": {
+    "filings": {
+     "links": {
+      "related": "/api/entities/2594003WC65THEMYJH09/filings"
+     }
+    }
+   },
+   "links": {
+    "self": "/api/entities/2594003WC65THEMYJH09"
+   }
+  },
+  {
+   "type": "entity",
+   "id": "2482",
+   "attributes": {
+    "identifier": "259400BRMBG9E27RG043",
+    "name": "BETACOM Sp\u00f3\u0142ka Akcyjna"
+   },
+   "relationships": {
+    "filings": {
+     "links": {
+      "related": "/api/entities/259400BRMBG9E27RG043/filings"
+     }
+    }
+   },
+   "links": {
+    "self": "/api/entities/259400BRMBG9E27RG043"
+   }
+  }
+ ],
+ "meta": {
+  "count": 2
+ }
+}

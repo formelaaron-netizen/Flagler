@@ -1,0 +1,118 @@
+{
+ "documentInfo": {
+  "note": "Wycinek PRAWDZIWEGO raportu ESEF FORTE (filings.xbrl.org), tylko fakty bez wymiarow + 1 fakt-wabik z wymiarem"
+ },
+ "facts": {
+  "A636522efd77a411e99a51a67104198de_0": {
+   "value": "1030669000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2023-04-01T00:00:00/2024-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "A9c00d4c403184e8fa569af2510c8f4f7_1": {
+   "value": "1598422000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2022-01-01T00:00:00/2023-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "A2f8360fd4c7b4e8b9c53de983abf6ed8_14": {
+   "value": "-2467000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2023-04-01T00:00:00/2024-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "Aa27de61b39904facb8b6baa9e0d3f6e3_15": {
+   "value": "98426000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2022-01-01T00:00:00/2023-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "A3fc6920828a348f2ba35e32756ae8982_30": {
+   "value": "-60779000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2023-04-01T00:00:00/2024-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "Aa205642004a8497eb65747fe2cc0bc5c_31": {
+   "value": "87642000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2022-01-01T00:00:00/2023-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "Ac201678e4cdf4443b052bcfa47fab5c8_107": {
+   "value": "1438382000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2024-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "A6a450a599834442b985c9dbed9968a1b_108": {
+   "value": "1496103000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2023-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "Af186ce7381ce4696a04dbc8624d6d886_171": {
+   "value": "55254000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2023-04-01T00:00:00/2024-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "A93c714cc126c4d9ea42b5a811cef6c24_172": {
+   "value": "68709000",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2022-01-01T00:00:00/2023-04-01T00:00:00",
+    "unit": "iso4217:PLN"
+   }
+  },
+  "DECOY": {
+   "value": "1",
+   "decimals": -3,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:2594003WC65THEMYJH09",
+    "period": "2023-04-01T00:00:00/2024-04-01T00:00:00",
+    "unit": "iso4217:PLN",
+    "ifrs-full:ConsolidatedAndSeparateFinancialStatementsAxis": "ifrs-full:SeparateMember"
+   }
+  }
+ }
+}

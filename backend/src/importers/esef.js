@@ -36,7 +36,7 @@ const sleepDefault = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getText(url, opts, maxBytes) {
   const o = opts || {};
   if (o.sleep !== null) await (o.sleep || sleepDefault)(o.delayMs === undefined ? 1000 : o.delayMs);
-  const res = await (o.fetch || fetch)(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+  const res = await (o.fetch || fetch)(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(o.timeoutMs || 120000) });
   if (!res.ok) { const t = await res.text(); throw new Error('HTTP ' + res.status + ' dla ' + url + ': ' + t.slice(0, 120)); }
   const len = Number(res.headers && res.headers.get && res.headers.get('content-length'));
   const cap = maxBytes || MAX_BYTES;
@@ -218,6 +218,7 @@ function importFiling(db, filing, ex, rates, stats) {
 async function run(db, opts) {
   const o = opts || {};
   const stats = L.newStats();
+  try { db.exec('PRAGMA busy_timeout = 30000'); } catch (e) { /* ignore */ }
   const ins = db.prepare('INSERT OR IGNORE INTO metric(id,name,unit,definition) VALUES (?,?,?,?)');
   METRICS.forEach((m) => ins.run(...m));
   const { filings, count } = o.filings ? { filings: o.filings, count: o.filings.length } : await listFilings(o);
@@ -239,6 +240,7 @@ async function run(db, opts) {
         fs.writeFileSync(cacheFile, JSON.stringify({ json_url: f.json_url, sha256: f.sha256, fetched_at: new Date().toISOString(), ex }));
       }
     } catch (e) {
+      if (o.log) o.log('POMINIĘTO ' + (f.name || f.lei) + ': ' + e.message.slice(0, 80));
       if (e.tooBig) sum.tooBig++; else { sum.failed++; if (sum.errors.length < 10) sum.errors.push((f.name || f.lei) + ': ' + e.message.slice(0, 120)); }
       continue;
     }
@@ -248,6 +250,7 @@ async function run(db, opts) {
     const rates = {};
     for (const k of need) { const [c, y] = k.split('|'); rates[c + y] = await getRate(c, y, o, rateCache); }
     importFiling(db, f, ex, rates, stats);
+    if (o.log) o.log((f.name || f.lei) + ' ' + ex.periods.length + ' okres(y)');
     if (ex.periods.some((p) => p.revenue)) sum.withRevenue++;
   }
   sum.companies = db.prepare("SELECT COUNT(*) c FROM company WHERE id LIKE 'lei-%'").get().c;

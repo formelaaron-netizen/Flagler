@@ -15,7 +15,7 @@ async function main() {
     if (!only && name === 'esef') continue;
     process.stdout.write(name.padEnd(9));
     try {
-      const s = await require(MOD[name]).run(db, {});
+      const s = await require(MOD[name]).run(db, { log: process.env.IMPORT_LOG ? (m) => console.error(m) : null });
       console.log('zapisano', s.saved, '| pominięto (już były)', s.skipped, '| n/d (null)', s.nulls, s.cpiNote ? '| UWAGA: ' + s.cpiNote : '');
       if (s.summary) console.log(JSON.stringify(s.summary));
     } catch (e) { console.log('BŁĄD:', e.message); process.exitCode = 1; }
