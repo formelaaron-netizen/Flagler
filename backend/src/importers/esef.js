@@ -35,8 +35,16 @@ const sleepDefault = (ms) => new Promise((r) => setTimeout(r, ms));
 // --- sieć z limitem rozmiaru i uprzejmym tempem ---
 async function getText(url, opts, maxBytes) {
   const o = opts || {};
-  if (o.sleep !== null) await (o.sleep || sleepDefault)(o.delayMs === undefined ? 1000 : o.delayMs);
-  const res = await (o.fetch || fetch)(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(o.timeoutMs || 120000) });
+  if (o.sleep !== null) await (o.sleep || sleepDefault)(o.delayMs === undefined ? 2000 : o.delayMs);
+  let res;
+  for (let attempt = 0; ; attempt++) {
+    res = await (o.fetch || fetch)(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(o.timeoutMs || 120000) });
+    if (res.status !== 429 || attempt >= 5) break;
+    const ra = Number(res.headers && res.headers.get && res.headers.get('retry-after'));
+    try { await res.text(); } catch (e) { /* ignore */ }
+    const wait = ((ra && ra < 120) ? ra : 15 * (attempt + 1)) * 1000;   // uprzejmy backoff po 429
+    await (o.sleep === null ? Promise.resolve() : (o.sleep || sleepDefault)(o.backoffMs === undefined ? wait : o.backoffMs));
+  }
   if (!res.ok) { const t = await res.text(); throw new Error('HTTP ' + res.status + ' dla ' + url + ': ' + t.slice(0, 120)); }
   const len = Number(res.headers && res.headers.get && res.headers.get('content-length'));
   const cap = maxBytes || MAX_BYTES;
