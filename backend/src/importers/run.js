@@ -2,8 +2,8 @@
 // Użycie: node src/importers/run.js [--only bdl|eurostat|nbp|csv] [--db plik.sqlite]
 // Kolejność: eurostat -> nbp (potrzebuje obrotu Eurostat) -> bdl -> csv. Idempotentne.
 const D = require('../db');
-const ORDER = ['eurostat', 'nbp', 'bdl', 'csv'];
-const MOD = { eurostat: './eurostat', nbp: './nbp', bdl: './bdl', csv: './csv_manual' };
+const ORDER = ['eurostat', 'nbp', 'bdl', 'csv', 'esef'];  // esef tylko z --only esef (ok. 880 raportów, wolne)
+const MOD = { eurostat: './eurostat', nbp: './nbp', bdl: './bdl', csv: './csv_manual', esef: './esef' };
 
 async function main() {
   const a = process.argv.slice(2);
@@ -12,10 +12,12 @@ async function main() {
   const db = D.open(file);
   for (const name of ORDER) {
     if (only && only !== name) continue;
+    if (!only && name === 'esef') continue;
     process.stdout.write(name.padEnd(9));
     try {
       const s = await require(MOD[name]).run(db, {});
       console.log('zapisano', s.saved, '| pominięto (już były)', s.skipped, '| n/d (null)', s.nulls, s.cpiNote ? '| UWAGA: ' + s.cpiNote : '');
+      if (s.summary) console.log(JSON.stringify(s.summary));
     } catch (e) { console.log('BŁĄD:', e.message); process.exitCode = 1; }
   }
 }
