@@ -39,6 +39,7 @@ try {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 })).newPage();
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  const nf = []; page.on('response', (r) => { if (r.status() === 404) nf.push(r.url()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   // 1) pusta baza
   await start();
@@ -48,7 +49,7 @@ try {
   ok(/Spółki giełdowe/.test(await page.locator('nav').innerText()), 'nawigacja ma "Spółki giełdowe"');
   await stop();
   // 2) dane syntetyczne
-  addData(); await start();
+  addData(); await start(); await page.goto('about:blank');
   await page.goto(BASE + '/#/gielda'); await page.waitForSelector('main table');
   let t = await page.locator('main').innerText();
   ok(/Alfa/.test(t) && /Beta SYNT/.test(t) && /Gamma SYNT/.test(t), 'lista: trzy spółki');
@@ -81,7 +82,9 @@ try {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(BASE + '/#/gielda/lei-TESTA'); await page.waitForSelector('main svg'); await page.waitForTimeout(200);
   ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 362, 'profil 360 px: brak poziomego przewijania');
-  ok(errors.length === 0, 'brak błędów konsoli' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
+  ok(nf.every((u) => /lei-NIE/.test(u)), 'jedyny 404 to oczekiwany lei-NIE');
+  const real = errors.filter((e) => !/Failed to load resource.*404/.test(e));
+  ok(real.length === 0, 'brak błędów konsoli' + (real.length ? ': ' + real.slice(0, 3).join(' | ') : ''));
   await browser.close();
 } finally { await stop(); }
 console.log(fail ? fail + ' błędów' : 'wszystko OK'); process.exit(fail ? 1 : 0);

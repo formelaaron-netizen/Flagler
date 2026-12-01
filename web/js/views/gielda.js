@@ -12,6 +12,7 @@ async function get(path) {
 const mln = (v) => (v === null || v === undefined ? 'n/d' : (Math.abs(v) >= 1000 ? fmt(v / 1000, 2) + ' mld zł' : fmt(v, 1) + ' mln zł'));
 const pct = (v, d) => (v === null || v === undefined ? 'n/d' : fmt(v, d === undefined ? 1 : d) + '%');
 const signed = (v, unit) => (v === null || v === undefined ? 'n/d' : (v > 0 ? '+' : '') + fmt(v, 1) + unit);
+const lat = (n) => (n === 1 ? 'rok' : (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'lata' : 'lat'));
 const f = { q: '', sort: 'revenue', group: '' };
 const EMPTY = 'Dane spółek giełdowych są w trakcie importu: uruchom npm run import -- --only esef';
 const CATS = ['strategia', 'M&A', 'inwestycje', 'ryzyko', 'ESG', 'wyniki'];
@@ -81,7 +82,7 @@ function chart(rev, mar) {
     g.appendChild(svg('polyline', { points: line.map((q) => q[0] + ',' + q[1]).join(' '), fill: 'none', stroke: '#b45309', 'stroke-width': 2 }));
     line.forEach((q) => {
       g.appendChild(svg('circle', { cx: q[0], cy: q[1], r: 3.5, fill: '#b45309' }));
-      g.appendChild(svg('text', { x: q[0] + 6, y: q[1] - 6, 'font-size': 11, fill: '#7a3b05' }, fmt(q[2], 1) + '%'));
+      g.appendChild(svg('text', { x: q[0] + 6, y: q[1] - 6, 'font-size': 11, fill: '#7a3b05', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, fmt(q[2], 1) + '%'));
     });
   }
   return g;
@@ -119,7 +120,7 @@ async function profile(id, rerender) {
     card('Wskaźniki',
       h('div', { class: 'grid g3' },
         h('div', null, h('div', { class: 'lbl muted small' }, 'Wzrost przychodów (CAGR)'), h('div', { class: 'val', style: 'font-size:22px;font-weight:700' }, ind.enough_years ? pct(ind.revenue_cagr_pct) : 'za mało lat danych'),
-          h('div', { class: 'small muted' }, ind.enough_years && ind.revenue_cagr_span ? 'nominalny w PLN, ' + ind.revenue_cagr_span.from + '–' + ind.revenue_cagr_span.to + ' (' + ind.revenue_cagr_span.years + ' lat)' : 'Potrzeba co najmniej 3 lat; jest ' + years + '.')),
+          h('div', { class: 'small muted' }, ind.enough_years && ind.revenue_cagr_span ? 'nominalny w PLN, ' + ind.revenue_cagr_span.from + '–' + ind.revenue_cagr_span.to + ' (' + ind.revenue_cagr_span.years + ' ' + lat(ind.revenue_cagr_span.years) + ')' : 'Potrzeba co najmniej 3 lat; jest ' + years + '.')),
         h('div', null, h('div', { class: 'lbl muted small' }, 'Zmiana marży EBITDA'), h('div', { style: 'font-size:22px;font-weight:700' }, ind.margin_trend_pp === null ? 'za mało lat danych' : signed(ind.margin_trend_pp, ' pkt proc.')),
           h('div', { class: 'small muted' }, ind.margin_trend_span ? ind.margin_trend_span.from + '–' + ind.margin_trend_span.to : 'Potrzeba co najmniej 3 lat marży.')),
         h('div', null, h('div', { class: 'lbl muted small' }, 'Rotacja aktywów'), h('div', { style: 'font-size:22px;font-weight:700' }, ind.asset_turnover === null ? 'n/d' : fmt(ind.asset_turnover, 2) + ' x'),
