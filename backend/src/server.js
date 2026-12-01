@@ -5,6 +5,12 @@ const crypto = require('node:crypto');
 const D = require('./db');
 const { migrate } = require('./migrate');
 const { exportFlaglerDb } = require('./export');
+const fs = require('node:fs');
+const path = require('node:path');
+const A = require('./auth');
+const S = require('./security');
+const mailer = require('./mailer');
+const WEB_DIR = path.join(__dirname, '..', '..', 'web');
 
 const MAX_BODY = 1024 * 1024;
 const STATUSES = ['ai', 'est', 'ok'];
@@ -15,11 +21,9 @@ class HttpError extends Error { constructor(code, msg) { super(msg); this.code =
 
 function send(res, code, body) {
   const s = JSON.stringify(body);
-  res.writeHead(code, {
-    'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(s),
-    'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
-  });
+  const h = Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(s), 'Cache-Control': 'no-store' }, S.baseHeaders(), res._h || {});
+  if (res._cookie) h['Set-Cookie'] = res._cookie;
+  res.writeHead(code, h);
   res.end(s);
 }
 
@@ -43,20 +47,29 @@ function isLocal(req) {
   const a = req.socket.remoteAddress || '';
   return a === '127.0.0.1' || a === '::1' || a === '::ffff:127.0.0.1';
 }
-function requireAdmin(req) {
+const isWriter = (u) => !!u && (u.role === 'analyst' || u.role === 'admin');
+// Zapis: sesja analityka/admina; skrypty: X-Admin-Key (gdy FLAGLER_ADMIN_KEY ustawione);
+// lokalnie bez logowania tylko w dev, bez klucza i gdy nie ma jeszcze żadnego konta.
+function requireWriter(db, req) {
+  const u = A.userFromRequest(db, req);
+  if (isWriter(u)) return u.email;
   const key = process.env.FLAGLER_ADMIN_KEY;
-  if (key) {
-    const got = String(req.headers['x-admin-key'] || '');
-    const a = Buffer.from(got), b = Buffer.from(key);
-    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw new HttpError(403, 'Brak uprawnień: nieprawidłowy klucz administratora');
-  } else if (!isLocal(req)) throw new HttpError(403, 'Zapis dozwolony tylko lokalnie albo z kluczem X-Admin-Key');
-  return 'admin';
+  if (key && req.headers['x-admin-key']) {
+    const a = Buffer.from(String(req.headers['x-admin-key'])), b = Buffer.from(key);
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return 'admin-key';
+    throw new HttpError(403, 'Brak uprawnień: nieprawidłowy klucz administratora');
+  }
+  const noUsers = db.prepare('SELECT COUNT(*) c FROM users').get().c === 0;
+  if (!key && noUsers && process.env.NODE_ENV !== 'production' && isLocal(req)) return 'local-dev';
+  throw new HttpError(u ? 403 : 401, u ? 'Brak uprawnień: wymagana rola analityka' : 'Wymagane logowanie');
 }
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
-function createServer(db) {
+function createServer(db, opts) {
   migrate(db);
+  const limiter = S.createLimiter((opts && opts.rate) || {});
+  const PUBLIC_URL = () => (process.env.FLAGLER_PUBLIC_URL || 'http://localhost:' + (process.env.PORT || 8787)).replace(/\/+$/, '');
   const q = (sql, ...a) => db.prepare(sql).all(...a);
   const one = (sql, ...a) => db.prepare(sql).get(...a);
 
@@ -114,11 +127,54 @@ function createServer(db) {
     const url = new URL(req.url, 'http://x');
     const p = url.pathname.replace(/\/+$/, '') || '/';
     const m = req.method;
-    if (m === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' }); return res.end(); }
+    res._h = S.corsHeaders(req);
+    const ip = req.socket.remoteAddress || 'x';
+    if (p.startsWith('/api') && !limiter(ip, S.isStrict(p))) { res._h['Retry-After'] = '60'; throw new HttpError(429, 'Zbyt wiele żądań, spróbuj za chwilę'); }
+    if (m === 'OPTIONS') { res.writeHead(204, Object.assign({}, S.baseHeaders(), res._h)); return res.end(); }
+    const needLogin = () => { if (process.env.FLAGLER_REQUIRE_LOGIN === '1' && !A.userFromRequest(db, req)) throw new HttpError(401, 'Wymagane logowanie'); };
+
+    // --- konta ---
+    if (m === 'POST' && p === '/api/auth/register') {
+      if (process.env.FLAGLER_OPEN_REGISTRATION !== '1') throw new HttpError(403, 'Rejestracja jest zamknięta');
+      const b = await readBody(req);
+      const email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
+      if (!EMAIL.test(email)) throw new HttpError(400, 'Niepoprawny adres e-mail');
+      if (typeof b.password !== 'string' || b.password.length < A.MIN_PW) throw new HttpError(400, 'Hasło musi mieć co najmniej ' + A.MIN_PW + ' znaków');
+      if (one('SELECT id FROM users WHERE email=?', email)) throw new HttpError(409, 'Konto już istnieje');
+      const boot = String(process.env.FLAGLER_BOOTSTRAP_ADMIN_EMAIL || '').trim().toLowerCase();
+      const first = one('SELECT COUNT(*) c FROM users').c === 0;
+      const role = first && boot && boot === email ? 'admin' : 'client';
+      const r = db.prepare('INSERT INTO users(email,password_hash,role) VALUES (?,?,?)').run(email, A.hashPassword(b.password), role);
+      D.logEdit(db, 'public', 'register', 'user', Number(r.lastInsertRowid), { role });
+      S.log({ ev: 'register', email, role });
+      return send(res, 201, { ok: true, role });
+    }
+    if (m === 'POST' && p === '/api/auth/login') {
+      const b = await readBody(req);
+      const email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
+      const u = email ? one('SELECT * FROM users WHERE email=?', email) : null;
+      // stały koszt także dla nieistniejącego konta
+      const ok = A.verifyPassword(String(b.password || ''), u ? u.password_hash : 'scrypt$00$00');
+      if (!u || !ok) { S.log({ ev: 'login_fail', email }); throw new HttpError(401, 'Nieprawidłowy e-mail lub hasło'); }
+      const s = A.createSession(db, u.id);
+      res._cookie = A.cookieHeader(s.token, 14 * 86400);
+      S.log({ ev: 'login', email, role: u.role });
+      return send(res, 200, { ok: true, user: { email: u.email, role: u.role } });
+    }
+    if (m === 'POST' && p === '/api/auth/logout') {
+      A.destroySession(db, req);
+      res._cookie = A.cookieHeader('', 0);
+      return send(res, 200, { ok: true });
+    }
+    if (m === 'GET' && p === '/api/auth/me') {
+      const u = A.userFromRequest(db, req);
+      return send(res, 200, { user: u ? { email: u.email, role: u.role } : null });
+    }
 
     if (m === 'GET' && p === '/api/health') return send(res, 200, { ok: true, segments: one('SELECT COUNT(*) c FROM segment').c, observations: one('SELECT COUNT(*) c FROM observation').c });
-    if (m === 'GET' && p === '/api/flagler-db') return send(res, 200, exportFlaglerDb(db));
+    if (m === 'GET' && p === '/api/flagler-db') { needLogin(); return send(res, 200, exportFlaglerDb(db)); }
 
+    if (m === 'GET' && p.startsWith('/api/segments')) needLogin();
     if (m === 'GET' && p === '/api/segments') {
       const where = [], args = [];
       if (url.searchParams.has('parent')) {
@@ -163,12 +219,12 @@ function createServer(db) {
     }
 
     if (m === 'POST' && p === '/api/observations') {
-      const actor = requireAdmin(req);
+      const actor = requireWriter(db, req);
       const id = postObservation(await readBody(req), actor);
       return send(res, 201, { id });
     }
     if (m === 'POST' && p === '/api/sources') {
-      const actor = requireAdmin(req);
+      const actor = requireWriter(db, req);
       const b = await readBody(req);
       if (!b.name || typeof b.name !== 'string') throw new HttpError(400, 'Źródło wymaga nazwy');
       let id; try { id = D.addSource(db, b); } catch (e) { throw new HttpError(400, e.message); }
@@ -183,9 +239,12 @@ function createServer(db) {
       if (b.consent !== true || typeof b.consent_text !== 'string' || !b.consent_text.trim()) throw new HttpError(400, 'Wymagana zgoda wraz z treścią zgody');
       if (one('SELECT id FROM waitlist WHERE email=?', email)) return send(res, 200, { ok: true, message: 'Jeśli adres jest poprawny, wyślemy wiadomość potwierdzającą.' });
       const token = crypto.randomBytes(24).toString('hex');
-      db.prepare('INSERT INTO waitlist(email,consent_text,confirm_token,role,price_answer) VALUES (?,?,?,?,?)')
-        .run(email, b.consent_text.trim(), token, b.role ? String(b.role).slice(0, 100) : null, b.price_answer ? String(b.price_answer).slice(0, 200) : null);
-      D.logEdit(db, 'public', 'waitlist_signup', 'waitlist', null, { consent: true });
+      const unsub = crypto.randomBytes(24).toString('hex');
+      db.prepare('INSERT INTO waitlist(email,consent_text,confirm_token,unsub_token,role,price_answer) VALUES (?,?,?,?,?,?)')
+        .run(email, b.consent_text.trim(), token, unsub, b.role ? String(b.role).slice(0, 100) : null, b.price_answer ? String(b.price_answer).slice(0, 200) : null);
+      D.logEdit(db, 'public', 'waitlist_signup', 'waitlist', null, { consent: true, email_hash: A.sha256(email).slice(0, 16) });
+      await mailer.send(db, { to: email, subject: 'Potwierdź zapis na listę oczekujących Flaglera',
+        text: 'Potwierdź zapis: ' + PUBLIC_URL() + '/api/waitlist/confirm?token=' + token + '\n\nJeśli to nie Ty, zignoruj tę wiadomość albo wypisz się: ' + PUBLIC_URL() + '/api/waitlist/unsubscribe?token=' + unsub + '\n' });
       const out = { ok: true, message: 'Jeśli adres jest poprawny, wyślemy wiadomość potwierdzającą.' };
       if (process.env.NODE_ENV !== 'production') out.dev_token = token;
       return send(res, 201, out);
@@ -197,13 +256,31 @@ function createServer(db) {
       if (!row.confirmed_at) { db.prepare("UPDATE waitlist SET confirmed_at=datetime('now') WHERE id=?").run(row.id); D.logEdit(db, 'public', 'waitlist_confirm', 'waitlist', row.id, null); }
       return send(res, 200, { ok: true, confirmed: true });
     }
+    if (m === 'GET' && p === '/api/waitlist/unsubscribe') {
+      const token = url.searchParams.get('token') || '';
+      const row = token ? one('SELECT id, email FROM waitlist WHERE unsub_token=?', token) : null;
+      if (!row) throw new HttpError(404, 'Nieprawidłowy lub wygasły token');
+      db.prepare('DELETE FROM waitlist WHERE id=?').run(row.id);
+      D.logEdit(db, 'public', 'waitlist_unsubscribe', 'waitlist', row.id, { email_hash: A.sha256(row.email).slice(0, 16) });
+      return send(res, 200, { ok: true, unsubscribed: true });
+    }
+    if (p.startsWith('/api')) throw new HttpError(404, 'Nie ma takiego zasobu');
+
+    // --- statyki z ../web ---
+    if ((m === 'GET' || m === 'HEAD') && fs.existsSync(WEB_DIR)) {
+      const f = S.resolveStatic(WEB_DIR, url.pathname);
+      if (!f) throw new HttpError(404, 'Nie ma takiego zasobu');
+      const data = fs.readFileSync(f.file);
+      res.writeHead(200, Object.assign({ 'Content-Type': f.mime, 'Content-Length': data.length, 'Cache-Control': 'no-cache' }, S.baseHeaders()));
+      return res.end(m === 'HEAD' ? undefined : data);
+    }
     throw new HttpError(404, 'Nie ma takiego zasobu');
   }
 
   return http.createServer((req, res) => {
     route(req, res).catch((e) => {
       if (e instanceof HttpError) return send(res, e.code, { error: e.message });
-      console.error(e);
+      S.log({ ev: 'server_error', msg: String(e && e.message).slice(0, 200) });
       send(res, 500, { error: 'Błąd serwera' });
     });
   });
