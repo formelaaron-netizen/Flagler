@@ -34,7 +34,7 @@ function parseJsonStat(j) {
 
 function flagNote(r) {
   if (r.value !== null) return r.flag ? 'Flaga Eurostatu: ' + r.flag : null;
-  return 'Brak wartości w Eurostat' + (r.flag ? ' (flaga ' + r.flag + ': c = poufne)' : ' (nie dotyczy / brak danych)') + '; zapisane celowo jako n/d';
+  return 'Brak wartości w Eurostat' + (r.flag ? ' (flaga ' + r.flag + ': C = dane poufne)' : ' (nie dotyczy / brak danych)') + '; zapisane celowo jako n/d';
 }
 
 function importDoc(db, text, meta, stats) {

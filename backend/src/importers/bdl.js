@@ -54,7 +54,9 @@ async function run(db, opts) {
     importVar(db, spec, raw, stats); await sleep(delay);
   }
   if (!o.skipCpi) {
-    const { pick, list } = await findCpiVariable(o); await sleep(delay);
+    let found;
+    try { found = await findCpiVariable(o); } catch (e) { stats.cpiNote = 'CPI pominięte: ' + e.message.slice(0, 160); return stats; }
+    const { pick, list } = found; await sleep(delay);
     if (!pick) { stats.cpiNote = 'Nie znaleziono zmiennej CPI (rok poprzedni = 100) w P2955; pierwsze zmienne: ' + JSON.stringify(list.slice(0, 5)); return stats; }
     db.prepare("INSERT OR IGNORE INTO segment(id,name,level) VALUES ('PL_MACRO','Polska: dane makro',0)").run();
     const spec = { id: pick.id, metric: 'cpi', segment: 'PL_MACRO', subject: 'P2955', title: 'Wskaźnik cen towarów i usług konsumpcyjnych: ' + pick.n1 + ' ' + (pick.n2 || '') + ' ' + (pick.n3 || ''), unit: '%' };
