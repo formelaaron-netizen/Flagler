@@ -63,13 +63,14 @@ try {
   ok(/działu nadrzędnego/i.test(f), 'węższy rynek: link do działu nadrzędnego, bez dziedziczenia liczb');
   await page.goto(BASE + '/#/mapa'); await page.waitForSelector('main table'); await page.waitForTimeout(400);
   const m0 = await page.locator('main').innerText();
-  ok(/dostępne dla \d+ z \d+ działów PKD/.test(m0), 'Mapa: baner pokrycia wskaźników');
+  ok(/dla \d+ z \d+ działów PKD/.test(m0), 'Mapa: baner pokrycia wskaźników');
+  ok(!/Obrót \(GUS\/Eurostat\)/.test(m0), 'Mapa: jedna kolumna wartości (bez dublującego obrotu)');
   await page.goto(BASE + '/#/mapa/M'); await page.waitForSelector('main table'); await page.waitForTimeout(300);
-  ok(/Podmioty/i.test(await page.locator('main').innerText()) && /Marża \(proxy\)/i.test(await page.locator('main').innerText()), 'Mapa: kolumny wskaźników');
+  ok(/Firmy/i.test(await page.locator('main').innerText()) && /Marża operacyjna \(proxy\)/i.test(await page.locator('main').innerText()), 'Mapa: kolumny wskaźników');
   const sorted = await page.evaluate(() => [...document.querySelectorAll('th[aria-sort]')].map((x) => x.textContent + ':' + x.getAttribute('aria-sort')));
   ok(sorted.length >= 5, 'Mapa: nagłówki z aria-sort (' + sorted.length + ')');
-  await page.click('th button:has-text("Obrót")'); await page.waitForTimeout(400);
-  ok(/Obrót \(GUS\/Eurostat\)/i.test(await page.locator('main').innerText()), 'Mapa: sortowanie po obrocie nie psuje widoku');
+  await page.click('th button:has-text("Firmy")'); await page.waitForTimeout(400);
+  ok(/Firmy/i.test(await page.locator('main').innerText()) && (await page.locator('th[aria-sort="descending"]').count()) === 1, 'Mapa: sortowanie po liczbie firm nie psuje widoku');
   await page.check('text=Tylko z wskaźnikami GUS/Eurostat'); await page.waitForTimeout(400);
   const only = await page.locator('main tbody tr').count();
   ok(only >= 1 && only <= 3, 'Mapa: filtr "tylko z wskaźnikami" (' + only + ' wiersz/e)');

@@ -1,5 +1,5 @@
 import { h, svg, card, badge, demoBadge, note, link, ext, setSelected, getSelected, getCompare, setCompare } from '../ui.js';
-import { derive, score, fmt, num, validLink, eff, isDemoNode, pathOf, indexDb, series, FACTOR_LABELS, MISSING_TEXT, WEIGHTS, THRESH } from '../model.js';
+import { derive, score, fmt, num, validLink, isDemoNode, pathOf, indexDb, series, forecastUsable, plausibility, scoreText, FACTOR_LABELS, MISSING_TEXT, WEIGHTS, THRESH } from '../model.js';
 import { conclusion } from './pulpit.js';
 import { getMarketStats } from '../api.js';
 import { statsCard, techCard, parentHint } from './stats_blocks.js';
@@ -31,7 +31,8 @@ function chart(d) {
     g.appendChild(svg('text', { x: x + bw / 2, y: y - 4, 'text-anchor': 'middle', 'font-size': 11, fill: '#0f1a2e' }, (p.kind === 'interp' ? '~' : '') + fmt(p.v)));
     g.appendChild(svg('text', { x: x + bw / 2, y: H - 14, 'text-anchor': 'middle', 'font-size': 11, fill: '#566170' }, String(p.year) + (p.kind === 'fc' ? ' (prog.)' : p.kind === 'interp' ? ' ~' : '')));
   });
-  return h('div', null, g, h('p', { class: 'small muted' }, 'Wartość rynku w Polsce, mld zł, ceny bieżące (nominalnie). „~” oznacza interpolację między dwoma znanymi latami, nie dane. Ciemnozielone słupki to prognoza.'));
+  const hasInterp = s.some((x) => x.kind === 'interp'), hasFc = s.some((x) => x.kind === 'fc');
+  return h('div', null, g, h('p', { class: 'small muted' }, 'Wartość rynku w Polsce, mld zł, ceny bieżące (nominalnie).' + (d.official ? ' Każdy słupek historyczny to rok z danymi Eurostat/GUS.' : '') + (hasInterp ? ' „~” oznacza interpolację między dwoma znanymi latami, nie dane.' : '') + (hasFc ? ' Ciemnozielone słupki to prognoza ze źródła o statusie ' + (d.fcSt === 'demo' ? 'DEMO' : 'prognoza') + '.' : '') + (d.official && d.fcg !== null && !forecastUsable(d) ? ' Prognozy demonstracyjnej nie doklejamy do danych oficjalnych.' : '')));
 }
 
 
@@ -73,8 +74,13 @@ export async function render({ db, arg, rerender }) {
 
   // co sprawdzić najpierw
   const check = [];
-  if (d.size !== null && d.sizeSt !== 'ok') check.push('Wartość rynku (' + fmt(d.size) + ' mld zł): ' + (d.sizeSt === 'ai' ? 'brak sprawdzonego źródła' : 'szacunek, nie dana pierwotna') + (validLink(n.link) ? '' : ', brak linku'));
-  d.leaders.slice(0, 5).forEach((l) => { if (l.status !== 'ok') check.push('Przychód firmy ' + l.name + ' (' + fmt(l.rev) + ' mln zł): ' + (l.status === 'ai' ? 'niezweryfikowany' : 'szacunek')); });
+  if (d.size !== null && d.sizeSt !== 'ok') check.push('Wartość rynku (' + fmt(d.size) + ' mld zł): ' + (d.sizeSt === 'demo' ? 'wartość demonstracyjna, nie fakt' : d.sizeSt === 'ai' ? 'brak sprawdzonego źródła' : d.official ? 'dane Eurostatu przeliczone na złote po średnim kursie NBP; obejmują cały obrót firm z działu PKD' : 'szacunek, nie dana pierwotna') + (validLink(n.link) ? '' : ', brak linku'));
+  const demoLeaders = d.leaders.slice(0, 5).filter((l) => l.status === 'demo').length;
+  if (demoLeaders) check.push('Liderzy rynku: ' + demoLeaders + ' z ' + Math.min(5, d.leaders.length) + ' firm w top 5 to dane demonstracyjne, więc CR5 jest tylko ilustracją');
+  d.leaders.slice(0, 5).forEach((l) => { if (l.status !== 'ok' && l.status !== 'demo') check.push('Przychód firmy ' + l.name + ' (' + fmt(l.rev) + ' mln zł): ' + (l.status === 'ai' ? 'niezweryfikowany' : 'szacunek')); });
+  const warnM = plausibility('margin', d.ebitda, d.mdef), warnG = plausibility('cagr', d.cagr);
+  if (warnM) check.push(warnM);
+  if (warnG) check.push(warnG);
   if (s.missing.length) check.push('Brakuje danych do oceny: ' + s.missing.map((k) => MISSING_TEXT[k]).join('; '));
   const verdict = card('Wniosek dla Ciebie',
     h('p', { style: 'font-size:16px' }, conclusion(d, s)),
@@ -83,23 +89,26 @@ export async function render({ db, arg, rerender }) {
     h('p', { class: 'small' }, link('#/zrodla', 'Zobacz źródła i dowody')));
 
   const alt = Array.isArray(n.alts) && n.alts.length ? n.alts[0] : null;
-  const altBar = alt ? note('warn', 'Drugie źródło podaje ' + fmt(num(alt.v)) + ' mld zł (' + (alt.source || 'bez nazwy') + (alt.def ? '; inna definicja: ' + alt.def : '') + '). Flagler pokazuje obie wartości i nie wybiera jednej za Ciebie. ', link('#/zrodla', 'Zobacz źródła')) : null;
+  const altBar = !alt ? null : d.official
+    ? note('info', 'Wartość wiodąca pochodzi z oficjalnej statystyki (' + (n.src ? n.src.name : 'Eurostat/GUS') + ', ' + n.yLatest + '). ' + (alt.demo ? 'Wcześniejsza wartość demonstracyjna: ' : 'Inne źródło podaje: ') + fmt(num(alt.v)) + ' mld zł za ' + alt.period + (alt.def ? ' (definicja: ' + alt.def + ')' : '') + '. Różnica może wynikać z definicji rynku. ', link('#/zrodla', 'Zobacz źródła'))
+    : note('warn', 'Drugie źródło podaje ' + fmt(num(alt.v)) + ' mld zł (' + (alt.source || 'bez nazwy') + (alt.def ? '; inna definicja: ' + alt.def : '') + '). Flagler pokazuje obie wartości i nie wybiera jednej za Ciebie. ', link('#/zrodla', 'Zobacz źródła'));
 
   const kpis = h('div', { class: 'grid g4' },
     kpi('Wartość rynku w Polsce' + (n.yLatest ? ' (' + n.yLatest + ')' : ''), d.size === null ? 'n/d' : fmt(d.size) + ' mld zł', n.src && n.src.def ? n.src.def : 'Definicja wartości nie została podana.', d.sizeSt),
-    kpi('Wzrost nominalny w PLN (CAGR)', d.cagr === null ? 'n/d' : fmt(d.cagr) + '%', d.cagr === null ? 'Brakuje wartości z dwóch lat.' : 'średnio rocznie, 2020–' + (n.yLatest || 2025), d.cagrSt === null ? null : 'calc'),
+    kpi('Wzrost nominalny w PLN (CAGR)', d.cagr === null ? 'n/d' : fmt(d.cagr) + '%', d.cagr === null ? 'Brakuje wartości z dwóch lat.' : 'średnio rocznie, ' + d.y0 + '–' + (n.yLatest || 2025) + (d.official ? ', z rocznych danych Eurostat/GUS' : ''), d.cagrSt === null ? null : (d.cagrSt === 'demo' ? 'demo' : 'calc'), warnG ? h('div', { class: 'badge b-warn', style: 'margin-top:6px', title: warnG }, 'Nietypowa wartość') : null),
     kpi('CR5: udział pięciu największych', d.cr5 === null ? 'n/d' : fmt(d.cr5) + '%', d.structure.label + (d.coverage !== null ? ' · lista pokrywa ' + fmt(d.coverage, 0) + '% rynku' : ''), d.structSt ? 'calc' : null),
-    kpi('Marża ' + d.mdef, d.ebitda === null ? 'n/d' : fmt(d.ebitda) + '%', 'zysk operacyjny przed amortyzacją, jako % przychodów', d.ebSt));
+    kpi('Marża ' + d.mdef, d.ebitda === null ? 'n/d' : fmt(d.ebitda) + '%', /brutto/i.test(d.mdef) ? 'marża brutto: przychody minus koszt sprzedanych towarów i usług, jako % przychodów' : 'zysk operacyjny przed amortyzacją, jako % przychodów', d.ebSt, warnM ? h('div', { class: 'badge b-warn', style: 'margin-top:6px', title: warnM }, 'Nietypowa wartość') : null));
 
   const attr = card('Ocena atrakcyjności',
     s.total === null ? note('warn', 'Oceny nie liczymy, bo brakuje danych: ' + s.missing.map((k) => MISSING_TEXT[k]).join('; ') + '. Flagler nie zgaduje brakujących liczb.')
-      : h('div', { class: 'row' }, h('div', { class: 'kpi' }, h('div', { class: 'val' }, Math.round(s.total) + '/100'), h('div', { class: 'sub' }, 'ocena atrakcyjności')), h('div', { class: 'kpi' }, h('div', { class: 'val' }, Math.round(s.confidence) + '/100'), h('div', { class: 'sub' }, 'pewność danych'))),
+      : h('div', null, h('div', { class: 'row' }, h('div', { class: 'kpi' }, h('div', { class: 'val' }, scoreText(s) + '/100'), h('div', { class: 'sub' }, s.range && s.range.half >= 5 ? 'ocena atrakcyjności (przedział, środek ' + Math.round(s.total) + ')' : 'ocena atrakcyjności')), h('div', { class: 'kpi' }, h('div', { class: 'val' }, Math.round(s.confidence) + '/100'), h('div', { class: 'sub' }, 'pewność danych'))),
+        s.range && s.range.half >= 5 ? h('p', { class: 'small muted' }, 'Pewność danych ' + Math.round(s.confidence) + '/100, więc ocena może się różnić o ±' + s.range.half + ' pkt. Zweryfikuj liczby z listy „Co sprawdzić najpierw”, a przedział się zawęzi.') : null),
     h('details', { open: open.how ? 'open' : null, onToggle: (e) => { open.how = e.target.open; } }, h('summary', null, 'Jak liczymy'),
       h('div', { class: 'tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Czynnik'), h('th', { class: 'n' }, 'Waga'), h('th', { class: 'n' }, 'Wartość (0–100)'), h('th', { class: 'n' }, 'Wkład, pkt'))),
         h('tbody', null, Object.keys(WEIGHTS).map((k) => h('tr', null, h('td', null, FACTOR_LABELS[k]), h('td', { class: 'n' }, Math.round(WEIGHTS[k] * 100) + '%'), h('td', { class: 'n' }, s.factors[k] === null ? 'n/d' : fmt(s.factors[k], 0)), h('td', { class: 'n' }, s.factors[k] === null ? 'n/d' : fmt(WEIGHTS[k] * s.factors[k])))) ))),
       h('p', { class: 'small' }, h('strong', null, 'Mocne strony: '), Object.keys(s.factors).filter((k) => s.factors[k] !== null && s.factors[k] >= 70).map((k) => FACTOR_LABELS[k]).join(', ') || 'brak czynników z wartością co najmniej 70.'),
       h('p', { class: 'small' }, h('strong', null, 'Zastrzeżenia: '), [].concat(Object.keys(s.factors).filter((k) => s.factors[k] !== null && s.factors[k] <= 40).map((k) => FACTOR_LABELS[k] + ' niska'), s.missing.map((k) => 'brak: ' + FACTOR_LABELS[k]), s.confidence < 60 ? ['niska pewność danych (' + Math.round(s.confidence) + '/100)'] : []).join('; ') || 'brak.'),
-      h('p', { class: 'small muted' }, 'Pewność danych to średnia punktów statusów liczb użytych do oceny: zweryfikowane 100, szacunek 60, AI niezweryfikowane 30. Bariery wejścia to ocena ręczna bez źródła.')));
+      h('p', { class: 'small muted' }, 'Pewność danych to średnia punktów statusów liczb użytych do oceny: zweryfikowane 100, szacunek 60, AI niezweryfikowane 30, DEMO 0. Szerokość przedziału oceny: ±(100 − pewność) / 4 pkt. Bariery wejścia to ocena ręczna bez źródła.')));
 
   const top5 = d.leaders.slice(0, 5), top5sum = top5.reduce((a, x) => a + x.rev, 0), mk = d.size ? d.size * 1000 : 0;
   const colors = ['#1f4fd8', '#3d68e0', '#5f82e8', '#86a0ee', '#abbff3'];
@@ -110,7 +119,7 @@ export async function render({ db, arg, rerender }) {
   const leaders = card('Liderzy rynku (top 10, wg przychodów w Polsce)',
     d.leaders.length === 0 ? note('warn', 'Brak firm z przychodami w tym rynku. Bez nich nie policzymy CR5 ani struktury.') : [
       h('div', { class: 'tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, '# wg przychodów'), h('th', null, 'Firma'), h('th', { class: 'n' }, 'Przychód, mln zł'), h('th', { class: 'n' }, 'Udział'), h('th', { class: 'n' }, 'Wzrost firmy'), h('th', null, 'Status'))),
-        h('tbody', null, d.leaders.slice(0, 10).map((l) => h('tr', null, h('td', null, l.rank), h('td', null, l.name), h('td', { class: 'n' }, fmt(l.rev, 0)), h('td', { class: 'n' }, l.share === null ? 'n/d' : fmt(l.share) + '%'), h('td', { class: 'n' }, l.g === null ? 'n/d' : fmt(l.g) + '%'), h('td', null, badge(l.status), ' ', l.demo ? demoBadge() : null)))))),
+        h('tbody', null, d.leaders.slice(0, 10).map((l) => h('tr', null, h('td', null, l.rank), h('td', null, l.name), h('td', { class: 'n' }, fmt(l.rev, 0)), h('td', { class: 'n' }, l.share === null ? 'n/d' : fmt(l.share) + '%'), h('td', { class: 'n' }, l.g === null ? 'n/d' : fmt(l.g) + '%'), h('td', null, badge(l.status))))))),
       d.coverage !== null ? h('p', { class: 'small muted' }, 'Lista obejmuje ' + fmt(d.coverage, 0) + '% wartości rynku, więc CR5 to dolna granica, jeśli brakuje większych firm.') : null]);
 
   const chain = Array.isArray(n.chain) && n.chain.length ? card('Łańcuch wartości', h('p', { class: 'small muted' }, 'Zakres marży na etapie łańcucha, % (ocena, bez źródła).'),

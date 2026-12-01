@@ -56,13 +56,19 @@ function loadAll(db) {
       if (c && !c.pkd) c.pkd = { code: p.code, classification: p.classification_id };
     });
   }
-  const segs = {};
+  const segs = {}, divName = {};
   db.prepare('SELECT id, name FROM segment').all().forEach((s) => { segs[s.id] = s.name; });
+  // Nazwy działów PKD (dwie cyfry) z hierarchii, żeby filtr pokazywał "62 · Oprogramowanie...", a nie sam numer.
+  db.prepare("SELECT b.code, s.name FROM segment_code_binding b JOIN segment s ON s.id=b.segment_id WHERE s.level=1").all().forEach((r) => {
+    if (/^\d{2}$/.test(r.code) && !divName[r.code]) divName[r.code] = r.name;
+  });
   Object.values(byId).forEach((c) => {
     c.segment_name = c.segment_id ? segs[c.segment_id] || null : null;
     const div = c.pkd && c.pkd.code ? String(c.pkd.code).replace(/\D/g, '').slice(0, 2) : '';
     c.group = c.segment_id ? 'seg:' + c.segment_id : (div ? 'pkd:' + div : null);
-    c.group_label = c.segment_name || (div ? 'Dział PKD ' + div : null);
+    c.group_label = c.segment_name || (div ? (divName[div] ? div + ' · ' + divName[div] : 'Dział PKD ' + div) : null);
+    // 70.10 (działalność firm centralnych) i 64.20 (holdingi) opisują strukturę grupy, nie branżę działalności.
+    c.holding_pkd = !!(c.pkd && /^(70\.?1|64\.?2)/.test(String(c.pkd.code)));
   });
   return byId;
 }
@@ -84,7 +90,7 @@ function summary(c) {
     employment: emp === null ? null : Math.round(emp),
     revenue_per_employee_tys: rev && emp && emp > 0 ? round(rev.value * 1000 / emp, 0) : null,
     segment_id: c.segment_id || null, industry: c.group_label || null, pkd: c.pkd ? c.pkd.code : null,
-    status: rev ? rev.status : null, source_url: rev ? rev.url : '',
+    status: rev ? rev.status : null, source_url: rev ? rev.url : '', holding_pkd: !!c.holding_pkd,
     years: (c.series.company_revenue || []).filter((x) => x.value !== null).length
   };
 }
@@ -141,8 +147,15 @@ function handle(ctx) {
     const key = { revenue: 'revenue_mln', margin: 'ebitda_margin_pct', growth: 'growth_pct' }[sort];
     if (key) list.sort((a, b) => (a[key] === null) - (b[key] === null) || (b[key] - a[key]) || a.name.localeCompare(b.name, 'pl'));
     else list.sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+    // Najnowszy rok raportu w bazie: spółki z raportem starszym o 2+ lata są oznaczane jako nieaktualne.
+    const latestYear = list.reduce((mx, s) => (s.year && s.year > mx ? s.year : mx), 0) || null;
+    list.forEach((s) => { s.stale = !!(latestYear && s.year && s.year <= latestYear - 2); });
+    const years = [...new Set(list.map((s) => s.year).filter(Boolean))].sort((a, b) => b - a);
+    const yr = url.searchParams.get('year');
+    if (yr === 'latest' && latestYear) list = list.filter((s) => s.year === latestYear);
+    else if (/^\d{4}$/.test(yr || '')) list = list.filter((s) => s.year === +yr);
     return send(res, 200, {
-      total: list.length, companies: list.slice(0, 500),
+      total: list.length, companies: list.slice(0, 500), latest_year: latestYear, years,
       groups: Object.keys(groups).map((k) => ({ key: k, label: groups[k] })).sort((a, b) => a.label.localeCompare(b.label, 'pl')),
       empty_hint: Object.keys(all).length ? null : 'Dane spółek giełdowych są w trakcie importu: uruchom npm run import -- --only esef'
     });

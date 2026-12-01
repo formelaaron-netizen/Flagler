@@ -208,14 +208,22 @@ function createServer(db, opts) {
     }
 
     if (m === 'GET' && p === '/api/review-queue') {
+      // Kolejka to liczby, które człowiek musi sprawdzić u źródła. Wskaźniki wyliczone z danych oficjalnych
+      // (lokalizator "obliczone z obserwacji") i pomocnicze kwoty w EUR/kursy nie trafiają do kolejki.
+      const where = `o.segment_id IS NOT NULL AND o.is_primary=1 AND o.value IS NOT NULL AND (o.status='ai' OR s.url IS NULL)
+          AND COALESCE(o.source_locator,'') NOT LIKE 'obliczone z obserwacji%'
+          AND o.metric_id NOT LIKE 'eu\\_%' ESCAPE '\\' AND o.metric_id NOT LIKE 'eu27\\_%' ESCAPE '\\' AND o.metric_id NOT LIKE 'fx\\_%' ESCAPE '\\'`;
       const rows = q(`SELECT o.id, o.segment_id, sg.name AS segment_name, sg.is_profiled, o.metric_id, o.value, o.period, o.status,
-          s.url AS source_url, s.name AS source_name,
+          s.url AS source_url, s.name AS source_name, o.definition_note,
+          CASE WHEN s.name='Dane demonstracyjne makiety (nie fakty)' OR s.name LIKE '%(demo)%' OR s.url LIKE '%example.com%' OR o.definition_note LIKE 'DEMO:%' THEN 1 ELSE 0 END AS demo,
           CASE WHEN o.status='ai' THEN 'AI niezweryfikowane' ELSE 'Brak linku do źródła' END AS reason
         FROM observation o JOIN segment sg ON sg.id=o.segment_id LEFT JOIN source_document s ON s.id=o.source_id
-        WHERE o.is_primary=1 AND o.value IS NOT NULL AND (o.status='ai' OR s.url IS NULL)
-        ORDER BY sg.is_profiled DESC, o.value DESC LIMIT 200`);
-      return send(res, 200, { total: one(`SELECT COUNT(*) c FROM observation o LEFT JOIN source_document s ON s.id=o.source_id
-        WHERE o.segment_id IS NOT NULL AND o.is_primary=1 AND o.value IS NOT NULL AND (o.status='ai' OR s.url IS NULL)`).c, items: rows });
+        WHERE ${where}
+        ORDER BY sg.is_profiled DESC, demo ASC, o.value DESC LIMIT 200`);
+      const mdef = {};
+      q("SELECT segment_id, value_json FROM manual_input WHERE key='mdef'").forEach((r) => { try { mdef[r.segment_id] = JSON.parse(r.value_json); } catch (e) { /* pomiń */ } });
+      rows.forEach((r) => { r.demo = !!r.demo; if (r.metric_id === 'ebitda_margin' && mdef[r.segment_id]) r.margin_def = mdef[r.segment_id]; });
+      return send(res, 200, { total: one(`SELECT COUNT(*) c FROM observation o LEFT JOIN source_document s ON s.id=o.source_id WHERE ${where}`).c, items: rows });
     }
 
     if (m === 'POST' && p === '/api/observations') {

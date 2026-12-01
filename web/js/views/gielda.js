@@ -13,7 +13,7 @@ const mln = (v) => (v === null || v === undefined ? 'n/d' : (Math.abs(v) >= 1000
 const pct = (v, d) => (v === null || v === undefined ? 'n/d' : fmt(v, d === undefined ? 1 : d) + '%');
 const signed = (v, unit) => (v === null || v === undefined ? 'n/d' : (v > 0 ? '+' : '') + fmt(v, 1) + unit);
 const lat = (n) => (n === 1 ? 'rok' : (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'lata' : 'lat'));
-const f = { q: '', sort: 'revenue', group: '' };
+const f = { q: '', sort: 'revenue', group: '', year: '' };
 const EMPTY = 'Dane spółek giełdowych są w trakcie importu: uruchom npm run import -- --only esef';
 const CATS = ['strategia', 'M&A', 'inwestycje', 'ryzyko', 'ESG', 'wyniki'];
 
@@ -22,7 +22,7 @@ export async function render({ arg, rerender }) {
 }
 
 async function list(rerender) {
-  const qs = new URLSearchParams({ q: f.q, sort: f.sort, segment: f.group });
+  const qs = new URLSearchParams({ q: f.q, sort: f.sort, segment: f.group, year: f.year });
   const j = await get('/api/listed?' + qs.toString());
   const reload = (o) => { Object.assign(f, o); rerender(); };
   const el = h('div', { 'data-title': 'Spółki giełdowe' },
@@ -34,15 +34,18 @@ async function list(rerender) {
       h('select', { 'aria-label': 'Sortowanie', onChange: (e) => reload({ sort: e.target.value }) },
         [['revenue', 'Sortuj: przychód'], ['margin', 'Sortuj: marża EBITDA'], ['growth', 'Sortuj: wzrost r/r'], ['name', 'Sortuj: nazwa']].map(([v, l]) => h('option', Object.assign({ value: v }, f.sort === v ? { selected: 'selected' } : {}), l))),
       j.groups.length ? h('select', { 'aria-label': 'Branża', onChange: (e) => reload({ group: e.target.value }) },
-        [h('option', { value: '' }, 'Wszystkie branże')].concat(j.groups.map((g) => h('option', Object.assign({ value: g.key }, f.group === g.key ? { selected: 'selected' } : {}), g.label)))) : null),
+        [h('option', { value: '' }, 'Wszystkie branże')].concat(j.groups.map((g) => h('option', Object.assign({ value: g.key }, f.group === g.key ? { selected: 'selected' } : {}), g.label)))) : null,
+      Array.isArray(j.years) && j.years.length > 1 ? h('select', { 'aria-label': 'Rok raportu', onChange: (e) => reload({ year: e.target.value }) },
+        [h('option', { value: '' }, 'Wszystkie lata raportów')].concat(j.years.map((y) => h('option', Object.assign({ value: String(y) }, f.year === String(y) ? { selected: 'selected' } : {}), 'Tylko rok ' + y)))) : null),
+    !f.year && Array.isArray(j.years) && j.years.length > 1 ? note('info', 'Lista łączy raporty z różnych lat (' + j.years[j.years.length - 1] + '–' + j.years[0] + '), bo każda spółka ma swój ostatni dostępny raport. Do rankingu wybierz jeden rok raportu.') : null,
     card(null, j.total === 0 && !j.empty_hint
       ? note('warn', 'Brak spółek dla tych filtrów. Wyczyść wyszukiwanie albo wybierz „Wszystkie branże”.')
       : j.total === 0 ? null
         : h('div', { class: 'tbl-wrap' }, h('table', null,
           h('thead', null, h('tr', null, ['Spółka', 'Branża', 'Rok', 'Przychód', 'Wzrost r/r', 'Marża EBITDA', 'Zatrudnienie', 'Przychód na pracownika', 'Dowód'].map((t, i) => h('th', { class: i >= 2 && i <= 7 ? 'n' : null }, t)))),
           h('tbody', null, j.companies.map((c) => h('tr', null,
-            h('td', null, link('#/gielda/' + encodeURIComponent(c.id), c.name)),
-            h('td', null, c.industry || h('span', { class: 'muted small' }, 'nieprzypisana')),
+            h('td', null, link('#/gielda/' + encodeURIComponent(c.id), c.name), c.stale ? [' ', h('span', { class: 'badge b-warn', title: 'Ostatni raport w bazie jest sprzed co najmniej dwóch lat. Spółka mogła zmienić strukturę albo zostać przejęta.' }, 'stary raport')] : null),
+            h('td', null, c.industry || h('span', { class: 'muted small' }, 'nieprzypisana'), c.holding_pkd ? h('div', { class: 'small muted', title: 'PKD 70.10 / 64.20 opisuje spółkę dominującą (zarządzanie grupą), a nie branżę działalności grupy.' }, 'kod spółki holdingowej, branża grupy może być inna') : null),
             h('td', { class: 'n' }, c.year || 'n/d'),
             h('td', { class: 'n' }, mln(c.revenue_mln)),
             h('td', { class: 'n' }, signed(c.growth_pct, '%')),

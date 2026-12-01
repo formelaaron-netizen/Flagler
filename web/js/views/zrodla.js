@@ -1,18 +1,17 @@
 import { h, card, badge, demoBadge, note, link, ext, setSelected } from '../ui.js';
-import { fmt, num, eff, validLink, isDemoNode } from '../model.js';
+import { fmt, num, validLink, isDemoNode, nodeStatus, subStatus, statusCounts, metricLabel, plural } from '../model.js';
 import { getReviewQueue } from '../api.js';
 
 const f = { status: 'all', nolink: false, prof: false, q: '', limit: 50 };
-const METRIC = { market_value: 'Wartość rynku (mld zł)', ebitda_margin: 'Marża EBITDA (%)', forecast_cagr: 'Prognozowany wzrost (%)', company_revenue: 'Przychód firmy (mln zł)', entities_count: 'Podmioty (GUS)', employment: 'Pracujący (GUS)', wages_total: 'Płace łącznie (GUS, tys. zł)', cpi: 'CPI (GUS)' };
 
 function buildRows(db) {
   const rows = [];
   db.nodes.forEach((n) => {
-    const base = { node: n, st: eff(n.status, n.link), link: validLink(n.link) ? n.link : '', src: n.src || null };
+    const base = { node: n, st: nodeStatus(n), link: validLink(n.link) ? n.link : '', src: n.src || null, kind: 'value' };
     if (num(n.v25) !== null) rows.push(Object.assign({ metric: 'Wartość rynku ' + (n.yLatest || 2025) + ', mld zł', val: fmt(num(n.v25)) }, base));
-    if (num(n.v20) !== null) rows.push(Object.assign({ metric: 'Wartość rynku 2020, mld zł', val: fmt(num(n.v20)) }, base));
-    if (num(n.eb) !== null) rows.push(Object.assign({ metric: (n.mdef || 'EBITDA') + ', %', val: fmt(num(n.eb)) }, base, { st: eff(n.status, n.link) === 'ok' ? 'est' : 'ai' }));
-    if (num(n.fcg) !== null) rows.push(Object.assign({ metric: 'Prognozowany wzrost, % rocznie', val: fmt(num(n.fcg)) }, base, { st: 'fc' }));
+    if (num(n.v20) !== null) rows.push(Object.assign({ metric: 'Wartość rynku ' + (n.y0 || 2020) + ', mld zł', val: fmt(num(n.v20)) }, base, { kind: 'base' }));
+    if (num(n.eb) !== null) rows.push(Object.assign({ metric: 'Marża ' + (n.mdef || 'EBITDA') + ', %', val: fmt(num(n.eb)) }, base, { kind: 'margin', st: n.ebs ? subStatus(n.ebs) : 'ai', link: n.ebs && validLink(n.ebs.link) ? n.ebs.link : '', src: null }));
+    if (num(n.fcg) !== null) rows.push(Object.assign({ metric: 'Prognozowany wzrost, % rocznie', val: fmt(num(n.fcg)) }, base, { kind: 'forecast', st: n.fcs && n.fcs.demo ? 'demo' : 'fc', link: n.fcs && validLink(n.fcs.link) ? n.fcs.link : '', src: null }));
   });
   return rows;
 }
@@ -21,10 +20,11 @@ export async function render({ db, rerender }) {
   let queue = null, qerr = null;
   try { queue = await getReviewQueue(); } catch (e) { qerr = e.message; }
   const all = buildRows(db);
-  const counts = { ok: 0, est: 0, ai: 0 };
-  all.forEach((r) => { if (counts[r.st] !== undefined) counts[r.st]++; });
-  const noLink = all.filter((r) => !r.link).length;
-  const conflicts = db.nodes.filter((n) => Array.isArray(n.alts) && n.alts.length);
+  // Ten sam licznik co na Pulpicie: wartości rynku, po jednej na rynek.
+  const counts = statusCounts(db);
+  const noLink = all.filter((r) => r.kind === 'value' && !r.link).length;
+  // Rozbieżność to dwa prawdziwe źródła z różnymi liczbami; zastąpiona wartość DEMO nią nie jest.
+  const conflicts = db.nodes.filter((n) => Array.isArray(n.alts) && n.alts.some((a) => !a.demo));
 
   let rows = all.filter((r) => (f.status === 'all' || r.st === f.status) && (!f.nolink || !r.link) && (!f.prof || r.node.p));
   const q = f.q.trim().toLowerCase();
@@ -36,24 +36,25 @@ export async function render({ db, rerender }) {
   const el = h('div', { 'data-title': 'Źródła i dowody' },
     h('h1', null, 'Źródła i dowody'),
     h('p', { class: 'lead' }, 'Skąd pochodzi każda liczba i jak bardzo jej ufać. Dane dotyczą rynku polskiego. Liczba bez sprawdzonego źródła ma status „AI niezweryfikowane”, niezależnie od tego, jak wiarygodnie wygląda.'),
-    h('div', { class: 'grid g4' },
-      [['ok', 'Zweryfikowane'], ['est', 'Szacunek'], ['ai', 'AI · niezweryfikowane']].map(([k, l]) => h('div', { class: 'card kpi' }, h('div', { class: 'lbl' }, l), h('div', { class: 'val' }, counts[k]), badge(k))),
-      h('div', { class: 'card kpi' }, h('div', { class: 'lbl' }, 'Wartości bez linku do źródła'), h('div', { class: 'val' }, noLink), h('div', { class: 'sub' }, 'Rynków z rozbieżnością źródeł: ' + conflicts.length))),
+    h('p', { class: 'small muted' }, 'Wartości rynku wg statusu (' + counts.total + ' ' + plural(counts.total, 'rynek', 'rynki', 'rynków') + ' z wartością, w tym ' + counts.official + ' z oficjalnej statystyki). Szacunek przy danych Eurostatu oznacza przeliczenie na złote po średnim kursie NBP.'),
+    h('div', { class: 'grid g5' },
+      [['ok', 'Zweryfikowane'], ['est', 'Szacunek'], ['ai', 'AI · niezweryfikowane'], ['demo', 'DEMO']].map(([k, l]) => h('div', { class: 'card kpi' }, h('div', { class: 'lbl' }, l), h('div', { class: 'val' }, counts[k]), badge(k))),
+      h('div', { class: 'card kpi' }, h('div', { class: 'lbl' }, 'Bez linku do źródła'), h('div', { class: 'val' }, noLink), h('div', { class: 'sub' }, 'Rynków z rozbieżnością źródeł: ' + conflicts.length))),
     card('Kolejka do weryfikacji',
       qerr ? note('err', 'Nie udało się pobrać kolejki: ' + qerr) :
         !qItems.length ? note('ok', 'Kolejka jest pusta: wszystkie wartości mają źródło.') : [
-          h('p', { class: 'small muted' }, 'Wartości o statusie AI albo bez linku, rynki z profilem najpierw. Jak z AI zrobić „Zweryfikowane”: dodaj link do dokumentu, wskaż miejsce w nim (tabela, strona), sprawdź liczbę i zmień status. Zapis wymaga uprawnień zespołu i odbywa się przez API.'),
+          h('p', { class: 'small muted' }, 'Wartości o statusie AI albo bez linku, rynki z profilem najpierw. Wskaźniki wyliczone z danych oficjalnych nie trafiają do kolejki: mają źródło w swoich wejściach. Jak z AI zrobić „Zweryfikowane”: dodaj link do dokumentu, wskaż miejsce w nim (tabela, strona), sprawdź liczbę i zmień status.'),
           h('div', { class: 'tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Rynek'), h('th', null, 'Metryka'), h('th', null, 'Okres'), h('th', { class: 'n' }, 'Wartość'), h('th', null, 'Powód'))),
-            h('tbody', null, qItems.slice(0, 15).map((i) => h('tr', null, h('td', null, h('a', { href: '#/rynek/' + encodeURIComponent(i.segment_id), onClick: () => setSelected(i.segment_id) }, i.segment_name), i.is_profiled ? h('span', { class: 'small muted' }, ' (profil)') : null), h('td', null, METRIC[i.metric_id] || i.metric_id), h('td', null, i.period), h('td', { class: 'n' }, i.value === null ? 'n/d' : fmt(i.value, 2)), h('td', null, badge(i.status === 'ai' ? 'ai' : 'est'), ' ', i.reason)))))),
-          h('p', { class: 'small muted' }, 'W kolejce łącznie: ' + queue.total + ' pozycji (pokazano pierwsze ' + Math.min(15, qItems.length) + ').')]),
+            h('tbody', null, qItems.slice(0, 15).map((i) => h('tr', null, h('td', null, h('a', { href: '#/rynek/' + encodeURIComponent(i.segment_id), onClick: () => setSelected(i.segment_id) }, i.segment_name), i.is_profiled ? h('span', { class: 'small muted' }, ' (profil)') : null), h('td', null, metricLabel(i.metric_id, i.margin_def)), h('td', null, i.period), h('td', { class: 'n' }, i.value === null ? 'n/d' : fmt(i.value, 2)), h('td', null, i.demo ? demoBadge() : badge(i.status === 'ai' ? 'ai' : 'est'), ' ', i.demo ? 'Dane demonstracyjne do zastąpienia' : i.reason)))))),
+          h('p', { class: 'small muted' }, 'W kolejce łącznie: ' + queue.total + ' ' + plural(queue.total, 'pozycja', 'pozycje', 'pozycji') + ', w tym DEMO: ' + qItems.filter((i) => i.demo).length + ' (pokazano pierwsze ' + Math.min(15, qItems.length) + ').')]),
     conflicts.length ? card('Rozbieżności źródeł', h('p', { class: 'small muted' }, 'Gdy dwa źródła podają różne liczby, Flagler pokazuje obie i nie wybiera jednej za Ciebie.'),
       conflicts.map((n) => h('div', { class: 'grid g2', style: 'margin-bottom:12px' },
-        h('div', { class: 'card' }, h('strong', null, n.name + ': wartość wiodąca w profilu'), h('div', { class: 'kpi' }, h('div', { class: 'val' }, fmt(num(n.v25)) + ' mld zł')), n.src ? h('p', { class: 'small' }, n.src.name + (n.src.def ? ', definicja: ' + n.src.def : '')) : null, badge(eff(n.status, n.link))),
-        n.alts.map((a) => h('div', { class: 'card' }, h('strong', null, 'Drugie źródło'), h('div', { class: 'kpi' }, h('div', { class: 'val' }, fmt(num(a.v)) + ' mld zł')), h('p', { class: 'small' }, (a.source || '') + (a.def ? ', definicja: ' + a.def : '')), badge(a.status || 'ai')))))) : null,
+        h('div', { class: 'card' }, h('strong', null, n.name + ': wartość wiodąca w profilu'), h('div', { class: 'kpi' }, h('div', { class: 'val' }, fmt(num(n.v25)) + ' mld zł')), n.src ? h('p', { class: 'small' }, n.src.name + (n.src.def ? ', definicja: ' + n.src.def : '')) : null, badge(nodeStatus(n))),
+        n.alts.filter((a) => !a.demo).map((a) => h('div', { class: 'card' }, h('strong', null, 'Drugie źródło'), h('div', { class: 'kpi' }, h('div', { class: 'val' }, fmt(num(a.v)) + ' mld zł')), h('p', { class: 'small' }, (a.source || '') + (a.def ? ', definicja: ' + a.def : '')), badge(a.demo ? 'demo' : (a.status || 'ai'))))))) : null,
     card('Rejestr obserwacji',
       h('div', { class: 'row', style: 'margin-bottom:12px' },
         h('input', { type: 'search', 'aria-label': 'Szukaj rynku', placeholder: 'Szukaj rynku', value: f.q, onInput: (e) => { f.q = e.target.value; clearTimeout(render._t); render._t = setTimeout(() => { rerender(); const i = document.querySelector('input[type=search]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); } }),
-        h('select', { 'aria-label': 'Status', onChange: (e) => set({ status: e.target.value }) }, [['all', 'Wszystkie statusy'], ['ok', 'Zweryfikowane'], ['est', 'Szacunek'], ['ai', 'AI niezweryfikowane'], ['fc', 'Prognoza']].map(([v, l]) => h('option', Object.assign({ value: v }, f.status === v ? { selected: 'selected' } : {}), l))),
+        h('select', { 'aria-label': 'Status', onChange: (e) => set({ status: e.target.value }) }, [['all', 'Wszystkie statusy'], ['ok', 'Zweryfikowane'], ['est', 'Szacunek'], ['ai', 'AI niezweryfikowane'], ['demo', 'DEMO'], ['fc', 'Prognoza']].map(([v, l]) => h('option', Object.assign({ value: v }, f.status === v ? { selected: 'selected' } : {}), l))),
         h('label', { class: 'row small' }, h('input', { type: 'checkbox', checked: f.nolink ? 'checked' : null, onChange: (e) => set({ nolink: e.target.checked }) }), ' Tylko bez linku'),
         h('label', { class: 'row small' }, h('input', { type: 'checkbox', checked: f.prof ? 'checked' : null, onChange: (e) => set({ prof: e.target.checked }) }), ' Tylko rynki z profilem')),
       rows.length === 0 ? note('warn', 'Brak wyników dla tych filtrów. Zmień status, wyłącz „Tylko bez linku” albo wyczyść wyszukiwanie.') :

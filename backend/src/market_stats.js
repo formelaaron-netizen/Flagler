@@ -181,7 +181,7 @@ function statsFor(db, id) {
 }
 
 const LIST_METRICS = ['entities_count', 'enterprises_sbs', 'employment_sbs', 'turnover_pln', 'avg_revenue_per_firm_pln', 'revenue_per_employee_pln', 'margin_proxy_pct', 'gor_pct'];
-const LIST_OUT = ['entities_count', 'turnover_pln', 'avg_revenue_per_firm_pln', 'margin_proxy_pct'];
+const LIST_OUT = ['entities_count', 'enterprises_sbs', 'turnover_pln', 'avg_revenue_per_firm_pln', 'margin_proxy_pct'];
 
 function listStats(db, opts) {
   const level = Number.isFinite(opts.level) ? opts.level : 1;
@@ -200,7 +200,9 @@ function listStats(db, opts) {
       const l = nums[nums.length - 1];
       metrics[m] = l ? { value: round(l.value, 4), period: l.period, status: l.status, derived: l.derived, demo: l.demo, url: l.url } : null;
     });
-    return { id: s.id, name: s.name, code: s.code, level: s.level, parent_id: s.parent_id, aliases: s.aliases || '', metrics, has_data: LIST_OUT.some((m) => metrics[m]) };
+    const g = growth((ser.turnover_pln || []).slice(-5));
+    const turnover_growth = g.cagr === null ? null : { cagr: g.cagr, from: g.from, to: g.to };
+    return { id: s.id, name: s.name, code: s.code, level: s.level, parent_id: s.parent_id, aliases: s.aliases || '', metrics, turnover_growth, has_data: LIST_OUT.some((m) => metrics[m]) };
   });
   const per = {};
   LIST_OUT.forEach((m) => { per[m] = rows.filter((r) => r.metrics[m]).length; });
