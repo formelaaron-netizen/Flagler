@@ -90,7 +90,7 @@ test('approve: ok tylko z publicznym linkiem i lokalizacją, inaczej est; firma 
   assert.equal(a1.status, 200); assert.equal(a1.body.status, 'ok');
   const a2 = await t.call('POST', '/api/ingest/candidates/' + net.id + '/approve', {});
   assert.equal(a2.body.status, 'est');
-  const bad = await t.call('POST', '/api/ingest/candidates/' + cands[0].id + '/approve', { url: 'nie-link' });
+  const bad = await t.call('POST', '/api/ingest/candidates/' + cands.find((c) => c.metric_id === 'company_assets').id + '/approve', { url: 'nie-link' });
   assert.equal(bad.status, 400);
   const again = await t.call('POST', '/api/ingest/candidates/' + rev.id + '/approve', {});
   assert.equal(again.status, 409);
