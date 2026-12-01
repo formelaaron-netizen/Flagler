@@ -12,26 +12,31 @@ Stan wygenerowany z bazy: 2026-12-01. Źródło: https://filings.xbrl.org (otwar
 | Raporty wybrane do importu (najnowszy na emitenta) | 326 |
 | Najnowszy okres w indeksie | 2024-03-31 |
 | Raporty wg roku zakończenia okresu | 2020: 134, 2021: 271, 2022: 304, 2023: 161, 2024: 6 |
-| Spółki zaimportowane do bazy (dotąd) | 11 |
-| Z przychodem | 10 |
-| Obserwacje spółek ESEF | 120 (est: 34, ok: 86) |
-| Źródła (raporty) w bazie | 11 |
-| Lata z przychodem (liczba spółek) | 2021: 7, 2022: 10, 2023: 3 |
+| Spółki zaimportowane do bazy (dotąd) | 315 |
+| Z przychodem | 287 |
+| Obserwacje spółek ESEF | 3468 (est: 1120, ok: 2348) |
+| Źródła (raporty) w bazie | 315 |
+| Lata z przychodem (liczba spółek) | 2019: 4, 2020: 19, 2021: 139, 2022: 263, 2023: 143, 2024: 5 |
 
 ## Największe spółki po przychodach (ostatni rok w bazie, mld zł)
 
 | # | Spółka | Rok | Przychód (mld zł) | Status |
 |---|---|---|---|---|
-| 1 | ENEA SPÓŁKA AKCYJNA | 2022 | 30,08 | ok |
-| 2 | ORANGE POLSKA S.A. | 2022 | 12,49 | ok |
-| 3 | GRUPA AZOTY ZAKŁADY CHEMICZNE POLICE S.A. | 2023 | 2,97 | ok |
-| 4 | BENEFIT SYSTEMS SPÓŁKA AKCYJNA | 2022 | 1,91 | ok |
-| 5 | GRENEVIA SPÓŁKA AKCYJNA | 2023 | 1,64 | ok |
-| 6 | RAWLPLUG S.A. | 2022 | 1,22 | ok |
-| 7 | PCC EXOL SPÓŁKA AKCYJNA | 2022 | 1,18 | ok |
-| 8 | PJP MAKRUM S.A. | 2022 | 0,53 | ok |
-| 9 | Lubawa Spółka Akcyjna | 2023 | 0,38 | ok |
-| 10 | TESGAS Spółka Akcyjna | 2022 | 0,13 | ok |
+| 1 | ORLEN SPÓŁKA AKCYJNA | 2023 | 372,77 | ok |
+| 2 | PGE POLSKA GRUPA ENERGETYCZNA S.A. | 2022 | 73,44 | ok |
+| 3 | Polskie Górnictwo Naftowe i Gazownictwo SA | 2021 | 69,96 | ok |
+| 4 | KGHM Polska Miedź Spółka Akcyjna | 2023 | 33,47 | ok |
+| 5 | Grupa LOTOS S.A. | 2021 | 33,12 | ok |
+| 6 | EUROCASH S.A. | 2023 | 32,45 | ok |
+| 7 | ENEA SPÓŁKA AKCYJNA | 2022 | 30,08 | ok |
+| 8 | ENERGA SPÓŁKA AKCYJNA | 2023 | 22,08 | ok |
+| 9 | Dino Polska S.A. | 2022 | 19,80 | ok |
+| 10 | Inter Cars Spółka Akcyjna | 2023 | 18,03 | ok |
+| 11 | Asseco Poland S.A. | 2022 | 17,37 | ok |
+| 12 | LPP SA | 2023 | 15,93 | ok |
+| 13 | JASTRZĘBSKA SPÓŁKA WĘGLOWA SPÓŁKA AKCYJNA | 2023 | 15,34 | ok |
+| 14 | AB SPÓŁKA AKCYJNA | 2022 | 14,03 | ok |
+| 15 | GRUPA AZOTY SPÓŁKA AKCYJNA | 2023 | 13,55 | ok |
 
 Rok = rok zakończenia okresu rocznego (350-380 dni). Lista obejmuje tylko spółki zaimportowane do tej pory.
 
