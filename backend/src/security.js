@@ -7,7 +7,7 @@ function createLimiter(opts) {
   const o = Object.assign({ general: 60, strict: 10, windowMs: 60000 }, opts || {});
   const buckets = new Map();
   return function take(ip, strict, now) {
-    const t = now || Date.now();
+    const t = now === undefined ? Date.now() : now;
     const key = (strict ? 's:' : 'g:') + ip;
     const cap = strict ? o.strict : o.general;
     let b = buckets.get(key);

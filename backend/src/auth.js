@@ -20,7 +20,7 @@ function verifyPassword(pw, stored) {
 
 function createSession(db, userId, now) {
   const token = crypto.randomBytes(32).toString('hex');
-  const exp = new Date((now || Date.now()) + TTL_DAYS * 86400000).toISOString();
+  const exp = new Date((now === undefined ? Date.now() : now) + TTL_DAYS * 86400000).toISOString();
   db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES (?,?,?)').run(sha256(token), userId, exp);
   return { token, expires: exp };
 }
@@ -39,7 +39,7 @@ function userFromRequest(db, req, now) {
   if (!tok || !/^[0-9a-f]{64}$/.test(tok)) return null;
   const row = db.prepare('SELECT u.id,u.email,u.role,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').get(sha256(tok));
   if (!row) return null;
-  if (Date.parse(row.expires_at) <= (now || Date.now())) { db.prepare('DELETE FROM sessions WHERE token_hash=?').run(sha256(tok)); return null; }
+  if (Date.parse(row.expires_at) <= (now === undefined ? Date.now() : now)) { db.prepare('DELETE FROM sessions WHERE token_hash=?').run(sha256(tok)); return null; }
   return { id: row.id, email: row.email, role: row.role };
 }
 function destroySession(db, req) {

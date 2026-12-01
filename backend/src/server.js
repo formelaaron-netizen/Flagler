@@ -61,7 +61,7 @@ function requireWriter(db, req) {
   }
   const noUsers = db.prepare('SELECT COUNT(*) c FROM users').get().c === 0;
   if (!key && noUsers && process.env.NODE_ENV !== 'production' && isLocal(req)) return 'local-dev';
-  throw new HttpError(u ? 403 : 401, u ? 'Brak uprawnień: wymagana rola analityka' : 'Wymagane logowanie');
+  throw new HttpError(u || key ? 403 : 401, u || key ? 'Brak uprawnień: wymagana rola analityka lub klucz' : 'Wymagane logowanie');
 }
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
