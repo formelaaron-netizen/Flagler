@@ -1,5 +1,5 @@
 import { h, card, badge, demoBadge, link, setSelected, getCompare, setCompare, note } from '../ui.js';
-import { derive, score, fmt, eff, isDemoNode, num, indexDb } from '../model.js';
+import { derive, score, fmt, eff, isDemoNode, num, indexDb, MISSING_TEXT } from '../model.js';
 
 export function conclusion(d, s) {
   if (!d || d.size === null) return 'Brak wartości rynku, więc nie wyliczymy wniosku.';
@@ -36,13 +36,13 @@ export async function render({ db }) {
     const d = derive(db, n.id), s = score(db, n.id);
     return h('article', { class: 'card' },
       h('div', { class: 'row' }, h('h2', { style: 'margin:0' }, n.name), isDemoNode(n) ? demoBadge() : null),
-      h('p', { class: 'muted small' }, 'Polska · PKD ' + n.code),
+      h('p', { class: 'muted small' }, 'Polska · ' + (/^[0-9]/.test(n.code) ? 'PKD ' + n.code : 'poziom pomocniczy, bez kodu PKD')),
       h('div', { class: 'grid g3' },
         h('div', { class: 'kpi' }, h('div', { class: 'lbl' }, 'Wartość rynku'), h('div', { class: 'val' }, d.size === null ? 'n/d' : fmt(d.size) + ' mld zł'), badge(d.sizeSt)),
         h('div', { class: 'kpi' }, h('div', { class: 'lbl' }, 'Wzrost nominalny w PLN'), h('div', { class: 'val' }, d.cagr === null ? 'n/d' : fmt(d.cagr) + '%'), h('div', { class: 'sub' }, 'rocznie, 2020–' + (n.yLatest || 2025))),
         h('div', { class: 'kpi' }, h('div', { class: 'lbl' }, 'Udział pięciu największych'), h('div', { class: 'val' }, d.cr5 === null ? 'n/d' : fmt(d.cr5) + '%'), h('div', { class: 'sub' }, d.structure.label))),
       h('p', null, conclusion(d, s)),
-      s && s.total === null ? note('warn', 'Brakuje: ' + s.missing.join(', ')) : null,
+      s && s.total === null ? note('warn', 'Brakuje danych: ' + s.missing.map((k) => MISSING_TEXT[k]).join('; ')) : null,
       h('div', { class: 'row' },
         h('a', { class: 'btn', href: '#/rynek/' + encodeURIComponent(n.id), onClick: () => setSelected(n.id) }, 'Otwórz profil'),
         h('button', { class: 'btn sec', type: 'button', onClick: (e) => { const c = getCompare(); if (!c.includes(n.id)) setCompare(c.concat([n.id])); e.target.textContent = 'Dodano do porównania'; } }, 'Dodaj do porównania')));
