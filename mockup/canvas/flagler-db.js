@@ -268,7 +268,7 @@
     if (!node) { return null; }
     var size = num(node.v25), s20 = num(node.v20);
     var sizeSt = eff(node.status, node.link);
-    var cagr = size && s20 && s20 > 0 ? (Math.pow(size / s20, 1 / 5) - 1) * 100 : null;
+    var cagr = size && s20 && s20 > 0 ? (Math.pow(size / s20, 1 / Math.max(1, ((node.yLatest && node.yLatest > 2020) ? node.yLatest - 2020 : 5))) - 1) * 100 : null;
     var fcg = num(node.fcg);
     var leaders = [];
     db.companies.forEach(function (c) {
