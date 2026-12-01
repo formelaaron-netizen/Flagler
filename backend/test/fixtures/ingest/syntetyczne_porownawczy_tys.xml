@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTETYCZNE: plik testowy, kwoty w tysiącach zł. NIE jest to prawdziwe sprawozdanie. -->
+<JednostkaInna xmlns="http://example.invalid/syntetyczne/JednostkaInnaWTysiacachZlotych">
+  <Naglowek><OkresOd>2023-01-01</OkresOd><OkresDo>2023-12-31</OkresDo></Naglowek>
+  <DaneIdentyfikacyjne><NazwaFirmy>Druga Syntetyczna S.A.</NazwaFirmy><NIP>9876543210</NIP></DaneIdentyfikacyjne>
+  <Bilans><Aktywa><KwotaA>50000</KwotaA></Aktywa></Bilans>
+  <RZiSPorownawczy><A><KwotaA>20000</KwotaA></A><F><KwotaA>2000</KwotaA></F><L><KwotaA>1500</KwotaA></L></RZiSPorownawczy>
+</JednostkaInna>

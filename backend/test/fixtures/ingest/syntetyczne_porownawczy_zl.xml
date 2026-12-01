@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTETYCZNE: plik testowy zbudowany na potrzeby testów parsera. NIE jest to prawdziwe sprawozdanie żadnej firmy. -->
+<JednostkaInna xmlns="http://example.invalid/syntetyczne/JednostkaInnaWZlotych">
+  <Naglowek><OkresOd>2024-01-01</OkresOd><OkresDo>2024-12-31</OkresDo></Naglowek>
+  <WprowadzenieDoSprawozdaniaFinansowego>
+    <DaneIdentyfikacyjne><NazwaFirmy>Testowa Spółka Syntetyczna Sp. z o.o.</NazwaFirmy><NIP>1234563218</NIP><KRS>0000000001</KRS></DaneIdentyfikacyjne>
+    <Zarzad><Osoba><Imie>Jan</Imie><Nazwisko>Przykładowy</Nazwisko></Osoba></Zarzad>
+  </WprowadzenieDoSprawozdaniaFinansowego>
+  <Bilans><Aktywa><KwotaA>2500000.50</KwotaA><KwotaB>2000000</KwotaB></Aktywa></Bilans>
+  <RZiSPorownawczy>
+    <A><KwotaA>12000000</KwotaA><KwotaB>10000000</KwotaB></A>
+    <B><KwotaA>10500000</KwotaA><B_I><KwotaA>300000</KwotaA></B_I></B>
+    <F><KwotaA>1500000</KwotaA></F>
+    <L><KwotaA>1100000</KwotaA></L>
+  </RZiSPorownawczy>
+</JednostkaInna>
