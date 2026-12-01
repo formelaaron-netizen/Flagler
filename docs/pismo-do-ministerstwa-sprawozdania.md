@@ -1,6 +1,8 @@
 # Wniosek o ponowne wykorzystywanie informacji sektora publicznego (szkic do wysyłki)
 
-Status: SZKIC. Nie wysłany. Przed wysyłką uzupełnij pola w [nawiasach], sprawdź adres/kanał wysyłki na stronie Ministerstwa
+Status: WYSŁANY 2026-12-01 z formelaaron@gmail.com do kontakt@ms.gov.pl i informacja.publiczna@ms.gov.pl (kopia do nadawcy; treść wysłana jest nieco inna niż ten szkic: wnioskodawca JDG Aron Formela NIP 5892067624, prośba o udostępnienie BEZPŁATNIE). Czekamy na odpowiedź (ustawowy termin: sprawdź w ustawie, zwykle ok. 14 dni). Poniżej pierwotny szkic.
+
+Stary status: SZKIC. Nie wysłany. Przed wysyłką uzupełnij pola w [nawiasach], sprawdź adres/kanał wysyłki na stronie Ministerstwa
 i, jeśli to możliwe, pokaż prawnikowi. Podstawa i adres pocztowy pochodzą z wyszukiwania w sieci, nie z oficjalnego formularza
 (ustawa nie przewiduje urzędowego wzoru wniosku).
 
