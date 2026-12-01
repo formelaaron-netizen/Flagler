@@ -1,0 +1,86 @@
+'use strict';
+// Generuje docs/data-findings-gielda.md z aktualnej bazy (po imporcie ESEF). Użycie: node src/importers/esef_report.js
+const fs = require('node:fs');
+const path = require('node:path');
+const D = require('../db');
+const db = D.open();
+const one = (s, ...a) => db.prepare(s).get(...a);
+const all = (s, ...a) => db.prepare(s).all(...a);
+const cos = one("SELECT COUNT(*) c FROM company WHERE id LIKE 'lei-%'").c;
+const withRev = one("SELECT COUNT(DISTINCT company_id) c FROM observation WHERE metric_id='company_revenue' AND company_id LIKE 'lei-%'").c;
+const obs = one("SELECT COUNT(*) c FROM observation WHERE company_id LIKE 'lei-%'").c;
+const srcs = one("SELECT COUNT(*) c FROM source_document WHERE publisher LIKE '%filings.xbrl.org%'").c;
+const years = all("SELECT period p, COUNT(DISTINCT company_id) c FROM observation WHERE metric_id='company_revenue' AND company_id LIKE 'lei-%' GROUP BY period ORDER BY period");
+const byStatus = all("SELECT status, COUNT(*) c FROM observation WHERE company_id LIKE 'lei-%' GROUP BY status");
+const listFiles = fs.readdirSync(path.join(__dirname, '..', '..', 'data', 'raw', 'esef')).filter((f) => f.startsWith('list-'));
+let reports = null, entities = null, noJson = null;
+try {
+  const E = require('./esef'); const filings = [];
+  const dir = path.join(__dirname, '..', '..', 'data', 'raw', 'esef');
+  listFiles.forEach((f) => E.parseFilingsPage(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).forEach((x) => filings.push(x)));
+  const uniq = {}; filings.forEach((f) => { uniq[f.id] = f; });
+  const fl = Object.values(uniq);
+  reports = fl.length; entities = new Set(fl.map((f) => f.lei)).size; noJson = fl.filter((f) => !f.json_url).length;
+  var latest = E.pickLatest(fl).length;
+  var maxPeriod = fl.reduce((m, f) => (f.period_end > m ? f.period_end : m), '');
+  var yearsList = {}; fl.forEach((f) => { const y = String(f.period_end).slice(0, 4); yearsList[y] = (yearsList[y] || 0) + 1; });
+} catch (e) { /* brak list */ }
+const top = all(`SELECT c.name, o.period, o.value, o.status FROM observation o JOIN company c ON c.id=o.company_id
+  WHERE o.metric_id='company_revenue' AND o.is_primary=1 AND c.id LIKE 'lei-%' AND o.period=(SELECT MAX(period) FROM observation y WHERE y.company_id=o.company_id AND y.metric_id='company_revenue')
+  ORDER BY o.value DESC LIMIT 15`);
+const fmt = (v) => (v / 1000).toFixed(2).replace('.', ',');
+const md = [];
+md.push('# Dane giełdowe: raporty ESEF (spółki publiczne w Polsce)');
+md.push('');
+md.push('Stan wygenerowany z bazy: ' + new Date().toISOString().slice(0, 10) + '. Źródło: https://filings.xbrl.org (otwarty indeks raportów ESEF, xBRL-JSON). Import: `cd backend && IMPORT_LOG=1 node src/importers/run.js --only esef`, raport: `node src/importers/esef_report.js`. Import jest wznawialny i idempotentny (zapisane fakty w `backend/data/raw/esef/`).');
+md.push('');
+md.push('## Liczby');
+md.push('');
+md.push('| Pozycja | Wartość |');
+md.push('|---|---|');
+if (reports !== null) {
+  md.push('| Raporty PL w indeksie (zliczone z pobranych list) | ' + reports + ' |');
+  md.push('| Emitenci (LEI) | ' + entities + ' |');
+  md.push('| Raporty bez pliku JSON | ' + noJson + ' |');
+  md.push('| Raporty wybrane do importu (najnowszy na emitenta) | ' + latest + ' |');
+  md.push('| Najnowszy okres w indeksie | ' + maxPeriod + ' |');
+  md.push('| Raporty wg roku zakończenia okresu | ' + Object.keys(yearsList).sort().map((y) => y + ': ' + yearsList[y]).join(', ') + ' |');
+}
+md.push('| Spółki zaimportowane do bazy (dotąd) | ' + cos + ' |');
+md.push('| Z przychodem | ' + withRev + ' |');
+md.push('| Obserwacje spółek ESEF | ' + obs + ' (' + byStatus.map((s) => s.status + ': ' + s.c).join(', ') + ') |');
+md.push('| Źródła (raporty) w bazie | ' + srcs + ' |');
+md.push('| Lata z przychodem (liczba spółek) | ' + (years.map((y) => y.p + ': ' + y.c).join(', ') || 'brak') + ' |');
+md.push('');
+md.push('## Największe spółki po przychodach (ostatni rok w bazie, mld zł)');
+md.push('');
+md.push('| # | Spółka | Rok | Przychód (mld zł) | Status |');
+md.push('|---|---|---|---|---|');
+top.forEach((t, i) => md.push('| ' + (i + 1) + ' | ' + t.name + ' | ' + t.period + ' | ' + fmt(t.value) + ' | ' + t.status + ' |'));
+md.push('');
+md.push('Rok = rok zakończenia okresu rocznego (350-380 dni). Lista obejmuje tylko spółki zaimportowane do tej pory.');
+md.push('');
+md.push('## Jak liczymy i co zapisujemy');
+md.push('');
+md.push('- Dla każdego emitenta bierzemy najnowszy raport z plikiem JSON. Z jednego pliku wychodzą dwa lata (bieżący i porównawczy).');
+md.push('- Tylko fakty bez wymiarów dodatkowych (pomijamy fakty z osią np. jednostkowe/skonsolidowane). Okresy roczne: 350-380 dni; inne (np. 15-miesięczne po zmianie roku obrotowego, kwartały) są pomijane.');
+md.push('- Metryki: `company_revenue`, `company_ebit`, `company_net_profit`, `company_assets`, `company_employment` (źródłowe, status `ok`, z linkiem do raportu i lokalizacją `ifrs-full:...`), `company_ebitda` i `company_ebitda_margin` (obliczone z zysku operacyjnego i amortyzacji, status `est`).');
+md.push('- Waluty inne niż PLN: przeliczenie po średnim rocznym kursie NBP (tabela A) roku zakończenia okresu, status `est`, oryginał i kurs w `definition_note`. Brak kursu = brak wartości, nie zgadujemy.');
+md.push('- Kwoty w mln zł; w interfejsie klienta wyłącznie PLN (ADR 0004).');
+md.push('');
+md.push('## Co nie zadziałało / ograniczenia');
+md.push('');
+md.push('- **Tempo:** serwer odpowiada HTTP 429 przy szybszych zapytaniach. Importer czeka 2 s między zapytaniami i ponawia z odczekaniem po 429. Pliki mają kilka MB, więc pełny import ok. 300 emitentów trwa wiele godzin. Dlatego jest wznawialny: ponowne uruchomienie pomija już zapisane raporty.');
+md.push('- **Aktualność:** indeks kończy się na raportach za okresy do ' + (typeof maxPeriod !== 'undefined' ? maxPeriod : '?') + '; nie ma w nim raportów za 2024 i 2025 dla większości spółek. Nie traktować jako pełnego obrazu rynku GPW.');
+md.push('- **Pokrycie:** to nie jest lista wszystkich spółek giełdowych, tylko tych, których raporty trafiły do indeksu. Raporty banków i ubezpieczycieli często nie mają `Revenue` (inna taksonomia przychodów): będą bez przychodu.');
+md.push('- **Skonsolidowane vs jednostkowe:** bierzemy fakty bez osi wymiarów, czyli główny zestaw raportu. Jeśli raport zawiera tylko dane jednostkowe, wartości są jednostkowe. Nie rozróżniamy tego w bazie (do poprawy: odczyt osi `ConsolidatedAndSeparateFinancialStatementsAxis`).');
+md.push('- **Pliki >30 MB** są pomijane z notą w logu.');
+md.push('- **Brak mapowania PKD:** `company.segment_id` jest puste. Przypisanie spółek do rynków (PKD) to osobny krok (KRS Open API lub ręcznie).');
+md.push('- **Rok:** rok zakończenia okresu; spółki z rokiem obrotowym kończącym się w marcu mają rok następny po większości miesięcy okresu.');
+md.push('');
+md.push('## Licencja');
+md.push('');
+md.push('Strona filings.xbrl.org nie podaje jawnej licencji danych (robots.txt i strony warunków zwracają 404; stopka: © XBRL International). Raporty są publicznymi dokumentami regulowanymi emitentów. Przed użyciem komercyjnym: **licencja do potwierdzenia** (do prawnika; ewentualnie pobierać bezpośrednio z oficjalnych źródeł emitenta/KNF). W bazie każde źródło ma pole `license` z tą informacją.');
+md.push('');
+fs.writeFileSync(path.join(__dirname, '..', '..', '..', 'docs', 'data-findings-gielda.md'), md.join('\n'));
+console.log('zapisano docs/data-findings-gielda.md; spółek:', cos, 'z przychodem:', withRev);
