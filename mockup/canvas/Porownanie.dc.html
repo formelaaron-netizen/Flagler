@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Porównanie rynków</title>
+<script src="./support.js"></script>
+<script src="./flagler-db.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#f3f5f9}
+a{color:#1f4fd8}a:hover{color:#16389c}
+button,input,select{font:inherit}
+input[type=range]{accent-color:#1f4fd8}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #1f4fd8;outline-offset:2px}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1700px;background:#f3f5f9">
+<nav aria-label="Główna nawigacja" style="flex:1 1 240px;max-width:240px;background:#0f1a2e;color:#c9d3e6;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 12px 10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;color:#ffffff;letter-spacing:-0.02em">Flagler</span></div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Odkrywaj</div>
+    <a href="Pulpit.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Pulpit</span></a>
+    <a href="Mapa.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Mapa rynków</span></a>
+    <a href="Okazje.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.01"/></svg><span>Okazje</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Analizuj</div>
+    <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Profil rynku</span></a>
+    <a href="Firma.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/></svg><span>Profil firmy</span></a>
+    <a href="Porownanie.dc.html" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;background:#1f4fd8;color:#ffffff;font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4M4 7h12M16 21l4-4-4-4M20 17H8"/></svg><span>Porównanie</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Zaufanie</div>
+    <a href="Zrodla.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Źródła i dowody</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Administracja</div>
+    <a href="Wprowadzanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Wprowadzanie danych</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Edukacja</div>
+    <a href="Nauka.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg><span>Nauka</span></a>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:16px 12px 0;border-top:1px solid #22304d">
+      <span style="width:34px;height:34px;border-radius:50%;background:#22304d;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AF</span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:14px;color:#ffffff;font-weight:600">Aron Formela</span><span style="font-size:12px;color:#8fa0bf">Administrator</span></span>
+    </div>
+  </nav>
+  <main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;background:#f3f5f9;max-width:1180px">
+
+    <sc-if value="{{dbMissing}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-radius:10px;background:#f8e1e1;color:#8a2a2a;margin-bottom:16px;font-size:14px">Brak modułu bazy danych (flagler-db.js). Ekran nie może policzyć porównania.</div>
+    </sc-if>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:4px">
+      <h1 style="margin:0;font-size:28px;letter-spacing:-0.02em;font-weight:700">Porównanie</h1>
+      <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#f8e1e1;color:#8a2a2a">Dane demonstracyjne</span>
+    </div>
+    <p style="margin:0 0 18px;color:#566170;font-size:14px;line-height:1.55;max-width:780px">Porównuj dowolne pozycje hierarchii: sekcje, działy, klasy PKD, segmenty i nisze (od 2 do 5). Wartości pochodzą z bazy, a ranking liczysz według własnych kryteriów i wag.</p>
+
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+
+      <!-- picker -->
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,26,46,.05);margin-bottom:16px">
+        <h2 style="margin:0 0 10px;font-size:17px;font-weight:600">Co porównujesz ({{selCount}})</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+            <span style="display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:99px;background:#e8eeff;color:#14307f;font-size:14px"><span><b>{{c.name}}</b> <span style="font-size:12px;color:#243a78">{{c.levelLabel}}</span></span><button type="button" onClick="{{c.remove}}" aria-label="{{c.aRemove}}" style="width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#14307f;font-size:16px;line-height:1;cursor:pointer">×</button></span>
+          </sc-for>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566170;max-width:520px">Dodaj pozycję: szukaj po nazwie lub kodzie PKD
+          <input type="search" value="{{q}}" onInput="{{onQ}}" placeholder="np. weterynaria, 75, pilates, budownictwo" style="padding:10px 14px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px">
+        </label>
+        <sc-if value="{{hasNotice}}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fdf3dc;color:#3a2f10;font-size:13px">{{notice}}</div></sc-if>
+        <sc-if value="{{hasResults}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:10px;border:1px solid #e1e5ec;border-radius:12px;overflow:hidden;max-width:760px">
+            <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+              <button type="button" onClick="{{r.pick}}" style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;width:100%;text-align:left;cursor:pointer;padding:10px 14px;border:0;border-bottom:1px solid #edf0f5;background:#fff;color:#14181f">
+                <span style="font-size:14px;font-weight:600">{{r.name}} <span style="font-size:12px;font-weight:500;color:#566170">{{r.levelLabel}}</span></span>
+                <span style="display:inline-flex;gap:10px;align-items:center"><span style="font-size:12px;color:#566170">{{r.pathText}}</span><span style="{{r.dataStyle}}">{{r.dataText}}</span></span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:14px;color:#566170">Brak wyników. Sprawdź pisownię albo kod PKD.</div></sc-if>
+      </section>
+
+      <!-- not enough -->
+      <sc-if value="{{notEnough}}" hint-placeholder-val="{{ false }}">
+        <section style="background:#fff;border:1px dashed #c9ced6;border-radius:14px;padding:26px;margin-bottom:16px">
+          <h2 style="margin:0 0 6px;font-size:17px;font-weight:600">Wybierz co najmniej dwie pozycje</h2>
+          <p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#566170">Dodaj pozycje wyszukiwarką powyżej albo zacznij od gotowego zestawu.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <sc-for list="{{examples}}" as="e" hint-placeholder-count="3"><button type="button" onClick="{{e.pick}}" style="padding:10px 16px;border-radius:10px;border:1px solid #1f4fd8;background:#fff;color:#1a43bd;font-size:14px;font-weight:600;cursor:pointer">{{e.label}}</button></sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{enough}}" hint-placeholder-val="{{ true }}">
+
+        <!-- warnings -->
+        <section style="background:#fdf3dc;border:1px solid #ecd9a6;border-radius:14px;padding:16px 20px;margin-bottom:16px">
+          <h2 style="margin:0 0 8px;font-size:17px;font-weight:600;color:#3a2f10">Ostrzeżenia porównania</h2>
+          <sc-for list="{{warnings}}" as="w" hint-placeholder-count="3">
+            <div style="padding:8px 0;border-top:1px solid #ecd9a6;font-size:14px;line-height:1.55;color:#3a2f10"><b>{{w.title}}</b> {{w.text}}</div>
+          </sc-for>
+        </section>
+
+        <!-- table -->
+        <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:6px 8px;box-shadow:0 1px 2px rgba(15,26,46,.05);overflow-x:auto;margin-bottom:16px">
+          <div style="{{tableStyle}}">
+            <div style="{{gridStyle}};border-bottom:1px solid #e1e5ec">
+              <div style="padding:14px 10px;font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em">Metryka</div>
+              <sc-for list="{{heads}}" as="h" hint-placeholder-count="3">
+                <div style="padding:14px 10px"><div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;line-height:1.3">{{h.name}}</div><div style="font-size:12px;color:#566170;margin-top:2px">{{h.levelLabel}}</div></div>
+              </sc-for>
+            </div>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
+              <div style="{{gridStyle}}">
+                <div style="padding:14px 10px;font-size:14px;font-weight:600;border-top:1px solid #edf0f5">{{r.label}}</div>
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3">
+                  <div style="padding:14px 10px;border-top:1px solid #edf0f5;display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+                    <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em;line-height:1.3">{{c.text}}</div>
+                    <sc-if value="{{c.hasBar}}" hint-placeholder-val="{{ false }}"><div style="width:100%;height:6px;border-radius:3px;background:#e6e9ef"><div style="{{c.barStyle}}"></div></div></sc-if>
+                    <sc-if value="{{c.hasSub}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;color:#566170">{{c.sub}}</div></sc-if>
+                    <sc-if value="{{c.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="{{c.badgeStyle}}">{{c.badgeText}}</span></sc-if>
+                    <sc-if value="{{c.hasLink}}" hint-placeholder-val="{{ false }}"><a href="Wprowadzanie.dc.html" style="font-size:13px;font-weight:600">Dodaj firmy w tabeli</a></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <!-- criteria + ranking -->
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-bottom:16px">
+          <section style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600">Twoje kryteria</h2>
+            <p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:#566170">Włącz kryteria i ustaw wagi. Ranking obok przelicza się od razu.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+              <sc-for list="{{presets}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.pick}}" style="padding:8px 12px;border-radius:99px;border:1px solid #c9ced6;background:#fff;color:#14181f;font-size:13px;font-weight:600;cursor:pointer">{{p.label}}</button></sc-for>
+            </div>
+            <sc-for list="{{criteria}}" as="c" hint-placeholder-count="6">
+              <div style="padding:10px 0;border-top:1px solid #edf0f5">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><input type="checkbox" checked="{{c.on}}" onChange="{{c.onToggle}}" aria-label="{{c.aOn}}" style="width:18px;height:18px">{{c.label}}</label>
+                  <span style="font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;min-width:32px;text-align:right">{{c.wText}}</span>
+                </div>
+                <div style="font-size:12px;color:#566170;margin:2px 0 6px 28px">{{c.hint}}</div>
+                <input type="range" min="0" max="100" step="5" value="{{c.w}}" onInput="{{c.onW}}" aria-label="{{c.aW}}" style="width:100%;margin:0">
+              </div>
+            </sc-for>
+            <p style="margin:12px 0 0;font-size:12px;line-height:1.55;color:#566170">{{formula}}</p>
+          </section>
+
+          <section style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600">Ranking według Twoich kryteriów</h2>
+            <p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:#566170">Wynik 0–100 jest względny: porównuje wybrane pozycje ze sobą, a nie z całym rynkiem.</p>
+            <sc-if value="{{hasRank}}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{rank}}" as="r" hint-placeholder-count="3">
+                <div style="padding:12px 0;border-top:1px solid #edf0f5">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:15px;font-weight:700"><span style="color:#566170;margin-right:8px">{{r.rank}}</span>{{r.name}}</span><span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">{{r.scoreText}}</span></div>
+                  <div style="height:8px;border-radius:4px;background:#e6e9ef;margin:8px 0"><div style="{{r.barStyle}}"></div></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:#566170"><span>{{r.basis}}</span><sc-if value="{{r.hasChip}}" hint-placeholder-val="{{ false }}"><span style="{{r.chipStyle}}">{{r.chipText}}</span></sc-if></div>
+                  <div style="font-size:13px;line-height:1.5;color:#3a424f;margin-top:4px">{{r.explain}}</div>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{noRank}}" hint-placeholder-val="{{ false }}"><div style="padding:18px;border:1px dashed #c9ced6;border-radius:10px;font-size:14px;color:#566170;line-height:1.5">{{rankEmpty}}</div></sc-if>
+          </section>
+        </div>
+
+        <p style="margin:0 4px;font-size:13px;line-height:1.6;color:#566170">Porównanie ma sens tylko dla tej samej definicji i tego samego okresu. Źródła każdej liczby zobaczysz w <a href="Zrodla.dc.html">zakładce Źródła</a>. Braki danych pokazujemy jako „n/d” i nie zgadujemy ich.</p>
+      </sc-if>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  chipStyle(st) {
+    const M = { ai: ['AI · niezweryfikowane', '#fcefd0', '#7a4d00'], est: ['Szacunek', '#e9e6fb', '#4338a0'], ok: ['Zweryfikowane', '#dff3e8', '#0b6b41'], fc: ['Prognoza', '#d9eff4', '#0a5f73'], calc: ['Obliczone', '#e8eeff', '#1a43bd'], info: ['Z bazy', '#e8eeff', '#1a43bd'], none: ['Brak danych', '#eceef2', '#566170'] };
+    const m = M[st] || M.none;
+    return { text: m[0], style: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:' + m[1] + ';color:' + m[2] };
+  }
+  base() {
+    return { dbMissing: false, ready: false, q: '', onQ: () => {}, results: [], hasResults: false, noResults: false, notice: '', hasNotice: false, chips: [], selCount: '0 z 5', enough: false, notEnough: false, examples: [], warnings: [], tableStyle: '', gridStyle: '', heads: [], rows: [], criteria: [], presets: [], rank: [], hasRank: false, noRank: false, rankEmpty: '', formula: '' };
+  }
+  renderVals() {
+    const DB = typeof window !== 'undefined' ? window.FlaglerDB : null;
+    if (!DB) return Object.assign(this.base(), { dbMissing: true });
+    const db = DB.load();
+    const byId = {};
+    db.nodes.forEach((n) => { byId[n.id] = n; });
+    const S = Object.assign({ ids: null, q: '', w: null, on: null, notice: '' }, this.state || {});
+    const ids = (S.ids || DB.getCompare() || []).filter((i) => byId[i]);
+    const fmt = DB.fmt;
+    const LV = ['Sekcja PKD', 'Dział PKD', 'Klasa PKD', 'Segment (własny)', 'Nisza (własna)'];
+    const lv = (n) => LV[Math.min(Math.max(n.level, 0), 4)];
+    const MAXSEL = 5;
+    const commit = (next, notice) => { DB.setCompare(next); this.setState({ ids: next, notice: notice || '' }); };
+    const pathOf = (n) => { const a = []; let c = n.parent ? byId[n.parent] : null; let g = 0; while (c && g++ < 8) { a.unshift(c.name); c = c.parent ? byId[c.parent] : null; } return a; };
+    const isAnc = (a, b) => { let c = b.parent ? byId[b.parent] : null; let g = 0; while (c && g++ < 8) { if (c.id === a.id) return true; c = c.parent ? byId[c.parent] : null; } return false; };
+
+    // weights and criteria
+    const W = Object.assign({ size: 30, growth: 50, fragmentation: 40, margin: 40, confidence: 30, barriers: 30 }, S.w || {});
+    const ON = Object.assign({ size: true, growth: true, fragmentation: true, margin: true, confidence: true, barriers: true }, S.on || {});
+    const CR = [
+      { k: 'size', label: 'Wartość rynku', hint: 'Większy rynek daje więcej punktów.', low: false, get: (i) => i.d.size },
+      { k: 'growth', label: 'Wzrost (CAGR 2020–25)', hint: 'Szybszy wzrost historyczny daje więcej punktów.', low: false, get: (i) => i.d.cagr },
+      { k: 'fragmentation', label: 'Rozdrobnienie (CR5)', hint: 'Niższe CR5 daje więcej punktów. Wymaga danych o firmach.', low: true, get: (i) => i.d.cr5 },
+      { k: 'margin', label: 'Marża EBITDA', hint: 'Wyższa marża daje więcej punktów. Marża brutto jest pomijana.', low: false, get: (i) => (i.d.mdef === 'EBITDA' ? i.d.ebitda : null) },
+      { k: 'confidence', label: 'Pewność danych', hint: 'Mocniejsze statusy dowodu dają więcej punktów.', low: false, get: (i) => (i.d.size === null ? null : i.sc.confidence) },
+      { k: 'barriers', label: 'Bariery wejścia (ręcznie)', hint: 'Wyższa ocena barier z tabeli daje więcej punktów.', low: false, get: (i) => DB.num(i.n.bar) }
+    ];
+    const setW = (k, v) => this.setState({ w: Object.assign({}, W, { [k]: v }) });
+    const preset = (w) => () => this.setState({ w: Object.assign({}, W, w), on: { size: true, growth: true, fragmentation: true, margin: true, confidence: true, barriers: true } });
+    const presets = [
+      { label: 'Szybki wzrost', pick: preset({ size: 20, growth: 100, fragmentation: 10, margin: 20, confidence: 30, barriers: 10 }) },
+      { label: 'Rozdrobniony rynek', pick: preset({ size: 40, growth: 30, fragmentation: 100, margin: 20, confidence: 30, barriers: 20 }) },
+      { label: 'Wysoka marża', pick: preset({ size: 30, growth: 30, fragmentation: 20, margin: 100, confidence: 30, barriers: 20 }) },
+      { label: 'Wiarygodne dane', pick: preset({ size: 30, growth: 30, fragmentation: 30, margin: 30, confidence: 100, barriers: 10 }) },
+      { label: 'Wyzeruj', pick: () => this.setState({ w: { size: 0, growth: 0, fragmentation: 0, margin: 0, confidence: 0, barriers: 0 }, on: { size: false, growth: false, fragmentation: false, margin: false, confidence: false, barriers: false } }) }
+    ];
+    const criteria = CR.map((c) => ({
+      label: c.label, hint: c.hint, w: W[c.k], wText: String(W[c.k]), on: !!ON[c.k],
+      aW: 'Waga kryterium: ' + c.label, aOn: 'Uwzględnij kryterium: ' + c.label,
+      onW: (e) => setW(c.k, Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0))),
+      onToggle: () => this.setState({ on: Object.assign({}, ON, { [c.k]: !ON[c.k] }) })
+    }));
+    const formula = 'Wynik = suma (waga × wartość znormalizowana 0–100) podzielona przez sumę wag kryteriów, dla których pozycja ma dane. Normalizacja min–max liczona wśród wybranych pozycji; przy jednej dostępnej wartości lub równych wartościach przyjmujemy 50. Rozdrobnienie jest odwrócone (niższe CR5 = więcej punktów). Braki pomijamy i wagi przeliczamy, a pozycja z mniejszą liczbą kryteriów dostaje znacznik niepełnych danych.';
+
+    // picker
+    const q = (S.q || '').trim().toLowerCase();
+    const atCap = ids.length >= MAXSEL;
+    const results = q ? db.nodes.filter((n) => !ids.includes(n.id) && (n.name.toLowerCase().includes(q) || String(n.code).toLowerCase().includes(q))).slice(0, 10).map((n) => {
+      const has = DB.num(n.v25) !== null;
+      return {
+        name: n.name, levelLabel: lv(n) + (n.code && n.code !== '—' ? ' · ' + n.code : ''), pathText: pathOf(n).join(' › ') || 'najwyższy poziom',
+        dataText: has ? 'ma dane' : 'brak danych',
+        dataStyle: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:' + (has ? '#dff3e8' : '#eceef2') + ';color:' + (has ? '#0b6b41' : '#566170'),
+        pick: () => { if (ids.includes(n.id)) return; if (ids.length >= MAXSEL) { this.setState({ notice: 'Maksymalnie ' + MAXSEL + ' pozycji. Usuń jedną, aby dodać kolejną.' }); return; } commit(ids.concat([n.id]), ''); this.setState({ q: '' }); }
+      };
+    }) : [];
+    const chips = ids.map((id, idx) => ({ name: byId[id].name, levelLabel: lv(byId[id]), aRemove: 'Usuń z porównania: ' + byId[id].name, remove: () => commit(ids.filter((x, k) => k !== idx), '') }));
+    const pairs = [['M75', 'R9313', 'Weterynaria i fitness'], ['vd', 'vg', 'Segmenty weterynarii'], ['M', 'J', 'Dwie sekcje PKD']];
+    const examples = pairs.filter((p) => p.slice(0, 2).every((x) => byId[x])).map((p) => ({ label: p[2], pick: () => commit([p[0], p[1]], '') }));
+
+    const enough = ids.length >= 2;
+    const out = Object.assign(this.base(), {
+      ready: true, q: S.q, onQ: (e) => this.setState({ q: e.target.value }),
+      results, hasResults: results.length > 0, noResults: !!q && results.length === 0,
+      notice: S.notice || (atCap ? 'Osiągnięto limit ' + MAXSEL + ' pozycji.' : ''), hasNotice: !!(S.notice || atCap),
+      chips, selCount: ids.length + ' z ' + MAXSEL, enough, notEnough: !enough, examples,
+      criteria, presets, formula
+    });
+    if (!enough) return out;
+
+    // derived infos
+    const infos = ids.map((id) => {
+      const n = byId[id];
+      const d = DB.derive(db, id);
+      const sc = DB.score(db, id);
+      const parent = n.parent ? byId[n.parent] : null;
+      const pSize = parent ? DB.num(parent.v25) : null;
+      return { id, n, d, sc, parent, pSize, share: d.size !== null && pSize ? 100 * d.size / pSize : null, path: pathOf(n).join(' › ') };
+    });
+    const cell = (o) => Object.assign({ text: '', sub: '', hasSub: false, badgeText: '', badgeStyle: '', hasBadge: false, hasBar: false, barStyle: '', hasLink: false }, o);
+    const badge = (st) => { const c = this.chipStyle(st); return { badgeText: c.text, badgeStyle: c.style, hasBadge: true }; };
+    const bar = (v, max, color) => ({ hasBar: true, barStyle: 'height:6px;border-radius:3px;background:' + (color || '#1f4fd8') + ';width:' + Math.max(3, Math.round(100 * v / (max || 1))) + '%' });
+    const nd = (reason) => cell({ text: 'n/d', sub: reason, hasSub: true });
+    const maxOf = (vals) => Math.max(1, ...vals.filter((x) => x !== null && x !== undefined));
+    const numRow = (label, getV, text, st, reason, barsOn) => {
+      const vals = infos.map(getV);
+      const max = maxOf(vals);
+      return { label, cells: infos.map((i, k) => (vals[k] === null ? nd(reason(i)) : cell(Object.assign({ text: text(i, vals[k]) }, badge(typeof st === 'function' ? st(i) : st), barsOn === false ? {} : bar(vals[k], max))))) };
+    };
+    const rows = [];
+    rows.push({ label: 'Poziom hierarchii', cells: infos.map((i) => cell({ text: lv(i.n) })) });
+    rows.push({ label: 'Ścieżka', cells: infos.map((i) => cell({ text: i.path || 'Sekcja PKD (najwyższy poziom)' })) });
+    rows.push(numRow('Wartość rynku 2025', (i) => i.d.size, (i, v) => fmt(v, 2) + ' mld zł', (i) => i.d.sizeSt, () => 'Brak wartości 2025 w bazie'));
+    rows.push(numRow('Udział w pozycji nadrzędnej', (i) => i.share, (i, v) => fmt(v, 1) + '%', 'calc', (i) => (i.parent ? 'Brak wartości pozycji nadrzędnej lub własnej' : 'Pozycja najwyższego poziomu')));
+    rows.push(numRow('Wzrost 2020–25 (CAGR)', (i) => i.d.cagr, (i, v) => '+' + fmt(v, 1) + '%', 'calc', () => 'Brak wartości z 2020'));
+    rows.push(numRow('Prognoza wzrostu 2025–30', (i) => i.d.fcg, (i, v) => '+' + fmt(v, 1) + '%', 'fc', () => 'Brak scenariusza prognozy'));
+    rows.push({ label: 'Liczba pozycji niżej', cells: infos.map((i) => cell(Object.assign({ text: String(i.d.children.length) }, badge('info'), i.d.children.length ? { hasSub: true, sub: 'bezpośrednio w środku' } : { hasSub: true, sub: 'nie rozbito niżej' }))) });
+    rows.push({ label: 'Struktura rynku (CR5)', cells: infos.map((i) => (i.d.structure.key === 'none' ? cell({ text: 'Brak danych o firmach', hasSub: true, sub: 'Bez firm nie liczymy CR5.', hasLink: true }) : cell(Object.assign({ text: 'CR5 ' + fmt(i.d.cr5, 1) + '%', hasSub: true, sub: i.d.structure.label }, badge(i.d.structSt), bar(i.d.cr5, 100, '#b7791f'))))) });
+    const defs = Array.from(new Set(infos.filter((i) => i.d.ebitda !== null).map((i) => i.d.mdef)));
+    const mixed = defs.length > 1;
+    rows.push({ label: 'Marża', cells: infos.map((i) => (i.d.ebitda === null ? nd('Brak marży w bazie') : cell(Object.assign({ text: fmt(i.d.ebitda, 0) + '%', hasSub: true, sub: 'Definicja: ' + i.d.mdef + (mixed ? '. Nie porównuj wprost.' : '') }, badge(i.d.ebSt), mixed ? {} : bar(i.d.ebitda, maxOf(infos.map((x) => x.d.ebitda)), '#b7791f'))))) });
+    const MISS = { growth: 'wzrost', fragmentation: 'rozdrobnienie', margin: 'marżę EBITDA', barriers: 'bariery wejścia' };
+    rows.push({ label: 'Atrakcyjność (0–100)', cells: infos.map((i) => (i.sc.total === null ? cell({ text: 'n/d', hasSub: true, sub: 'Brakuje: ' + i.sc.missing.map((m) => MISS[m]).join(', ') }) : cell(Object.assign({ text: String(Math.round(i.sc.total)) + ' / 100', hasSub: true, sub: 'Stała formuła aplikacji, osobna od Twojego rankingu' }, badge('calc'), bar(i.sc.total, 100))))) });
+    rows.push({ label: 'Pewność danych (0–100)', cells: infos.map((i) => (i.d.size === null ? nd('Brak danych rynku, więc nie oceniamy pewności') : cell(Object.assign({ text: String(Math.round(i.sc.confidence)) + ' / 100' }, badge('calc'), bar(i.sc.confidence, 100, '#0b6b41'))))) });
+
+    // warnings
+    const warnings = [];
+    const idCount = {};
+    ids.forEach((x) => { idCount[x] = (idCount[x] || 0) + 1; });
+    Object.keys(idCount).filter((x) => idCount[x] > 1).forEach((x) => warnings.push({ title: 'Powtórzona pozycja.', text: byId[x].name + ' jest na liście więcej niż raz, więc porównanie nic nie wnosi.' }));
+    const levelsSet = Array.from(new Set(infos.map((i) => i.n.level)));
+    if (levelsSet.length > 1) warnings.push({ title: 'Różne poziomy hierarchii.', text: 'Porównujesz pozycje z poziomów: ' + levelsSet.sort().map((l) => LV[Math.min(l, 4)]).join(', ') + '. Wartości i udziały nie są wprost porównywalne.' });
+    for (let a = 0; a < infos.length; a++) {
+      for (let b = 0; b < infos.length; b++) {
+        if (a !== b && infos[a].id !== infos[b].id && isAnc(infos[a].n, infos[b].n)) warnings.push({ title: 'Nakładanie się pozycji.', text: infos[a].n.name + ' zawiera pozycję ' + infos[b].n.name + '. Nie sumuj ich i nie porównuj udziałów.' });
+      }
+    }
+    if (mixed) warnings.push({ title: 'Różne definicje marży.', text: 'Zestawiasz marże o różnych definicjach (' + defs.join(', ') + '), więc nie porównuj ich wprost. Słupki marży są wyłączone, a w rankingu liczona jest tylko marża EBITDA.' });
+    infos.forEach((i) => {
+      let c = 0;
+      if (i.d.size !== null && i.d.sizeSt === 'ai') c++;
+      if (i.d.cagr !== null && i.d.cagrSt === 'ai') c++;
+      if (i.d.ebitda !== null && i.d.ebSt === 'ai') c++;
+      if (i.d.structSt === 'ai') c++;
+      if (c > 0) warnings.push({ title: 'Wartości bez weryfikacji.', text: i.n.name + ': ' + c + (c === 1 ? ' wartość ma' : ' wartości mają') + ' status „AI · niezweryfikowane”. Traktuj wnioski ostrożnie.' });
+    });
+    const onlyFc = infos.filter((i) => i.d.cagr === null && i.d.fcg !== null);
+    const hist = infos.filter((i) => i.d.cagr !== null);
+    if (onlyFc.length && hist.length) warnings.push({ title: 'Prognoza obok danych historycznych.', text: 'Wzrost dla ' + onlyFc.map((i) => i.n.name).join(', ') + ' jest tylko prognozą, a dla ' + hist.map((i) => i.n.name).join(', ') + ' wartością historyczną.' });
+    infos.filter((i) => i.d.size === null).forEach((i) => warnings.push({ title: 'Brak danych.', text: i.n.name + ' nie ma wartości rynku 2025 (n/d), więc większość metryk jest pusta.' }));
+    infos.filter((i) => i.d.size !== null && i.d.structure.key === 'none').forEach((i) => warnings.push({ title: 'Brak danych o firmach.', text: i.n.name + ' nie ma firm w bazie, więc CR5 i struktura są n/d.' }));
+    if (!warnings.length) warnings.push({ title: 'Brak ostrzeżeń.', text: 'Wybrane pozycje są z tego samego poziomu, nie nakładają się i mają porównywalne definicje.' });
+
+    // ranking
+    const active = CR.filter((c) => ON[c.k] && W[c.k] > 0);
+    const norm = {};
+    active.forEach((c) => {
+      const vals = infos.map((i) => c.get(i));
+      const have = vals.filter((v) => v !== null && v !== undefined);
+      const min = Math.min(...have), max = Math.max(...have);
+      norm[c.k] = vals.map((v) => {
+        if (v === null || v === undefined) return null;
+        if (have.length < 2 || max === min) return 50;
+        const x = (v - min) / (max - min) * 100;
+        return c.low ? 100 - x : x;
+      });
+    });
+    const scored = infos.map((i, idx) => {
+      let sw = 0, sum = 0, k = 0, top = null;
+      active.forEach((c) => {
+        const v = norm[c.k][idx];
+        if (v === null) return;
+        k++; sw += W[c.k]; sum += W[c.k] * v;
+        if (top === null || W[c.k] * v > top.val) top = { val: W[c.k] * v, label: c.label };
+      });
+      return { i, score: k ? sum / sw : null, k, top };
+    });
+    scored.sort((a, b) => (b.score === null ? -1 : b.score) - (a.score === null ? -1 : a.score));
+    const rank = scored.map((r, idx) => {
+      const incomplete = r.k < active.length;
+      return {
+        rank: idx + 1, name: r.i.n.name, scoreText: r.score === null ? 'n/d' : String(Math.round(r.score)),
+        barStyle: 'height:8px;border-radius:4px;background:' + (r.score === null ? '#c9ced6' : '#1f4fd8') + ';width:' + (r.score === null ? 0 : Math.max(2, Math.round(r.score))) + '%',
+        basis: r.score === null ? 'Brak danych dla wybranych kryteriów' : 'Oparte na ' + r.k + ' z ' + active.length + ' kryteriów',
+        hasChip: incomplete, chipText: 'Niepełne dane', chipStyle: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#fcefd0;color:#7a4d00',
+        explain: r.top ? 'Najmocniej pomaga: ' + r.top.label + '.' : 'Brakuje danych, więc nie oceniamy tej pozycji.'
+      };
+    });
+    return Object.assign(out, {
+      warnings, rows, heads: infos.map((i, idx) => ({ name: i.n.name, levelLabel: lv(i.n) })),
+      tableStyle: 'min-width:' + (170 + infos.length * 200) + 'px',
+      gridStyle: 'display:grid;grid-template-columns:170px repeat(' + infos.length + ',minmax(190px,1fr));gap:0',
+      rank, hasRank: active.length > 0, noRank: active.length === 0,
+      rankEmpty: 'Włącz co najmniej jedno kryterium i ustaw wagę większą od zera, aby zobaczyć ranking.'
+    });
+  }
+}
+</script>
+</body>
+</html>

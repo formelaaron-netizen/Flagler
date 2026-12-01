@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Profil rynku</title>
+<script src="./support.js"></script>
+<script src="./flagler-db.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#f3f5f9}
+a{color:#1f4fd8}a:hover{color:#16389c}
+button,select,input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f4fd8;outline-offset:2px;border-radius:6px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:2420px;background:#f3f5f9">
+<nav aria-label="Główna nawigacja" style="flex:1 1 240px;max-width:240px;background:#0f1a2e;color:#c9d3e6;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 12px 10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;color:#ffffff;letter-spacing:-0.02em">Flagler</span></div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Odkrywaj</div>
+    <a href="Pulpit.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Pulpit</span></a>
+    <a href="Mapa.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Mapa rynków</span></a>
+    <a href="Okazje.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.01"/></svg><span>Okazje</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Analizuj</div>
+    <a href="Main.dc.html" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;background:#1f4fd8;color:#ffffff;font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Profil rynku</span></a>
+    <a href="Firma.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/></svg><span>Profil firmy</span></a>
+    <a href="Porownanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4M4 7h12M16 21l4-4-4-4M20 17H8"/></svg><span>Porównanie</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Zaufanie</div>
+    <a href="Zrodla.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Źródła i dowody</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Administracja</div>
+    <a href="Wprowadzanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Wprowadzanie danych</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Edukacja</div>
+    <a href="Nauka.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg><span>Nauka</span></a>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:16px 12px 0;border-top:1px solid #22304d">
+      <span style="width:34px;height:34px;border-radius:50%;background:#22304d;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AF</span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:14px;color:#ffffff;font-weight:600">Aron Formela</span><span style="font-size:12px;color:#8fa0bf">Administrator</span></span>
+    </div>
+  </nav>
+  <main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;background:#f3f5f9;max-width:1180px">
+
+    <sc-if value="{{dbMissing}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-radius:10px;background:#f8e1e1;color:#8a2a2a;margin-bottom:16px;font-size:14px">Brak modułu bazy danych (flagler-db.js). Ekran nie może policzyć wartości.</div>
+    </sc-if>
+
+    <!-- top bar -->
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px">
+      <a href="Mapa.dc.html" aria-label="Szukaj rynku, firmy lub kodu PKD (otwiera Mapę rynków)" style="flex:1 1 320px;max-width:520px;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:#fff;border:1px solid #e1e5ec;color:#566170;text-decoration:none;font-size:14px">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span>Szukaj rynku, firmy, kodu PKD…</span>
+      </a>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#566170">Rynek
+        <select value="{{id}}" onChange="{{onPick}}" style="padding:9px 12px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px">
+          <sc-for list="{{options}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.label}}</option></sc-for>
+        </select>
+      </label>
+    </div>
+
+    <!-- breadcrumb -->
+    <nav aria-label="Ścieżka" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#566170;margin-bottom:12px">
+      <sc-for list="{{crumbs}}" as="c" hint-placeholder-count="3">
+        <span style="display:inline-flex;gap:6px;align-items:center"><a href="Mapa.dc.html" style="color:#566170;text-decoration:none">{{c.text}}</a><span aria-hidden="true">{{c.sep}}</span></span>
+      </sc-for>
+    </nav>
+
+    <!-- header -->
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:18px">
+      <div style="display:flex;gap:14px;align-items:flex-start;min-width:0">
+        <span style="width:48px;height:48px;border-radius:14px;background:#e3ebff;color:#1f4fd8;display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div style="min-width:0">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h1 style="margin:0;font-size:28px;letter-spacing:-0.02em;font-weight:700">{{title}}</h1><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#f8e1e1;color:#8a2a2a">Dane demonstracyjne</span></div>
+          <div style="font-size:14px;color:#566170;margin-top:4px">{{subtitle}}</div>
+        </div>
+      </div>
+      <a href="Wprowadzanie.dc.html" style="padding:10px 16px;border-radius:10px;background:#fff;border:1px solid #d5dae3;color:#14181f;text-decoration:none;font-size:14px;font-weight:600">Edytuj dane w tabeli</a>
+    </div>
+
+    <!-- tabs -->
+    <div role="tablist" aria-label="Sekcje profilu" style="display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #dde2ea;margin-bottom:18px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <!-- ============ PRZEGLĄD ============ -->
+    <sc-if value="{{tabOverview}}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Wniosek dla Ciebie" style="background:#fff;border:1px solid #c9d6f7;border-left:5px solid #1f4fd8;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,26,46,.05);margin-bottom:16px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px"><h2 style="margin:0;font-size:17px;font-weight:600">Wniosek dla Ciebie</h2><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#e8eeff;color:#1a43bd">Wniosek z danych</span></div>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#14181f">{{verdict}}</p>
+        <sc-if value="{{hasChecks}}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:12px;padding:12px 14px;border-radius:10px;background:#fdf3dc;color:#3a2f10;font-size:13px;line-height:1.5"><b>Co sprawdzić najpierw</b>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <sc-for list="{{checks}}" as="c" hint-placeholder-count="3"><li>{{c.text}}</li></sc-for>
+            </ul>
+            <a href="Wprowadzanie.dc.html" style="display:inline-block;margin-top:8px;font-weight:600">Uzupełnij lub zweryfikuj w tabeli danych</a>
+          </div>
+        </sc-if>
+        <p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#566170">Hipotezy bez danych (np. ocena barier wejścia) są oznaczone osobno w sekcji „Kluczowe wnioski”. Nie są wnioskiem z danych.</p>
+      </section>
+      <section aria-label="Następne kroki" style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:16px 20px;box-shadow:0 1px 2px rgba(15,26,46,.05);margin-bottom:16px">
+        <h2 style="margin:0 0 10px;font-size:17px;font-weight:600">Następne kroki</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" onClick="{{toLeaders}}" style="{{btnStyle}}">Zobacz liderów</button>
+          <a href="Porownanie.dc.html" onClick="{{addCompare}}" style="{{linkBtnStyle}}">Porównaj z innym rynkiem</a>
+          <a href="Zrodla.dc.html" style="{{linkBtnStyle}}">Sprawdź źródła</a>
+          <a href="Wprowadzanie.dc.html" style="{{linkBtnStyle}}">Uzupełnij dane</a>
+          <a href="Okazje.dc.html" style="{{linkBtnStyle}}">Zobacz okazje</a>
+        </div>
+      </section>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px">
+        <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,26,46,.05);display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:13px;color:#566170" title="{{k.tip}}">{{k.label}}</div>
+            <div style="font-size:12px;color:#566170;margin-top:-4px" title="{{k.tip}}">{{k.hint}}</div>
+            <div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">{{k.value}} <span style="font-size:14px;font-weight:500;color:#566170">{{k.unit}}</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="{{k.statusStyle}}">{{k.statusText}}</span><span style="font-size:12px;color:#566170">{{k.sub}}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{hasAlt}}" hint-placeholder-val="{{ false }}">
+        <div style="margin:-2px 0 16px;padding:10px 14px;border-radius:10px;background:#fdf3dc;color:#3a2f10;font-size:13px;line-height:1.5">{{altText}} <a href="Zrodla.dc.html">Zobacz Źródła</a></div>
+      </sc-if>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+          <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600">Wielkość rynku i prognoza (mld zł)</h2>
+            <p style="margin:0 0 14px;font-size:13px;color:#566170;line-height:1.5">{{chartNote}}</p>
+            <sc-if value="{{hasChart}}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:flex-end;gap:8px;height:230px;border-bottom:1px solid #dde2ea;padding:0 4px">
+                <sc-for list="{{bars}}" as="b" hint-placeholder-count="11">
+                  <div style="{{b.colStyle}}"><span style="font-size:12px;color:#3a424f">{{b.label}}</span><div style="{{b.style}}"></div></div>
+                </sc-for>
+              </div>
+              <div style="display:flex;gap:8px;padding:6px 4px 0;font-size:12px;color:#566170">
+                <sc-for list="{{bars}}" as="b" hint-placeholder-count="11"><span style="{{b.yearStyle}}">{{b.year}}{{b.mark}}</span></sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:#3a424f">
+                <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#1f4fd8;display:inline-block"></span>Dane z bazy</span>
+                <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px);display:inline-block"></span>~ Interpolacja (brak danych rocznych)</span>
+                <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#e3ebff;border:1px dashed #5b86f0;display:inline-block;box-sizing:border-box"></span>Prognoza od 2026 (scenariusz, założenie)</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{noChart}}" hint-placeholder-val="{{ false }}"><div style="padding:24px;border:1px dashed #c9ced6;border-radius:10px;font-size:14px;color:#566170">Brak wartości 2025 dla tego rynku. Dodaj ją w Wprowadzaniu danych.</div></sc-if>
+          </section>
+
+          <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px"><h2 style="margin:0;font-size:17px;font-weight:600">Top 5 firm na rynku</h2><button type="button" onClick="{{toLeaders}}" style="border:0;background:transparent;color:#1f4fd8;font-size:13px;font-weight:600;cursor:pointer">Zobacz top 10</button></div>
+            <sc-if value="{{hasTop5}}" hint-placeholder-val="{{ true }}">
+              <div style="overflow-x:auto"><div style="min-width:560px">
+                <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 90px 110px 90px 170px;gap:10px;padding:8px 4px;font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em"><span>#</span><span>Firma</span><span>Udział</span><span>Przychody</span><span>Wzrost</span><span>Status</span></div>
+                <sc-for list="{{top5}}" as="r" hint-placeholder-count="5">
+                  <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 90px 110px 90px 170px;gap:10px;padding:10px 4px;border-top:1px solid #edf0f5;align-items:center;font-size:14px"><span style="color:#566170;font-weight:600">{{r.rank}}</span><span style="font-weight:600">{{r.name}}</span><span>{{r.share}}</span><span>{{r.rev}}</span><span>{{r.g}}</span><span><span style="{{r.statusStyle}}">{{r.statusText}}</span></span></div>
+                </sc-for>
+              </div></div>
+            </sc-if>
+            <sc-if value="{{hasTop5}}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:14px">
+                <div style="font-size:13px;font-weight:600;margin-bottom:6px">Struktura rynku: {{structLabel}}</div>
+                <div style="display:flex;height:16px;border-radius:8px;overflow:hidden;background:#e6e9ef">
+                  <sc-for list="{{structSegs}}" as="p" hint-placeholder-count="6"><div title="{{p.title}}" style="{{p.style}}"></div></sc-for>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:12px;color:#3a424f"><span>Pięć największych: <b>{{structTop}}</b></span><span>Pozostali: <b>{{structRest}}</b></span></div>
+                <p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#566170">{{structNote}}</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{noTop5}}" hint-placeholder-val="{{ false }}"><div style="padding:18px;border:1px dashed #c9ced6;border-radius:10px;font-size:14px;color:#566170;line-height:1.5">Brak danych o firmach dla tego rynku, więc nie da się policzyć struktury. <a href="Wprowadzanie.dc.html">Dodaj firmy w tabeli Firmy</a>.</div></sc-if>
+          </section>
+
+          <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <h2 style="margin:0 0 12px;font-size:17px;font-weight:600">Najszybciej rosnące segmenty</h2>
+            <sc-if value="{{hasSegs}}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{segs}}" as="s" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 90px 170px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #edf0f5;font-size:14px"><span style="font-weight:600">{{s.name}}</span><div style="height:8px;border-radius:4px;background:#e6e9ef"><div style="{{s.barStyle}}"></div></div><span style="font-weight:600">{{s.cagrText}}</span><span><span style="{{s.statusStyle}}">{{s.statusText}}</span></span></div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{noSegs}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#566170">Brak segmentów z danymi z 2020 i 2025, więc nie da się policzyć ich wzrostu.</div></sc-if>
+          </section>
+        </div>
+
+        <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+          <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <h2 style="margin:0 0 12px;font-size:17px;font-weight:600">Kluczowe wnioski</h2>
+            <sc-for list="{{conclusions}}" as="c" hint-placeholder-count="4">
+              <div style="padding:10px 0;border-top:1px solid #edf0f5"><div style="font-size:14px;line-height:1.5">{{c.text}}</div><div style="margin-top:6px"><span style="{{c.tagStyle}}">{{c.tagText}}</span></div></div>
+            </sc-for>
+          </section>
+
+          <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+            <h2 style="margin:0 0 12px;font-size:17px;font-weight:600">Atrakcyjność rynku</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+              <div style="{{donutStyle}}"><div style="width:96px;height:96px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:30px;font-weight:700;letter-spacing:-0.02em">{{scoreText}}</span><span style="font-size:12px;color:#566170">/ 100</span></div></div>
+              <div style="flex:1 1 160px;min-width:0">
+                <sc-for list="{{factors}}" as="f" hint-placeholder-count="4">
+                  <div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#3a424f"><span>{{f.label}} <span style="color:#566170">({{f.weight}})</span></span><b>{{f.valText}}</b></div><div style="height:6px;border-radius:3px;background:#e6e9ef;margin-top:3px"><div style="{{f.barStyle}}"></div></div></div>
+                </sc-for>
+              </div>
+            </div>
+            <sc-if value="{{hasMissing}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fdf3dc;color:#3a2f10;font-size:13px;line-height:1.5">{{missingText}}</div></sc-if>
+            <div style="margin-top:12px;font-size:13px;color:#3a424f"><b>Pewność danych: {{confText}}/100</b><div style="height:6px;border-radius:3px;background:#e6e9ef;margin-top:4px"><div style="{{confBar}}"></div></div></div>
+            <button type="button" onClick="{{toggleHow}}" aria-expanded="{{howOpen}}" style="margin-top:12px;border:0;background:transparent;color:#1f4fd8;font-size:13px;font-weight:600;cursor:pointer;padding:0">{{howLabel}}</button>
+            <sc-if value="{{howOpen}}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#f8f9fc;border:1px solid #e1e5ec;font-size:13px;line-height:1.5;color:#3a424f">
+                <div style="display:grid;grid-template-columns:minmax(0,1.4fr) 50px 50px 70px;gap:6px;font-size:12px;font-weight:600;color:#566170"><span>Czynnik</span><span>Waga</span><span>Wartość</span><span>Wkład</span></div>
+                <sc-for list="{{howRows}}" as="h" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:minmax(0,1.4fr) 50px 50px 70px;gap:6px;padding:4px 0;border-top:1px solid #e6e9ef"><span>{{h.label}}</span><span>{{h.weight}}</span><span>{{h.val}}</span><span>{{h.contrib}}</span></div></sc-for>
+                <div style="margin-top:8px"><b>Mocne strony:</b> {{strengths}}</div>
+                <div style="margin-top:4px"><b>Zastrzeżenia:</b> {{cautions}}</div>
+                <div style="margin-top:8px"><b>Skąd pewność danych ({{confText}}/100):</b> {{confWhy}}</div>
+                <div style="margin-top:6px;color:#566170">Bariery wejścia to ocena ręczna, bez źródła. Zmień ją w Wprowadzaniu danych, jeśli masz lepszą wiedzę.</div>
+              </div>
+            </sc-if>
+            <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#566170">Wynik to ważona suma czterech czynników. Progi przeliczeń (np. CAGR razy 12, CR5 do 60%) są założeniami do zmiany, a pewność danych liczona jest osobno ze statusów dowodu.</p>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ WIELKOŚĆ I WZROST ============ -->
+    <sc-if value="{{tabSize}}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05);margin-bottom:16px">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:600">Wartość rynku rok po roku</h2>
+        <p style="margin:0 0 12px;font-size:13px;color:#566170;line-height:1.5">Baza zawiera tylko odczyty z 2020 i 2025. Lata pośrednie są interpolowane, a lata po 2025 to prognoza ze scenariusza.</p>
+        <div style="overflow-x:auto"><div style="min-width:560px">
+          <div style="display:grid;grid-template-columns:80px 130px 130px minmax(0,1fr);gap:10px;padding:8px 4px;font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em"><span>Rok</span><span>Wartość</span><span>Zmiana r/r</span><span>Rodzaj</span></div>
+          <sc-for list="{{yearRows}}" as="y" hint-placeholder-count="11">
+            <div style="display:grid;grid-template-columns:80px 130px 130px minmax(0,1fr);gap:10px;padding:9px 4px;border-top:1px solid #edf0f5;font-size:14px;align-items:center"><span style="font-weight:600">{{y.year}}</span><span>{{y.value}}</span><span>{{y.yoy}}</span><span><span style="{{y.kindStyle}}">{{y.kindText}}</span></span></div>
+          </sc-for>
+        </div></div>
+      </section>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <sc-for list="{{growthCards}}" as="g" hint-placeholder-count="2">
+          <div style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:16px 18px"><div style="font-size:13px;color:#566170">{{g.label}}</div><div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">{{g.value}}</div><span style="{{g.statusStyle}}">{{g.statusText}}</span><div style="font-size:12px;color:#566170;margin-top:6px;line-height:1.5">{{g.note}}</div></div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ============ LIDERZY ============ -->
+    <sc-if value="{{tabLeaders}}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0;font-size:17px;font-weight:600">Top 10 liderów</h2></div>
+        <p style="margin:0 0 14px;font-size:13px;color:#566170;line-height:1.5">Lista powstaje z tabeli Firmy w Wprowadzaniu danych. Zmiana przychodu firmy zmienia ranking, udziały i strukturę rynku.</p>
+        <div role="group" aria-label="Poziom listy" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          <sc-for list="{{scopes}}" as="s" hint-placeholder-count="3"><button type="button" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px">
+          <sc-for list="{{leaderStats}}" as="s" hint-placeholder-count="4"><div style="border:1px solid #e1e5ec;border-radius:12px;padding:12px 14px;background:#f8f9fc"><div style="font-size:12px;color:#566170">{{s.label}}</div><div style="font-size:20px;font-weight:700">{{s.value}}</div><div style="font-size:12px;color:#566170">{{s.sub}}</div></div></sc-for>
+        </div>
+        <sc-if value="{{hasLeaders}}" hint-placeholder-val="{{ true }}">
+          <div style="margin-bottom:10px;padding:10px 14px;border-radius:10px;background:#eef2fb;color:#2b3550;font-size:13px;line-height:1.5">{{coverageText}}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;color:#566170"><span>Sortuj według:</span><button type="button" onClick="{{sortV}}" style="{{sortVStyle}}">Przychody</button><button type="button" onClick="{{sortG}}" style="{{sortGStyle}}">Wzrost r/r</button></div>
+          <div style="overflow-x:auto"><div style="min-width:700px">
+            <div style="display:grid;grid-template-columns:70px minmax(0,1fr) 190px 100px 170px;gap:12px;padding:10px 6px;font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em"><span title="Miejsce wg przychodów, niezależne od sortowania">#&nbsp;wg przychodów</span><span>Firma</span><span>Przychody</span><span>Wzrost r/r</span><span>Status danych</span></div>
+            <sc-for list="{{leaderRows}}" as="r" hint-placeholder-count="10">
+              <div style="display:grid;grid-template-columns:70px minmax(0,1fr) 190px 100px 170px;gap:12px;padding:12px 6px;border-top:1px solid #edf0f5;align-items:center">
+                <span style="font-size:14px;font-weight:700;color:#566170">{{r.rank}}</span>
+                <div style="min-width:0"><div style="font-size:15px;font-weight:600"><sc-if value="{{r.hasProfile}}" hint-placeholder-val="{{ false }}"><a href="Firma.dc.html">{{r.name}}</a></sc-if><sc-if value="{{r.noProfile}}" hint-placeholder-val="{{ true }}"><span>{{r.name}}</span></sc-if></div><div style="font-size:12px;color:#566170">Udział: {{r.share}}</div></div>
+                <div><div style="font-size:14px;font-weight:600">{{r.rev}}</div><div style="height:4px;border-radius:2px;background:#e6e9ef;margin-top:6px"><div style="{{r.barStyle}}"></div></div></div>
+                <span style="font-size:14px">{{r.g}}</span>
+                <span><span style="{{r.statusStyle}}">{{r.statusText}}</span></span>
+              </div>
+            </sc-for>
+          </div></div>
+        </sc-if>
+        <sc-if value="{{noLeaders}}" hint-placeholder-val="{{ false }}"><div style="padding:22px;border:1px dashed #c9ced6;border-radius:10px;font-size:14px;color:#566170;line-height:1.6">Brak danych o firmach dla tego obszaru. <a href="Wprowadzanie.dc.html">Dodaj firmy w Wprowadzaniu danych</a>, a lista i struktura rynku policzą się same.</div></sc-if>
+        <p style="margin:12px 0 0;font-size:13px;line-height:1.55;color:#566170">Ranking obejmuje tylko firmy, o których Flagler ma dane. Rzeczywista kolejność może się różnić, zwłaszcza gdy przychody są szacunkiem.</p>
+      </section>
+    </sc-if>
+
+    <!-- ============ ŁAŃCUCH WARTOŚCI ============ -->
+    <sc-if value="{{tabChain}}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px"><h2 style="margin:0;font-size:17px;font-weight:600">Łańcuch wartości i marże</h2><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#fcefd0;color:#7a4d00">AI · niezweryfikowane</span></div>
+        <sc-if value="{{hasChain}}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+            <sc-for list="{{chain}}" as="c" hint-placeholder-count="4"><div style="border:1px solid #e1e5ec;border-radius:12px;padding:14px;background:#f8f9fc"><div style="font-size:14px;font-weight:600">{{c.name}}</div><div style="font-size:24px;font-weight:700;color:#1f4fd8;margin-top:6px">{{c.range}}</div><div style="font-size:12px;color:#566170">marża (przedział)</div></div></sc-for>
+          </div>
+          <p style="margin:12px 0 0;font-size:13px;line-height:1.55;color:#566170">Podajemy przedziały, bo marże uczestników łańcucha znamy tylko w przybliżeniu. Pojedyncza liczba sugerowałaby pewność, której nie mamy.</p>
+        </sc-if>
+        <sc-if value="{{noChain}}" hint-placeholder-val="{{ false }}"><div style="padding:22px;border:1px dashed #c9ced6;border-radius:10px;font-size:14px;color:#566170;line-height:1.6">Dla tego rynku nie ma jeszcze mapy łańcucha wartości. <a href="Wprowadzanie.dc.html">Dodaj ją w tabeli danych</a>.</div></sc-if>
+      </section>
+    </sc-if>
+
+    <!-- ============ ŹRÓDŁA ============ -->
+    <sc-if value="{{tabSources}}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:600">Źródła liczb w tym profilu</h2>
+        <p style="margin:0 0 12px;font-size:13px;color:#566170;line-height:1.5">Każda liczba na tym profilu pochodzi z bazy. <a href="Zrodla.dc.html">Zobacz rozbieżności między źródłami</a>.</p>
+        <div style="overflow-x:auto"><div style="min-width:680px">
+          <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 130px 190px minmax(0,1fr);gap:10px;padding:8px 4px;font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em"><span>Metryka</span><span>Wartość</span><span>Status</span><span>Źródło</span></div>
+          <sc-for list="{{sources}}" as="s" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 130px 190px minmax(0,1fr);gap:10px;padding:10px 4px;border-top:1px solid #edf0f5;align-items:center;font-size:14px">
+              <span style="font-weight:600">{{s.metric}}</span><span>{{s.value}}</span><span><span style="{{s.statusStyle}}">{{s.statusText}}</span></span>
+              <span><sc-if value="{{s.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{s.href}}" target="_blank" rel="noopener">{{s.linkText}}</a></sc-if><sc-if value="{{s.noLink}}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#566170">{{s.noLinkText}}</span></sc-if></span>
+            </div>
+          </sc-for>
+        </div></div>
+      </section>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2420}}'>
+class Component extends DCLogic {
+  descendants(db, id, level) {
+    const out = [];
+    const walk = (pid) => db.nodes.filter((n) => n.parent === pid).forEach((n) => { if (n.level === level) out.push(n); walk(n.id); });
+    walk(id);
+    return out;
+  }
+  chip(st) {
+    const M = { ai: ['AI · niezweryfikowane', '#fcefd0', '#7a4d00'], est: ['Szacunek', '#e9e6fb', '#4338a0'], ok: ['Zweryfikowane', '#dff3e8', '#0b6b41'], fc: ['Prognoza', '#d9eff4', '#0a5f73'], none: ['Brak danych', '#eceef2', '#566170'], calc: ['Obliczone', '#e8eeff', '#1a43bd'] };
+    const m = M[st] || M.none;
+    return { text: m[0], style: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:' + m[1] + ';color:' + m[2] };
+  }
+  empty() {
+    return { dbMissing: true, id: '', options: [], onPick: () => {}, crumbs: [], title: '', subtitle: '', tabs: [], verdict: '', hasChecks: false, checks: [], btnStyle: '', linkBtnStyle: '', addCompare: () => {}, hasAlt: false, altText: '', structLabel: '', structSegs: [], structTop: '', structRest: '', structNote: '', toggleHow: () => {}, howOpen: false, howLabel: '', howRows: [], strengths: '', cautions: '', confWhy: '', coverageText: '', tabOverview: false, tabSize: false, tabLeaders: false, tabChain: false, tabSources: false, kpis: [], chartNote: '', hasChart: false, noChart: false, bars: [], hasTop5: false, noTop5: false, top5: [], toLeaders: () => {}, hasSegs: false, noSegs: false, segs: [], conclusions: [], donutStyle: '', scoreText: '', factors: [], hasMissing: false, missingText: '', confText: '', confBar: '', yearRows: [], growthCards: [], scopes: [], leaderStats: [], hasLeaders: false, noLeaders: false, sortV: () => {}, sortG: () => {}, sortVStyle: '', sortGStyle: '', leaderRows: [], hasChain: false, noChain: false, chain: [], sources: [] };
+  }
+  renderVals() {
+    const DB = typeof window !== 'undefined' ? window.FlaglerDB : null;
+    if (!DB) return this.empty();
+    const db = DB.load();
+    const profiles = db.nodes.filter((n) => n.p);
+    const selId = DB.getSelected ? DB.getSelected() : null;
+    const defId = selId && db.nodes.some((n) => n.id === selId) ? selId : profiles.some((p) => p.id === 'M75') ? 'M75' : (profiles.length ? profiles[0].id : '');
+    const S = Object.assign({ id: defId, tab: 'overview', scope: null, sortK: 'v', how: false }, this.state || {});
+    const id = db.nodes.some((n) => n.id === S.id) ? S.id : (profiles[0] ? profiles[0].id : '');
+    const d = DB.derive(db, id);
+    if (!d) return this.empty();
+    const node = d.node;
+    const fmt = DB.fmt;
+    const chip = (st) => this.chip(st);
+    const byId = {};
+    db.nodes.forEach((n) => { byId[n.id] = n; });
+
+    // breadcrumb
+    const chain = [];
+    let cur = node;
+    let guard = 0;
+    while (cur && guard++ < 8) { chain.unshift(cur); cur = cur.parent ? byId[cur.parent] : null; }
+    const crumbs = [{ text: 'Mapa rynków', sep: '›' }].concat(chain.map((c, i) => ({ text: (c.code && c.code !== '—' ? c.code + ' · ' : '') + c.name, sep: i < chain.length - 1 ? '›' : '' })));
+
+    // KPI
+    const domain = (l) => { const m = String(l || '').match(/^https?:\/\/([^/]+)/); return m ? m[1] : ''; };
+    const kpi = (label, value, unit, st, sub, hint, tip) => { const c = chip(st); return { label, value, unit, statusText: c.text, statusStyle: c.style, sub, hint: hint || '', tip: tip || hint || '' }; };
+    const eb = d.ebitda;
+    const kpis = [
+      kpi('Wartość rynku (2025)', d.size === null ? 'n/d' : fmt(d.size, 2), d.size === null ? '' : 'mld zł', d.size === null ? 'none' : d.sizeSt, d.size === null ? 'dodaj w tabeli' : (domain(node.link) ? 'źródło: ' + domain(node.link) : 'brak linku do źródła'), 'Ile warta jest cała sprzedaż na tym rynku w Polsce', 'Łączne roczne przychody wszystkich firm na rynku (mld zł), rok bazowy 2025.'),
+      kpi('Wzrost 2020–25 (CAGR)', d.cagr === null ? 'n/d' : '+' + fmt(d.cagr, 1), d.cagr === null ? '' : '%', d.cagr === null ? 'none' : 'calc', d.cagr === null ? 'brak danych z 2020' : 'obliczone, dziedziczy: ' + chip(d.cagrSt).text.toLowerCase(), 'CAGR: średni roczny wzrost', 'CAGR to średnioroczne tempo wzrostu wartości rynku między 2020 a 2025.'),
+      kpi('Marża ' + (d.mdef === 'brutto' ? 'brutto' : 'EBITDA'), eb === null ? 'n/d' : fmt(eb, 0), eb === null ? '' : '%', eb === null ? 'none' : d.ebSt, eb === null ? 'dodaj w tabeli' : 'mediana sieci, definicja: ' + d.mdef, 'EBITDA: zysk operacyjny przed amortyzacją', 'Mierzy, ile z każdej złotówki sprzedaży zostaje jako zysk z działalności, zanim odliczymy amortyzację.'),
+      kpi('Koncentracja (CR5)', d.cr5 === null ? 'n/d' : fmt(d.cr5, 1), d.cr5 === null ? '' : '%', d.cr5 === null ? 'none' : d.structSt, d.structure.label, 'CR5: udział pięciu największych firm', 'Im niższy CR5, tym bardziej rozdrobniony rynek i tym łatwiej wejść lub kupić konkurenta.')
+    ];
+
+    // chart
+    const bars = [];
+    const vals = [];
+    if (d.size !== null) {
+      for (let y = 2020; y <= 2030; y++) {
+        let v = null, kind = 'data';
+        if (y === 2025) v = d.size;
+        else if (y === 2020 && d.s20 !== null) v = d.s20;
+        else if (y > 2020 && y < 2025 && d.s20 !== null && d.s20 > 0) { v = d.s20 * Math.pow(d.size / d.s20, (y - 2020) / 5); kind = 'interp'; }
+        else if (y > 2025 && d.fcg !== null) { v = d.size * Math.pow(1 + d.fcg / 100, y - 2025); kind = 'fc'; }
+        if (v !== null) vals.push({ y, v, kind });
+      }
+    }
+    const max = Math.max(1, ...vals.map((x) => x.v));
+    const byYear = {};
+    vals.forEach((x) => { byYear[x.y] = x; });
+    for (let y = 2020; y <= 2030; y++) {
+      const x = byYear[y];
+      const colBase = 'flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;';
+      const fcBg = y > 2025 ? 'background:#f1f5ff;border-left:' + (y === 2026 ? '2px dashed #5b86f0' : '0 solid transparent') + ';' : '';
+      const yearBase = 'flex:1;text-align:center;' + (y > 2025 ? 'background:#f1f5ff;' : '');
+      if (!x) { bars.push({ year: y, label: '', mark: '', colStyle: colBase + fcBg, yearStyle: yearBase, style: 'width:100%;height:0' }); continue; }
+      const h = Math.max(4, Math.round(190 * x.v / max));
+      const st = x.kind === 'data' ? 'background:#1f4fd8' : x.kind === 'interp' ? 'background:repeating-linear-gradient(45deg,#9db6f5 0 4px,#d3dffc 4px 8px)' : 'background:#e3ebff;border:1px dashed #5b86f0;box-sizing:border-box';
+      bars.push({ year: y, label: (x.kind === 'interp' ? '~' : '') + fmt(x.v, 1), mark: x.kind === 'interp' ? ' ~' : y === 2026 ? ' (prog.)' : '', colStyle: colBase + fcBg, yearStyle: yearBase, style: 'width:100%;border-radius:6px 6px 0 0;height:' + h + 'px;' + st });
+    }
+    const chartNote = d.size === null ? '' : 'Historia: ' + (d.s20 !== null ? '2020 i 2025 z bazy' : 'tylko 2025 z bazy') + '. Prognoza: ' + (d.fcg !== null ? 'scenariusz ' + fmt(d.fcg, 1) + '% rocznie od 2025 (założenie, nie dane).' : 'brak scenariusza, dodaj „Prognoza CAGR” w tabeli.');
+
+    // top 5
+    const leaderRow = (r, max2) => ({
+      rank: r.rank, name: r.name, hasProfile: r.id === 'vg', noProfile: r.id !== 'vg', share: r.share === null ? 'n/d' : fmt(r.share, 1) + '%', rev: fmt(r.rev, 0) + ' mln zł', g: r.g === null ? 'n/d' : (r.g >= 0 ? '+' : '') + fmt(r.g, 0) + '%',
+      statusText: chip(r.status).text, statusStyle: chip(r.status).style,
+      barStyle: 'height:4px;border-radius:2px;background:#9db6f5;width:' + Math.max(3, Math.round(100 * r.rev / (max2 || 1))) + '%'
+    });
+    const top5 = d.leaders.slice(0, 5).map((r) => leaderRow(r, d.leaders[0].rev));
+
+    // segments (level 3 descendants)
+    const segNodes = this.descendants(db, id, 3).map((n) => DB.derive(db, n.id)).filter((x) => x && x.cagr !== null).sort((a, b) => b.cagr - a.cagr);
+    const maxSeg = Math.max(1, ...segNodes.map((x) => x.cagr));
+    const segs = segNodes.map((x) => ({ name: x.node.name, cagrText: '+' + fmt(x.cagr, 1) + '%', barStyle: 'height:8px;border-radius:4px;background:#1f4fd8;width:' + Math.max(4, Math.round(100 * x.cagr / maxSeg)) + '%', statusText: chip('calc').text + ' · ' + chip(x.cagrSt).text.split(' ')[0], statusStyle: chip('calc').style }));
+
+    // conclusions
+    const conclusions = [];
+    const tag = (kind) => kind === 'hip' ? { t: 'Hipoteza: brak danych, do zweryfikowania', s: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#f8e1e1;color:#8a2a2a' } : kind === 'fc' ? { t: 'Prognoza (założenie)', s: chip('fc').style } : { t: 'Wniosek z danych: ' + chip(kind).text, s: chip(kind).style };
+    const push = (text, kind) => { const t = tag(kind); conclusions.push({ text, tagText: t.t, tagStyle: t.s }); };
+    const masc = { fragmented: 'rozdrobniony', moderate: 'umiarkowanie skoncentrowany', concentrated: 'skoncentrowany' }[d.structure.key] || '';
+    if (d.cr5 !== null) push('Rynek jest ' + masc + ': pięć największych firm ma razem ' + fmt(d.cr5, 1) + '% (' + d.structure.note + ').', d.structSt);
+    else push('Struktury rynku nie da się ocenić, bo w bazie jest za mało firm.', 'none');
+    if (d.cagr !== null) push('Wartość rynku rosła średnio o ' + fmt(d.cagr, 1) + '% rocznie w latach 2020–25.', d.cagrSt);
+    if (d.fcg !== null) push('Scenariusz zakłada wzrost ' + fmt(d.fcg, 1) + '% rocznie do 2030.', 'fc');
+    if (eb !== null) push('Marża ' + d.mdef + ' wynosi ' + fmt(eb, 0) + '%. Brakuje benchmarku, więc nie oceniamy, czy to dużo.', d.ebSt);
+    (node.hyp || []).forEach((h) => push(h.text, 'hip'));
+
+    // score
+    const sc = DB.score(db, id);
+    const labels = { growth: 'Wzrost', fragmentation: 'Rozdrobnienie', margin: 'Marża', barriers: 'Bariery wejścia (ręcznie)' };
+    const factors = Object.keys(labels).map((k) => {
+      const v = sc.factors[k];
+      return { label: labels[k], weight: Math.round(DB.WEIGHTS[k] * 100) + '%', valText: v === null ? 'n/d' : String(Math.round(v)), barStyle: 'height:6px;border-radius:3px;background:#1f4fd8;width:' + (v === null ? 0 : Math.round(v)) + '%' };
+    });
+    const total = sc.total;
+    const donutStyle = 'width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:' + (total === null ? '#e6e9ef' : 'conic-gradient(#1f4fd8 0 ' + total + '%, #e6e9ef 0)');
+    const missingNames = sc.missing.map((m) => labels[m]);
+
+    // years table
+    const yearRows = [];
+    let prev = null;
+    vals.forEach((x) => {
+      const k = x.kind === 'data' ? ['Dane z bazy', chip(d.sizeSt)] : x.kind === 'interp' ? ['Interpolacja', chip('calc')] : ['Prognoza', chip('fc')];
+      yearRows.push({ year: x.y, value: fmt(x.v, 2) + ' mld zł', yoy: prev === null ? '—' : '+' + fmt(100 * (x.v / prev - 1), 1) + '%', kindText: k[0] + (x.kind === 'data' ? ' · ' + k[1].text : ''), kindStyle: k[1].style });
+      prev = x.v;
+    });
+    const gcards = [];
+    { const c = chip(d.cagr === null ? 'none' : 'calc'); gcards.push({ label: 'CAGR 2020–25 (historia)', value: d.cagr === null ? 'n/d' : '+' + fmt(d.cagr, 1) + '%', statusText: c.text, statusStyle: c.style, note: d.cagr === null ? 'Brak wartości z 2020.' : 'Obliczone z wartości 2020 i 2025. Status danych: ' + chip(d.cagrSt).text + '.' }); }
+    { const c = chip(d.fcg === null ? 'none' : 'fc'); gcards.push({ label: 'CAGR 2025–30 (prognoza)', value: d.fcg === null ? 'n/d' : '+' + fmt(d.fcg, 1) + '%', statusText: c.text, statusStyle: c.style, note: 'Założenie scenariusza bazowego, wpisane ręcznie. Nie jest wynikiem danych.' }); }
+
+    // leaders tab
+    const scopeIds = [id].concat(this.descendants(db, id, 3).map((n) => n.id)).filter((sid) => DB.derive(db, sid).leaders.length > 0 || sid === id);
+    const scopeId = scopeIds.includes(S.scope) ? S.scope : id;
+    const sd = DB.derive(db, scopeId);
+    const scopes = scopeIds.map((sid) => ({ label: (sid === id ? 'Rynek: ' : 'Segment: ') + byId[sid].name, style: 'font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;cursor:pointer;border:1px solid ' + (sid === scopeId ? '#1f4fd8' : '#c9ced6') + ';background:' + (sid === scopeId ? '#e8eeff' : '#fff') + ';color:' + (sid === scopeId ? '#1a43bd' : '#14181f'), pick: () => this.setState({ scope: sid }) }));
+    const sortedLeaders = sd.leaders.slice(0, 10).sort((a, b) => (S.sortK === 'g' ? (b.g || -1e9) - (a.g || -1e9) : b.rev - a.rev));
+    const lmax = sd.leaders.length ? sd.leaders[0].rev : 1;
+    const coverage = sd.size ? sd.leaders.slice(0, 10).reduce((s, x) => s + x.rev, 0) / (sd.size * 1000) * 100 : null;
+    const stCount = (k) => sd.leaders.slice(0, 10).filter((x) => x.status === k).length;
+    const leaderStats = [
+      { label: 'Wielkość obszaru', value: sd.size === null ? 'n/d' : fmt(sd.size, 2) + ' mld zł', sub: byId[scopeId].name },
+      { label: 'Udział top 5 (CR5)', value: sd.cr5 === null ? 'n/d' : fmt(sd.cr5, 1) + '%', sub: sd.structure.label },
+      { label: 'Udział top 10 (CR10)', value: sd.cr10 === null ? 'n/d' : fmt(sd.cr10, 1) + '%', sub: coverage === null ? '' : 'pokrycie listy: ' + fmt(coverage, 1) + '%' },
+      { label: 'Pokrycie dowodami', value: stCount('ok') + ' / ' + stCount('est') + ' / ' + stCount('ai'), sub: 'zweryfikowane / szacunek / AI' }
+    ];
+    const smallBtn = (on) => 'font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;border:1px solid ' + (on ? '#1f4fd8' : '#c9ced6') + ';background:' + (on ? '#e8eeff' : '#fff') + ';color:' + (on ? '#1a43bd' : '#14181f');
+
+    // value chain
+    const chainRows = (node.chain || []).map((c) => ({ name: c.n, range: c.lo + '–' + c.hi + '%' }));
+
+    // sources
+    const src = [];
+    const link = (l) => (DB.validLink(l) ? { hasLink: true, noLink: false, href: l, linkText: domain(l), noLinkText: '' } : { hasLink: false, noLink: true, href: '', linkText: '', noLinkText: 'brak linku' });
+    const addSrc = (metric, value, st, l, noLinkText) => { const c = chip(st); const lk = link(l); if (!lk.hasLink && noLinkText) lk.noLinkText = noLinkText; src.push(Object.assign({ metric, value, statusText: c.text, statusStyle: c.style }, lk)); };
+    if (d.size !== null) addSrc('Wartość rynku 2025', fmt(d.size, 2) + ' mld zł', d.sizeSt, node.link);
+    if (d.s20 !== null) addSrc('Wartość rynku 2020', fmt(d.s20, 2) + ' mld zł', d.sizeSt, node.link);
+    if (d.cagr !== null) addSrc('CAGR 2020–25', fmt(d.cagr, 1) + '%', 'calc', '', 'obliczone z dwóch wartości powyżej');
+    if (d.fcg !== null) addSrc('Prognoza CAGR 2025–30', fmt(d.fcg, 1) + '%', 'fc', '', 'założenie scenariusza');
+    if (eb !== null) addSrc('Marża ' + d.mdef, fmt(eb, 0) + '%', d.ebSt, node.link);
+    d.leaders.slice(0, 10).forEach((x) => addSrc('Przychody: ' + x.name, fmt(x.rev, 0) + ' mln zł', x.status, x.link));
+
+    // verdict
+    const pl = (n, a, b, c) => (n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c));
+    const checkItems = [];
+    const needCheck = (what, st, l) => { if (st === 'ai' || !DB.validLink(l)) checkItems.push(what + (st === 'ai' ? ' (status: AI, niezweryfikowane)' : '') + (!DB.validLink(l) ? (st === 'ai' ? ', brak linku do źródła' : ' (brak linku do źródła)') : '')); };
+    if (d.size !== null) needCheck('Wartość rynku 2025', d.sizeSt, node.link);
+    if (d.ebitda !== null) needCheck('Marża ' + d.mdef, d.ebSt, node.link);
+    d.leaders.slice(0, 5).forEach((x) => needCheck('Przychody: ' + x.name, x.status, x.link));
+    const checks = checkItems.slice(0, 5).map((t) => ({ text: t }));
+    let verdict;
+    if (total === null || d.size === null) {
+      verdict = 'Za mało danych, żeby ocenić ten rynek. Brakuje: ' + (d.size === null ? 'wartości rynku 2025' : missingNames.join(', ').toLowerCase()) + '. Uzupełnij je w tabeli danych, a ocena policzy się sama.';
+    } else {
+      const parts = [];
+      if (d.cr5 !== null) parts.push('Rynek jest ' + masc + ' (pięć największych firm ma razem ' + fmt(d.cr5, 1) + '%)' + (d.cagr !== null ? ' i rośnie ok. ' + fmt(d.cagr, 1) + '% rocznie' : ''));
+      else if (d.cagr !== null) parts.push('Rynek rośnie ok. ' + fmt(d.cagr, 1) + '% rocznie, ale struktury nie da się ocenić (za mało firm w bazie)');
+      parts.push('Ocena atrakcyjności ' + Math.round(total) + '/100, ' + (sc.confidence >= 70 ? 'a pewność danych jest wysoka' : 'ale pewność danych jest ' + (sc.confidence >= 50 ? 'umiarkowana' : 'niska')) + ' (' + Math.round(sc.confidence) + '/100)');
+      verdict = parts.join('. ') + '.' + (checkItems.length ? ' Zanim podejmiesz decyzję, sprawdź ' + checkItems.length + ' ' + pl(checkItems.length, 'liczbę', 'liczby', 'liczb') + '.' : '');
+    }
+    const btnBase = 'font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block;border:1px solid #c9ced6;background:#fff;color:#14181f';
+    const addCompare = () => { try { const cur = DB.getCompare ? DB.getCompare() : []; if (DB.setCompare && cur.indexOf(id) < 0) DB.setCompare(cur.concat([id])); if (DB.setSelected) DB.setSelected(id); } catch (er) {} };
+
+    // alt value
+    const alt = (node.alts || [])[0];
+    const altText = alt ? 'Drugie źródło (' + alt.source + ') podaje ' + alt.v + ' mld zł' + (alt.def ? ' (inna definicja: ' + alt.def + ')' : '') + '.' : '';
+
+    // structure bar
+    const palette = ['#1f4fd8', '#3d68de', '#5b86f0', '#7da2ff', '#9db6f5'];
+    const sizeM = d.size ? d.size * 1000 : 0;
+    const t5 = d.leaders.slice(0, 5);
+    const t5sum = t5.reduce((a, x) => a + x.rev, 0);
+    const structSegs = sizeM ? t5.map((x, i) => ({ title: x.name + ': ' + fmt(100 * x.rev / sizeM, 1) + '%', style: 'height:100%;width:' + (100 * x.rev / sizeM) + '%;background:' + palette[i] + ';border-right:1px solid #fff' })) : [];
+    const structNote = d.cr5 === null ? 'W bazie jest mniej niż 5 firm, więc struktury nie da się policzyć.' : 'CR5 poniżej ' + DB.THRESH.fragmented + '% oznacza rozdrobniony rynek (łatwiej wejść, jest kogo przejmować), a powyżej ' + DB.THRESH.moderate + '% skoncentrowany (trudniej konkurować z liderami). Pozostali to różnica do wartości rynku, więc obejmuje też firmy spoza bazy.';
+
+    // how we count
+    const strengthsArr = [], cautionsArr = [];
+    const short = { growth: 'wzrost', fragmentation: 'rozdrobnienie', margin: 'marża', barriers: 'bariery wejścia' };
+    const howRows = Object.keys(labels).map((k) => { const v = sc.factors[k]; const w = DB.WEIGHTS[k]; if (v === null) cautionsArr.push('brak danych: ' + short[k]); else if (v >= 70) strengthsArr.push(short[k] + ' (' + Math.round(v) + ')'); else if (v <= 40) cautionsArr.push(short[k] + ' słabo (' + Math.round(v) + ')'); return { label: labels[k], weight: Math.round(w * 100) + '%', val: v === null ? 'n/d' : String(Math.round(v)), contrib: v === null ? '—' : '+' + fmt(w * v, 1) + ' pkt' }; });
+    if (sc.confidence < 50) cautionsArr.push('niska pewność danych');
+    const stN = (k) => [d.sizeSt, d.structSt, d.ebSt].filter((x) => x === k).length;
+    const confWhy = 'średnia z ' + [d.sizeSt, d.structSt, d.ebSt].filter(Boolean).length + ' wartości: ' + stN('ok') + ' zweryfikowane (100 pkt), ' + stN('est') + ' szacunek (60 pkt), ' + stN('ai') + ' AI (30 pkt).';
+
+    const T = [['overview', 'Przegląd'], ['size', 'Wielkość i wzrost'], ['leaders', 'Liderzy'], ['chain', 'Łańcuch wartości'], ['sources', 'Źródła']];
+    return {
+      dbMissing: false, id, options: (profiles.some((p) => p.id === id) ? profiles : profiles.concat([node])).map((p) => ({ id: p.id, label: p.name + (p.code && p.code !== '—' ? ' (' + p.code + ')' : '') })),
+      onPick: (e) => { const v = e.target.value; try { if (DB.setSelected) DB.setSelected(v); } catch (er) {} this.setState({ id: v, scope: null }); },
+      crumbs, title: node.name + ' (PL)',
+      subtitle: 'Polska · wartości w mld zł · rok bazowy 2025 · kod PKD ' + node.code,
+      tabs: T.map((t) => ({ label: t[1], selected: S.tab === t[0], pick: () => this.setState({ tab: t[0] }), style: 'padding:10px 16px;border:0;background:transparent;cursor:pointer;font-size:14px;font-weight:' + (S.tab === t[0] ? 600 : 500) + ';color:' + (S.tab === t[0] ? '#1a43bd' : '#3a424f') + ';border-bottom:3px solid ' + (S.tab === t[0] ? '#1f4fd8' : 'transparent') + ';margin-bottom:-1px' })),
+      tabOverview: S.tab === 'overview', tabSize: S.tab === 'size', tabLeaders: S.tab === 'leaders', tabChain: S.tab === 'chain', tabSources: S.tab === 'sources',
+      kpis, chartNote, hasChart: vals.length > 0, noChart: vals.length === 0, bars,
+      hasTop5: top5.length > 0, noTop5: top5.length === 0, top5, toLeaders: () => this.setState({ tab: 'leaders' }),
+      hasSegs: segs.length > 0, noSegs: segs.length === 0, segs, conclusions,
+      donutStyle, scoreText: total === null ? 'n/d' : String(Math.round(total)), factors,
+      hasMissing: sc.missing.length > 0, missingText: 'Brakuje danych dla: ' + missingNames.join(', ') + '. Bez nich nie liczymy wyniku, żeby go nie zgadywać.',
+      confText: String(Math.round(sc.confidence)), confBar: 'height:6px;border-radius:3px;background:' + (sc.confidence >= 70 ? '#0b6b41' : '#b7791f') + ';width:' + Math.round(sc.confidence) + '%',
+      verdict, hasChecks: checks.length > 0, checks, btnStyle: btnBase, linkBtnStyle: btnBase, addCompare, hasAlt: !!alt, altText,
+      structLabel: d.structure.label, structSegs, structTop: sizeM ? fmt(100 * t5sum / sizeM, 1) + '%' : 'n/d', structRest: sizeM ? fmt(Math.max(0, 100 - 100 * t5sum / sizeM), 1) + '%' : 'n/d', structNote,
+      toggleHow: () => this.setState({ how: !S.how }), howOpen: !!S.how, howLabel: S.how ? 'Ukryj: jak liczymy' : 'Jak liczymy ocenę?', howRows, strengths: strengthsArr.length ? strengthsArr.join(', ') : 'brak czynników powyżej 70', cautions: cautionsArr.length ? cautionsArr.join(', ') : 'brak', confWhy,
+      coverageText: 'Lista obejmuje ' + (coverage === null ? 'n/d' : fmt(coverage, 1) + '%') + ' wartości rynku (top ' + Math.min(10, sd.leaders.length) + ' z firm, które mamy w bazie), więc CR5 to dolna granica rzeczywistej koncentracji.',
+      yearRows, growthCards: gcards,
+      scopes, leaderStats, hasLeaders: sortedLeaders.length > 0, noLeaders: sortedLeaders.length === 0,
+      sortV: () => this.setState({ sortK: 'v' }), sortG: () => this.setState({ sortK: 'g' }), sortVStyle: smallBtn(S.sortK === 'v'), sortGStyle: smallBtn(S.sortK === 'g'),
+      leaderRows: sortedLeaders.map((r) => leaderRow(r, lmax)),
+      hasChain: chainRows.length > 0, noChain: chainRows.length === 0, chain: chainRows,
+      sources: src
+    };
+  }
+}
+</script>
+</body>
+</html>

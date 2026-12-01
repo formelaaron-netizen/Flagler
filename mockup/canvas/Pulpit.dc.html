@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pulpit</title>
+<script src="./support.js"></script>
+<script src="./flagler-db.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#f3f5f9}
+a{color:#1f4fd8}a:hover{color:#16389c}
+button,select,input{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #1f4fd8;outline-offset:2px;border-radius:8px}
+.card{background:#fff;border:1px solid #e1e5ec;border-radius:14px;box-shadow:0 1px 2px rgba(15,26,46,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #d5dae3;background:#fff;color:#14181f}
+.btn.pri{background:#1f4fd8;border-color:#1f4fd8;color:#fff}
+.btn.pri:hover{background:#16389c;color:#fff}
+.h2{margin:0 0 4px;font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.sub{margin:0 0 14px;font-size:14px;color:#566170;line-height:1.5}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1930px;background:#f3f5f9">
+<nav aria-label="Główna nawigacja" style="flex:1 1 240px;max-width:240px;background:#0f1a2e;color:#c9d3e6;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 12px 10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;color:#ffffff;letter-spacing:-0.02em">Flagler</span></div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Odkrywaj</div>
+    <a href="Pulpit.dc.html" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;background:#1f4fd8;color:#ffffff;font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Pulpit</span></a>
+    <a href="Mapa.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Mapa rynków</span></a>
+    <a href="Okazje.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.01"/></svg><span>Okazje</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Analizuj</div>
+    <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Profil rynku</span></a>
+    <a href="Firma.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/></svg><span>Profil firmy</span></a>
+    <a href="Porownanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4M4 7h12M16 21l4-4-4-4M20 17H8"/></svg><span>Porównanie</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Zaufanie</div>
+    <a href="Zrodla.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Źródła i dowody</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Administracja</div>
+    <a href="Wprowadzanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Wprowadzanie danych</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Edukacja</div>
+    <a href="Nauka.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg><span>Nauka</span></a>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:16px 12px 0;border-top:1px solid #22304d">
+      <span style="width:34px;height:34px;border-radius:50%;background:#22304d;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AF</span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:14px;color:#ffffff;font-weight:600">Aron Formela</span><span style="font-size:12px;color:#8fa0bf">Administrator</span></span>
+    </div>
+  </nav>
+  <main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;background:#f3f5f9;max-width:1180px">
+
+    <sc-if value="{{dbMissing}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-radius:10px;background:#f8e1e1;color:#8a2a2a;margin-bottom:16px;font-size:14px">Brak modułu bazy danych (flagler-db.js). Pulpit nie może policzyć wartości.</div>
+    </sc-if>
+
+    <header style="margin-bottom:22px">
+      <h1 style="margin:0;font-size:28px;letter-spacing:-0.02em;font-weight:700">Pulpit</h1>
+      <p style="margin:6px 0 0;font-size:15px;color:#566170">Zacznij od pytania, na które chcesz odpowiedzieć. Resztą zajmie się Flagler.</p>
+    </header>
+
+    <!-- wróć do -->
+    <sc-if value="{{hasLast}}" hint-placeholder-val="{{ true }}">
+      <section class="card" aria-label="Ostatnio wybrany rynek" style="padding:16px 20px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-left:4px solid #1f4fd8">
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566170">Wróć do ostatniego rynku</div>
+          <div style="font-size:17px;font-weight:700;margin-top:2px">{{last.name}}</div>
+          <div style="font-size:14px;color:#566170;margin-top:2px">{{last.line}}</div>
+        </div>
+        <a class="btn pri" href="Main.dc.html" onClick="{{last.open}}">Otwórz profil</a>
+      </section>
+    </sc-if>
+
+    <!-- ścieżki -->
+    <section aria-label="Co chcesz zrobić" style="margin-bottom:26px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+        <sc-for list="{{paths}}" as="p" hint-placeholder-count="3">
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+            <span style="width:44px;height:44px;border-radius:12px;background:#e3ebff;color:#1f4fd8;display:flex;align-items:center;justify-content:center">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"/></svg>
+            </span>
+            <h2 style="margin:0;font-size:17px;font-weight:700">{{p.title}}</h2>
+            <p style="margin:0;font-size:14px;color:#566170;line-height:1.5;flex:1">{{p.why}}</p>
+            <a class="btn pri" href="{{p.href}}" onClick="{{p.go}}">{{p.cta}}</a>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- zbadane rynki -->
+    <section aria-label="Zbadane rynki" style="margin-bottom:26px">
+      <h2 class="h2">Zbadane rynki</h2>
+      <p class="sub">Rynki, dla których mamy komplet pól profilu. Każda liczba ma odznakę: kto ją potwierdził.</p>
+      <sc-if value="{{noMarkets}}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding:20px;font-size:14px;color:#566170">Nie ma jeszcze zbadanego rynku. Oznacz rynek jako profil w <a href="Wprowadzanie.dc.html">Wprowadzaniu danych</a>, a pojawi się tutaj.</div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+        <sc-for list="{{markets}}" as="m" hint-placeholder-count="3">
+          <article class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div style="font-size:12px;color:#566170;font-weight:500">{{m.path}}</div>
+              <h3 style="margin:2px 0 0;font-size:18px;font-weight:700">{{m.name}}</h3>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+              <div><div style="font-size:12px;color:#566170">Wartość 2025</div><div style="font-size:19px;font-weight:700">{{m.size}}</div><span style="{{m.sizeChip.style}}">{{m.sizeChip.text}}</span></div>
+              <div><div style="font-size:12px;color:#566170">Wzrost roczny 2020–25</div><div style="font-size:19px;font-weight:700">{{m.cagr}}</div><span style="{{m.cagrChip.style}}">{{m.cagrChip.text}}</span></div>
+              <div><div style="font-size:12px;color:#566170">Udział 5 największych</div><div style="font-size:19px;font-weight:700">{{m.cr5}}</div><span style="{{m.structChip.style}}">{{m.structChip.text}}</span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#f3f5f9">
+              <div><div style="font-size:12px;color:#566170">Ocena atrakcyjności</div><div style="font-size:16px;font-weight:700;color:{{m.scoreColor}}">{{m.score}}</div></div>
+              <div style="font-size:13px;color:#566170;flex:1 1 140px">{{m.scoreNote}}</div>
+              <div><div style="font-size:12px;color:#566170">Pewność danych</div><div style="font-size:16px;font-weight:700">{{m.conf}}</div></div>
+            </div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#2a3342">{{m.verdict}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto">
+              <a class="btn pri" href="Main.dc.html" onClick="{{m.open}}">Otwórz profil</a>
+              <button type="button" class="btn" onClick="{{m.addCmp}}" aria-pressed="{{m.inCmp}}">{{m.cmpLabel}}</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- luki danych -->
+    <section class="card" aria-label="Luki w danych" style="padding:20px 22px;margin-bottom:26px">
+      <h2 class="h2">Co wiemy, a czego jeszcze nie</h2>
+      <p class="sub">{{gap.headline}}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px">
+        <sc-for list="{{gap.stats}}" as="s" hint-placeholder-count="5">
+          <div style="padding:12px 14px;border-radius:12px;background:#f3f5f9">
+            <div style="font-size:22px;font-weight:700">{{s.value}}</div>
+            <div style="font-size:13px;color:#566170;line-height:1.4">{{s.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <h3 style="margin:0 0 8px;font-size:15px;font-weight:700">Najtańsze kroki, które poprawią jakość analiz</h3>
+      <sc-if value="{{noSteps}}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:14px;color:#566170">Brak oczywistych braków w zbadanych rynkach. Dodaj kolejny rynek w Wprowadzaniu danych.</div>
+      </sc-if>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+          <li style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid #e1e5ec;border-radius:10px">
+            <span style="font-size:14px;flex:1 1 280px"><strong>{{s.n}}.</strong> {{s.text}}</span>
+            <a class="btn" href="Wprowadzanie.dc.html">Uzupełnij w tabeli</a>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <!-- jak czytać -->
+    <section class="card" aria-label="Jak czytać Flaglera" style="padding:20px 22px;margin-bottom:22px">
+      <h2 class="h2">Jak czytać Flaglera</h2>
+      <p class="sub">Każda liczba ma odznakę. Dzięki niej wiesz, ile jej ufać.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:20px">
+        <div><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#fcefd0;color:#7a4d00">AI · niezweryfikowane</span><p style="margin:6px 0 0;font-size:14px;color:#2a3342;line-height:1.5">Wstępna wartość, jeszcze bez potwierdzenia. Traktuj jako punkt wyjścia.</p></div>
+        <div><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#e9e6fb;color:#4338a0">Szacunek</span><p style="margin:6px 0 0;font-size:14px;color:#2a3342;line-height:1.5">Ktoś z zespołu oszacował ją z kilku danych. Zakres jest orientacyjny.</p></div>
+        <div><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#dff3e8;color:#0b6b41">Zweryfikowane</span><p style="margin:6px 0 0;font-size:14px;color:#2a3342;line-height:1.5">Potwierdzona w źródle z działającym linkiem. Możesz na niej oprzeć decyzję.</p></div>
+        <div><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#d9eff4;color:#0a5f73">Prognoza</span><p style="margin:6px 0 0;font-size:14px;color:#2a3342;line-height:1.5">Wartość na przyszłość. To zawsze założenie, nie fakt.</p></div>
+      </div>
+      <h3 style="margin:0 0 8px;font-size:15px;font-weight:700">Pięć pojęć w prostych słowach</h3>
+      <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 22px">
+        <sc-for list="{{glossary}}" as="g" hint-placeholder-count="5">
+          <div><dt style="font-size:14px;font-weight:700">{{g.term}}</dt><dd style="margin:2px 0 0;font-size:14px;color:#2a3342;line-height:1.5">{{g.def}}</dd></div>
+        </sc-for>
+      </dl>
+    </section>
+
+    <footer style="font-size:13px;color:#566170;padding:6px 2px">Dane demonstracyjne; makieta. Wartości służą do pokazania działania i nie opisują prawdziwych rynków ani firm.</footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1930}}'>
+class Component extends DCLogic {
+  chip(st) {
+    const M = { ai: ['AI · niezweryfikowane', '#fcefd0', '#7a4d00'], est: ['Szacunek', '#e9e6fb', '#4338a0'], ok: ['Zweryfikowane', '#dff3e8', '#0b6b41'], fc: ['Prognoza', '#d9eff4', '#0a5f73'], calc: ['Wyliczone', '#e8eeff', '#1a43bd'], none: ['Brak danych', '#eceef2', '#566170'] };
+    const m = M[st] || M.none;
+    return { text: m[0], style: 'display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;background:' + m[1] + ';color:' + m[2] };
+  }
+  empty() {
+    return { dbMissing: true, hasLast: false, last: {}, paths: [], markets: [], noMarkets: true, gap: { headline: '', stats: [] }, steps: [], noSteps: true, glossary: [] };
+  }
+  renderVals() {
+    const DB = typeof window !== 'undefined' ? window.FlaglerDB : null;
+    if (!DB) return this.empty();
+    const db = DB.load();
+    const fmt = DB.fmt;
+    const byId = {};
+    db.nodes.forEach((n) => { byId[n.id] = n; });
+    const profiles = db.nodes.filter((n) => n.p === true);
+    const cmp = DB.getCompare() || [];
+    const confLabel = (c) => (c === null || c === undefined ? 'n/d' : c < 50 ? 'niska' : c < 75 ? 'średnia' : 'wysoka');
+    const MISS = { growth: 'wzrostu rocznego', fragmentation: 'udziału największych firm', margin: 'marży EBITDA', barriers: 'barier wejścia' };
+    const pathOf = (n) => {
+      const out = [];
+      let c = n; let g = 0;
+      while (c && g++ < 6) { out.unshift(c.name); c = c.parent ? byId[c.parent] : null; }
+      return out.slice(0, -1).join(' › ') || 'Rynek główny';
+    };
+    const pc = (v) => (v === null || v === undefined ? 'n/d' : fmt(v, 1) + '%');
+
+    const rows = profiles.map((n) => {
+      const d = DB.derive(db, n.id);
+      const sc = DB.score(db, n.id);
+      return { n, d, sc };
+    }).filter((r) => r.d);
+    const ranked = rows.slice().sort((a, b) => ((b.sc && b.sc.total) || -1) - ((a.sc && a.sc.total) || -1));
+
+    const markets = rows.map((r) => {
+      const { n, d, sc } = r;
+      const total = sc ? sc.total : null;
+      const statuses = [d.sizeSt, d.cagrSt, d.structSt].filter((s) => s);
+      const unsure = statuses.filter((s) => s !== 'ok').length;
+      let verdict = n.name + ': ';
+      const parts = [];
+      if (d.structure && d.structure.key !== 'none') parts.push('struktura rynku: ' + String(d.structure.label).toLowerCase());
+      if (d.cagr !== null && d.cagr !== undefined) parts.push('rośnie ' + fmt(d.cagr, 1) + '% rocznie');
+      verdict += parts.length ? parts.join(', ') + '. ' : 'za mało danych, by opisać strukturę i wzrost. ';
+      verdict += 'Pewność danych ' + confLabel(sc ? sc.confidence : null) + (unsure > 0 ? '; sprawdź ' + unsure + ' ' + (unsure === 1 ? 'liczbę' : unsure < 5 ? 'liczby' : 'liczb') + '.' : '.');
+      const inCmp = cmp.indexOf(n.id) >= 0;
+      return {
+        name: n.name, path: pathOf(n),
+        size: d.size === null || d.size === undefined ? 'n/d' : fmt(d.size, 1) + ' mld zł',
+        cagr: pc(d.cagr), cr5: pc(d.cr5),
+        sizeChip: this.chip(d.sizeSt || 'none'), cagrChip: this.chip(d.cagrSt || 'none'),
+        structChip: this.chip(d.structSt || 'none'),
+        score: total === null || total === undefined ? 'n/d' : Math.round(total) + ' / 100',
+        scoreColor: total === null || total === undefined ? '#566170' : total >= 70 ? '#0b6b41' : total >= 50 ? '#7a4d00' : '#8a2a2a',
+        scoreNote: total === null || total === undefined ? 'Brakuje: ' + ((sc && sc.missing) || []).map((k) => MISS[k] || k).join(', ') + '.' : (total >= 70 ? 'Wysoka atrakcyjność' : total >= 50 ? 'Średnia atrakcyjność' : 'Niska atrakcyjność') + ' według jawnego wzoru.',
+        conf: confLabel(sc ? sc.confidence : null),
+        verdict,
+        open: () => { DB.setSelected(n.id); },
+        inCmp, cmpLabel: inCmp ? 'W porównaniu' : 'Dodaj do porównania',
+        addCmp: () => {
+          const cur = DB.getCompare() || [];
+          if (cur.indexOf(n.id) >= 0) { DB.setCompare(cur.filter((x) => x !== n.id)); } else if (cur.length < 5) { DB.setCompare(cur.concat([n.id])); }
+          this.setState({ tick: Date.now() });
+        }
+      };
+    });
+
+    // luki
+    const withVal = db.nodes.filter((n) => n.v25 && String(n.v25).trim() !== '');
+    const scorable = db.nodes.filter((n) => { const s = DB.score(db, n.id); return s && s.total !== null && s.total !== undefined; });
+    const cnt = { ai: 0, est: 0, ok: 0 };
+    withVal.forEach((n) => { const s = DB.eff ? DB.eff(n.status, n.link) : n.status; if (cnt[s] !== undefined) cnt[s] += 1; else cnt.ai += 1; });
+    const firmsOf = (id) => db.companies.filter((c) => c.rev && c.rev[id] && String(c.rev[id]).trim() !== '').length;
+    const firmsInDb = db.companies.length;
+    const stats = [
+      { value: String(db.nodes.length), label: 'pozycji w hierarchii PKD i własnych nisz' },
+      { value: String(withVal.length), label: 'z wartością rynku' },
+      { value: String(scorable.length), label: 'z kompletem danych do oceny atrakcyjności' },
+      { value: String(cnt.ok), label: 'wartości zweryfikowanych (' + cnt.est + ' szacunków, ' + cnt.ai + ' od AI)' },
+      { value: String(firmsInDb), label: 'firm w bazie' }
+    ];
+    const headline = 'Z ' + db.nodes.length + ' pozycji hierarchii tylko ' + withVal.length + ' ma wartość rynku, a ' + scorable.length + ' ma komplet danych do oceny. Resztę dopiszemy z kolejnymi badaniami.';
+
+    const cand = [];
+    const pool = profiles.concat(withVal.filter((n) => !n.p));
+    pool.forEach((n, idx) => {
+      const base = (n.p ? 0 : 10) + idx * 0.01;
+      const nf = firmsOf(n.id);
+      if (nf < 5) cand.push({ node: n.id, cost: base + (5 - nf), text: 'Dodaj ' + (5 - nf) + ' ' + ((5 - nf) === 1 ? 'firmę' : (5 - nf) < 5 ? 'firmy' : 'firm') + ' do rynku „' + n.name + '", a policzymy strukturę rynku i udział największych graczy.' });
+      if (!n.v20 || String(n.v20).trim() === '') cand.push({ node: n.id, cost: base + 1, text: 'Dodaj wartość rynku „' + n.name + '" z 2020 roku, a policzymy wzrost roczny.' });
+      if (!n.eb || String(n.eb).trim() === '') cand.push({ node: n.id, cost: base + 1, text: 'Dodaj marżę EBITDA dla rynku „' + n.name + '", a uzupełnimy ocenę opłacalności.' });
+      if (!n.fcg || String(n.fcg).trim() === '') cand.push({ node: n.id, cost: base + 1.5, text: 'Dodaj prognozę wzrostu dla rynku „' + n.name + '", a pokażemy, dokąd rynek zmierza.' });
+      if (!n.bar || String(n.bar).trim() === '') cand.push({ node: n.id, cost: base + 1.2, text: 'Oceń bariery wejścia dla rynku „' + n.name + '", a ocena atrakcyjności będzie pełna.' });
+    });
+    cand.sort((a, b) => a.cost - b.cost);
+    const pick = []; const used = {};
+    cand.forEach((c) => { if (pick.length < 3 && !used[c.node]) { used[c.node] = 1; pick.push(c); } });
+    cand.forEach((c) => { if (pick.length < 3 && pick.indexOf(c) < 0) pick.push(c); });
+    const steps = pick.map((c, i) => ({ n: i + 1, text: c.text }));
+
+    // ścieżki
+    const best = ranked.length ? ranked[0].n.id : (profiles[0] ? profiles[0].id : null);
+    const paths = [
+      { title: 'Wybieram rynek do wejścia', why: 'Przejdź od dużych branż do nisz i zobacz, gdzie jest wzrost, a gdzie tłok.', cta: 'Przeglądaj mapę rynków', href: 'Mapa.dc.html', go: () => {}, icon: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14' },
+      { title: 'Sprawdzam konkurencję na rynku', why: 'Zobacz 10 największych firm, ich udziały i to, czy rynek jest podzielony między kilku graczy.', cta: 'Zobacz liderów rynku', href: 'Main.dc.html', go: () => { if (best && !DB.getSelected()) DB.setSelected(best); }, icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+      { title: 'Porównuję rynki', why: 'Zestaw do pięciu rynków obok siebie i zobacz ranking według wag, które ustawisz sam.', cta: 'Porównaj rynki', href: 'Porownanie.dc.html', go: () => {
+        const cur = DB.getCompare() || [];
+        if (cur.length === 0) DB.setCompare(ranked.slice(0, 2).map((r) => r.n.id));
+      }, icon: 'M8 3H5a2 2 0 00-2 2v14a2 2 0 002 2h3M16 3h3a2 2 0 012 2v14a2 2 0 01-2 2h-3M12 2v20' }
+    ];
+
+    // ostatni rynek
+    let hasLast = false; let last = {};
+    const sel = DB.getSelected();
+    if (sel && byId[sel]) {
+      const d = DB.derive(db, sel);
+      hasLast = true;
+      last = {
+        name: byId[sel].name,
+        line: d ? 'Wartość 2025: ' + (d.size === null || d.size === undefined ? 'n/d' : fmt(d.size, 1) + ' mld zł') + ' · wzrost roczny ' + pc(d.cagr) : '',
+        open: () => { DB.setSelected(sel); }
+      };
+    }
+
+    const glossary = [
+      { term: 'CAGR (wzrost roczny)', def: 'Średnie roczne tempo wzrostu rynku w latach 2020–25, tak jakby rósł równo co rok.' },
+      { term: 'CR5 (udział pięciu największych)', def: 'Jaką część rynku mają razem pięć największych firm. Poniżej 40% to rynek rozdrobniony, więc łatwiej wejść.' },
+      { term: 'EBITDA', def: 'Zysk z działalności przed odsetkami, podatkami i amortyzacją. Pokazuje, ile firma zarabia na samej sprzedaży.' },
+      { term: 'TAM (łączna wartość rynku)', def: 'Ile pieniędzy rocznie wydają klienci na ten rodzaj produktu lub usługi, gdyby objąć cały rynek.' },
+      { term: 'Pewność danych', def: 'Jak mocno potwierdzone są liczby za oceną. To osobna miara od oceny atrakcyjności.' }
+    ];
+
+    return {
+      dbMissing: false, hasLast, last, paths, markets, noMarkets: markets.length === 0,
+      gap: { headline, stats }, steps, noSteps: steps.length === 0, glossary
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Źródła i dowody</title>
+<script src="./support.js"></script>
+<script src="./flagler-db.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#f3f5f9}
+a{color:#1f4fd8}a:hover{color:#16389c}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #1f4fd8;outline-offset:2px}
+button{font-family:inherit}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:12px;font-weight:600;color:#566170;padding:8px 10px;border-bottom:1px solid #e1e5ec;white-space:nowrap}
+td{font-size:13px;padding:9px 10px;border-bottom:1px solid #eef0f4;vertical-align:top;line-height:1.45}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1300px;background:#f3f5f9">
+  <nav aria-label="Główna nawigacja" style="flex:1 1 240px;max-width:240px;background:#0f1a2e;color:#c9d3e6;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 12px 10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;color:#ffffff;letter-spacing:-0.02em">Flagler</span></div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Odkrywaj</div>
+    <a href="Pulpit.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Pulpit</span></a>
+    <a href="Mapa.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Mapa rynków</span></a>
+    <a href="Okazje.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.01"/></svg><span>Okazje</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Analizuj</div>
+    <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Profil rynku</span></a>
+    <a href="Firma.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/></svg><span>Profil firmy</span></a>
+    <a href="Porownanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4M4 7h12M16 21l4-4-4-4M20 17H8"/></svg><span>Porównanie</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Zaufanie</div>
+    <a href="Zrodla.dc.html" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;background:#1f4fd8;color:#ffffff;font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Źródła i dowody</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Administracja</div>
+    <a href="Wprowadzanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Wprowadzanie danych</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Edukacja</div>
+    <a href="Nauka.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg><span>Nauka</span></a>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:16px 12px 0;border-top:1px solid #22304d">
+      <span style="width:34px;height:34px;border-radius:50%;background:#22304d;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AF</span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:14px;color:#ffffff;font-weight:600">Aron Formela</span><span style="font-size:12px;color:#8fa0bf">Administrator</span></span>
+    </div>
+  </nav>
+  <main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;background:#f3f5f9;max-width:1180px">
+
+    <sc-if value="{{dbMissing}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="padding:14px 16px;border-radius:10px;background:#f8e1e1;color:#8a2a2a;margin-bottom:16px;font-size:14px">Brak modułu bazy danych (flagler-db.js). Ekran nie może wczytać źródeł.</div>
+    </sc-if>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:4px">
+      <h1 style="margin:0;font-size:28px;letter-spacing:-0.02em;font-weight:700">Źródła i dowody</h1>
+      <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#f8e1e1;color:#8a2a2a">Dane demonstracyjne</span>
+    </div>
+    <p style="margin:0 0 20px;color:#566170;font-size:14px;line-height:1.6;max-width:780px">Tu widzisz, skąd pochodzi każda liczba w Flaglerze i na ile możesz jej ufać. Każda wartość ma status: czy ktoś sprawdził ją w źródle, czy to tylko szacunek. Liczby, które wyliczamy sami (np. wzrost), dostają status najsłabszej liczby, z której powstały.</p>
+
+    <!-- Liczniki -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="5">
+        <div style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:16px 18px">
+          <div style="font-size:12px;font-weight:600;color:#566170">{{t.label}}</div>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;margin:4px 0 6px">{{t.value}}</div>
+          <span style="{{t.chipStyle}}">{{t.chipText}}</span>
+          <div style="font-size:12px;color:#566170;margin-top:8px;line-height:1.45">{{t.note}}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Kolejka do weryfikacji -->
+    <section aria-labelledby="h-queue" style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px 22px;margin-bottom:22px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px">
+        <h2 id="h-queue" style="margin:0;font-size:18px;font-weight:700">Kolejka do weryfikacji <span style="font-size:13px;font-weight:600;color:#566170">({{queueCount}})</span></h2>
+        <a href="Wprowadzanie.dc.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f4fd8;color:#fff;font-size:13px;font-weight:600;text-decoration:none">Przejdź do tabeli</a>
+      </div>
+      <p style="margin:0 0 14px;color:#566170;font-size:13px;line-height:1.6;max-width:780px">Najpierw rynki z gotowym profilem, potem największe wartości. Jak zmienić „AI · niezweryfikowane” na „Zweryfikowane”: <strong>1.</strong> dodaj link do źródła, <strong>2.</strong> otwórz źródło i sprawdź, czy liczba się zgadza, <strong>3.</strong> zmień status w tabeli. Status „Zweryfikowane” bez poprawnego linku nie jest honorowany.</p>
+      <sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}">
+        <div style="padding:16px;border-radius:10px;background:#dff3e8;color:#0b6b41;font-size:13px;line-height:1.5">Brak wartości do weryfikacji: każda ma status „Zweryfikowane” lub „Szacunek” z linkiem. Dodaj nowe dane w tabeli, a trafią tutaj.</div>
+      </sc-if>
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{queue}}" as="q" hint-placeholder-count="6">
+          <li style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid #eef0f4;border-radius:10px;background:#fafbfd">
+            <span style="flex:1 1 220px;min-width:0;font-size:13px"><strong>{{q.name}}</strong> <span style="color:#566170">· {{q.metric}}</span></span>
+            <span style="font-size:13px;font-weight:600">{{q.value}}</span>
+            <span style="{{q.chipStyle}}">{{q.chipText}}</span>
+            <span style="font-size:12px;color:#566170;flex:1 1 150px">{{q.why}}</span>
+            <sc-if value="{{q.hasProfile}}" hint-placeholder-val="{{ false }}"><a href="Main.dc.html" onClick="{{q.open}}" style="font-size:12px;font-weight:600">Otwórz profil</a></sc-if>
+          </li>
+        </sc-for>
+      </ol>
+      <sc-if value="{{queueMore}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{toggleQueue}}" style="margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid #d5dae3;background:#fff;color:#14181f;font-size:13px;font-weight:600;cursor:pointer">{{queueToggleText}}</button>
+      </sc-if>
+    </section>
+
+    <!-- Rozbieżności -->
+    <section aria-labelledby="h-alts" style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px 22px;margin-bottom:22px">
+      <h2 id="h-alts" style="margin:0 0 6px;font-size:18px;font-weight:700">Rozbieżności między źródłami <span style="font-size:13px;font-weight:600;color:#566170">({{altCount}})</span></h2>
+      <p style="margin:0 0 14px;color:#566170;font-size:13px;line-height:1.6;max-width:780px">Gdy dwa źródła podają różne liczby, zwykle mierzą co innego (inna definicja rynku albo inny rok). Flagler pokazuje obie wartości i nie wybiera jednej za Ciebie. W profilu rynku używamy wartości wiodącej, oznaczonej poniżej.</p>
+      <sc-if value="{{altEmpty}}" hint-placeholder-val="{{ false }}">
+        <div style="padding:16px;border-radius:10px;background:#eceef2;color:#566170;font-size:13px;line-height:1.5">Brak rozbieżności: żaden rynek nie ma drugiej wartości z innego źródła. Dodaj ją w tabeli, jeśli znajdziesz inną liczbę dla tego samego rynku.</div>
+      </sc-if>
+      <sc-for list="{{alts}}" as="a" hint-placeholder-count="2">
+        <div style="border:1px solid #eef0f4;border-radius:12px;padding:14px 16px;margin-bottom:10px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px">
+            <strong style="font-size:14px">{{a.name}}</strong>
+            <span style="font-size:12px;color:#566170">różnica: {{a.diff}}</span>
+            <sc-if value="{{a.hasProfile}}" hint-placeholder-val="{{ false }}"><a href="Main.dc.html" onClick="{{a.open}}" style="font-size:12px;font-weight:600">Otwórz profil</a></sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+            <sc-for list="{{a.items}}" as="it" hint-placeholder-count="2">
+              <div style="{{it.boxStyle}}">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px">
+                  <span style="font-size:20px;font-weight:700">{{it.value}}</span>
+                  <span style="{{it.chipStyle}}">{{it.chipText}}</span>
+                  <sc-if value="{{it.leading}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#14181f;color:#fff">Wartość wiodąca w profilu</span></sc-if>
+                </div>
+                <div style="font-size:13px;line-height:1.5">{{it.source}}</div>
+                <div style="font-size:12px;color:#566170;line-height:1.5;margin-top:4px">Definicja: {{it.def}}</div>
+                <div style="font-size:12px;color:#566170;margin-top:2px">Publikacja: {{it.pub}} · okres: {{it.period}}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <!-- Rejestr -->
+    <section aria-labelledby="h-reg" style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px 22px;margin-bottom:22px">
+      <h2 id="h-reg" style="margin:0 0 6px;font-size:18px;font-weight:700">Rejestr obserwacji</h2>
+      <p style="margin:0 0 14px;color:#566170;font-size:13px;line-height:1.6;max-width:780px">Każda liczba z bazy w jednym miejscu: skąd jest, z jakiego okresu i co dokładnie mierzy. Wiersze „Obliczone” powstają z innych liczb i dziedziczą status najsłabszej z nich.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#566170;flex:1 1 220px">Szukaj rynku lub firmy
+          <input type="search" value="{{q}}" onInput="{{onSearch}}" placeholder="np. weterynaria, fitness, HR" style="padding:10px 14px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px;font-weight:400">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#566170">Status
+          <select value="{{fStatus}}" onChange="{{onStatus}}" style="padding:10px 12px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px;font-weight:400">
+            <option value="all">Wszystkie</option><option value="ok">Zweryfikowane</option><option value="est">Szacunek</option><option value="ai">AI · niezweryfikowane</option><option value="fc">Prognoza</option><option value="calc">Obliczone</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px"><input type="checkbox" checked="{{onlyNoLink}}" onChange="{{toggleNoLink}}" style="width:18px;height:18px">Tylko bez linku</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px"><input type="checkbox" checked="{{onlyProfile}}" onChange="{{toggleProfile}}" style="width:18px;height:18px">Tylko rynki z profilem</label>
+        <button type="button" onClick="{{clearFilters}}" style="padding:9px 14px;border-radius:10px;border:1px solid #d5dae3;background:#fff;color:#14181f;font-size:13px;font-weight:600;cursor:pointer">Wyczyść filtry</button>
+      </div>
+      <div role="status" aria-live="polite" style="font-size:13px;color:#566170;margin-bottom:8px">{{countText}}</div>
+      <sc-if value="{{regEmpty}}" hint-placeholder-val="{{ false }}">
+        <div style="padding:16px;border-radius:10px;background:#eceef2;color:#566170;font-size:13px;line-height:1.5">Brak wyników: żaden wiersz nie spełnia wszystkich filtrów (albo wpisana fraza nie występuje w bazie). Wyczyść filtry lub uzupełnij dane w tabeli Wprowadzanie danych.</div>
+      </sc-if>
+      <div style="overflow-x:auto">
+        <table style="min-width:980px">
+          <thead><tr>
+            <sc-for list="{{cols}}" as="c" hint-placeholder-count="8">
+              <th scope="col" aria-sort="{{c.aria}}"><sc-if value="{{c.sortable}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{c.pick}}" style="background:none;border:0;padding:2px 0;font-size:12px;font-weight:600;color:#14181f;cursor:pointer">{{c.label}} {{c.arrow}}</button></sc-if><sc-if value="{{c.plain}}" hint-placeholder-val="{{ false }}">{{c.label}}</sc-if></th>
+            </sc-for>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+              <tr>
+                <td><strong>{{r.name}}</strong><sc-if value="{{r.hasProfile}}" hint-placeholder-val="{{ false }}"><br><a href="Main.dc.html" onClick="{{r.open}}" style="font-size:12px;font-weight:600">Otwórz profil</a></sc-if></td>
+                <td>{{r.metric}}</td>
+                <td style="font-weight:600;white-space:nowrap">{{r.value}}</td>
+                <td><sc-if value="{{r.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{r.link}}" target="_blank" rel="noopener">{{r.source}}</a></sc-if><sc-if value="{{r.noLink}}" hint-placeholder-val="{{ false }}">{{r.source}} <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eceef2;color:#566170;white-space:nowrap">brak linku</span></sc-if><sc-if value="{{r.derived}}" hint-placeholder-val="{{ false }}"><span style="color:#566170">{{r.source}}</span></sc-if></td>
+                <td style="white-space:nowrap">{{r.pub}}</td>
+                <td style="white-space:nowrap">{{r.period}}</td>
+                <td style="color:#566170;min-width:190px">{{r.def}}</td>
+                <td><span style="{{r.chipStyle}}">{{r.chipText}}</span></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <sc-if value="{{moreOn}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{showMore}}" style="margin-top:12px;padding:9px 16px;border-radius:10px;border:1px solid #d5dae3;background:#fff;color:#14181f;font-size:13px;font-weight:600;cursor:pointer">{{moreText}}</button>
+      </sc-if>
+    </section>
+
+    <!-- Legenda -->
+    <section aria-labelledby="h-leg" style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:20px 22px">
+      <h2 id="h-leg" style="margin:0 0 12px;font-size:18px;font-weight:700">Statusy: kiedy ufać liczbie</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+        <sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
+          <div style="border:1px solid #eef0f4;border-radius:12px;padding:12px 14px">
+            <span style="{{l.chipStyle}}">{{l.chipText}}</span>
+            <div style="font-size:13px;line-height:1.55;margin-top:8px">{{l.text}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const DB = typeof window !== 'undefined' ? window.FlaglerDB : null;
+    if (!DB) {
+      return { dbMissing: true, tiles: [], queue: [], queueCount: 0, queueEmpty: false, queueMore: false, queueToggleText: '', toggleQueue: () => {}, altCount: 0, altEmpty: false, alts: [], q: '', onSearch: () => {}, fStatus: 'all', onStatus: () => {}, onlyNoLink: false, toggleNoLink: () => {}, onlyProfile: false, toggleProfile: () => {}, clearFilters: () => {}, countText: '', regEmpty: false, cols: [], rows: [], moreOn: false, moreText: '', showMore: () => {}, legend: [] };
+    }
+    const S = Object.assign({ q: '', fStatus: 'all', onlyNoLink: false, onlyProfile: false, sortK: 'imp', sortDir: 'desc', limit: 50, queueAll: false }, this.state || {});
+    const db = DB.load();
+    const fmt = DB.fmt, num = DB.num;
+    const ST = {
+      ai: ['AI · niezweryfikowane', '#fcefd0', '#7a4d00'], est: ['Szacunek', '#e9e6fb', '#4338a0'], ok: ['Zweryfikowane', '#dff3e8', '#0b6b41'],
+      fc: ['Prognoza', '#d9eff4', '#0a5f73'], calc: ['Obliczone', '#e8eeff', '#1a43bd'], none: ['Brak', '#eceef2', '#566170']
+    };
+    const chip = (st) => { const m = ST[st] || ST.none; return { text: m[0], style: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block;background:' + m[1] + ';color:' + m[2] }; };
+    const WHY = { ai: 'Wpisane z AI, nikt nie sprawdził źródła.', est: 'Szacunek: brak linku do źródła.' };
+    const domain = (l) => { const m = String(l || '').match(/^https?:\/\/([^/]+)/); return m ? m[1] : ''; };
+    const label = (n) => (n.code && n.code !== '—' && n.level > 0 ? n.code + ' · ' : '') + n.name;
+    const byId = {};
+    db.nodes.forEach((n) => { byId[n.id] = n; });
+    const openFn = (id) => () => DB.setSelected(id);
+    const nodeSrc = (n) => (n.src && n.src.name) ? n.src.name : (domain(n.link) || 'brak');
+
+    const rows = [];
+    const push = (r) => { rows.push(r); };
+    db.nodes.forEach((n) => {
+      const v25 = num(n.v25), v20 = num(n.v20), eb = num(n.eb), fcg = num(n.fcg);
+      if (v25 === null && v20 === null && eb === null && fcg === null) return;
+      const d = DB.derive(db, n.id);
+      const st = DB.eff(n.status, n.link);
+      const hasL = DB.validLink(n.link);
+      const s = n.src || {};
+      const base = { id: n.id, name: label(n), profile: !!n.p, imp: v25 || v20 || 0, src: nodeSrc(n), link: hasL ? n.link : '', pub: s.pub || '', period: s.period || '', def: s.def || '' };
+      if (v25 !== null) push(Object.assign({}, base, { metric: 'Wartość rynku 2025', value: fmt(v25, 2) + ' mld zł', st: st, base: true, noLink: !hasL }));
+      if (v20 !== null) push(Object.assign({}, base, { metric: 'Wartość rynku 2020', value: fmt(v20, 2) + ' mld zł', st: st, base: true, noLink: !hasL, period: s.period ? '2020' : '' , pub: s.pub || '' }));
+      if (d && d.cagr !== null) push(Object.assign({}, base, { metric: 'Wzrost 2020–25 (CAGR)', value: '+' + fmt(d.cagr, 1) + '%', st: 'calc', base: false, derived: true, noLink: !hasL, from: 'Wartość 2020 i 2025 (status: ' + ST[d.cagrSt][0] + ')', dst: d.cagrSt, link: '', src: 'z: wartość 2020 i 2025', pub: '', period: '2020–2025', def: 'Średnioroczny wzrost, liczony przez Flagler' }));
+      if (eb !== null) push(Object.assign({}, base, { metric: 'Marża ' + (n.mdef === 'brutto' ? 'brutto' : 'EBITDA'), value: fmt(eb, 0) + '%', st: d ? d.ebSt : 'ai', base: true, noLink: !hasL, def: 'Marża ' + (n.mdef || 'EBITDA') + ' (mediana dla rynku)' }));
+      if (fcg !== null) push(Object.assign({}, base, { metric: 'Prognoza wzrostu', value: '+' + fmt(fcg, 1) + '%', st: 'fc', base: false, noLink: !hasL, def: 'Prognozowany roczny wzrost' }));
+      if (d && d.cr5 !== null) push(Object.assign({}, base, { metric: 'Koncentracja (CR5)', value: fmt(d.cr5, 1) + '%', st: 'calc', base: false, derived: true, noLink: false, dst: d.structSt, link: '', src: 'z: przychody 5 największych firm i wartość rynku', pub: '', period: s.period || '', def: 'Udział 5 największych firm w rynku' }));
+    });
+    db.companies.forEach((c) => {
+      const cst = DB.eff(c.status, c.link);
+      const hasL = DB.validLink(c.link);
+      Object.keys(c.rev || {}).forEach((nid) => {
+        const rv = num(c.rev[nid]);
+        const n = byId[nid];
+        if (rv === null || !n) return;
+        push({ id: nid, name: c.name + ' → ' + n.name, profile: !!n.p, imp: rv / 1000, metric: 'Przychód firmy w rynku', value: fmt(rv, 0) + ' mln zł', st: cst, base: true, noLink: !hasL, src: domain(c.link) || 'brak', link: hasL ? c.link : '', pub: '', period: '', def: 'Przychód w tym rynku (ręczny wpis)', company: true });
+      });
+    });
+    rows.forEach((r) => { r.chip = chip(r.dst && r.derived ? 'calc' : r.st); r.stKey = r.st; });
+
+    // liczniki
+    const baseRows = rows.filter((r) => r.base);
+    const cnt = (k) => baseRows.filter((r) => r.st === k).length;
+    const noLinkCnt = baseRows.filter((r) => r.noLink).length;
+    const altNodes = db.nodes.filter((n) => n.alts && n.alts.length);
+    const tile = (label, value, st, note) => { const c = chip(st); return { label, value: String(value), chipText: c.text, chipStyle: c.style, note }; };
+    const tiles = [
+      tile('Zweryfikowane', cnt('ok'), 'ok', 'Sprawdzone w źródle, z poprawnym linkiem.'),
+      tile('Szacunek', cnt('est'), 'est', 'Przybliżenia i wyliczenia własne.'),
+      tile('AI · niezweryfikowane', cnt('ai'), 'ai', 'Czekają na sprawdzenie w źródle.'),
+      { label: 'Wartości bez linku', value: String(noLinkCnt), chipText: 'z ' + baseRows.length, chipStyle: chip('none').style, note: 'Bez linku nie da się ich sprawdzić.' },
+      { label: 'Rynki z rozbieżnością', value: String(altNodes.length), chipText: 'dwa źródła', chipStyle: chip('none').style, note: 'Pokazujemy obie wartości.' }
+    ];
+
+    // kolejka
+    const qAll = baseRows.filter((r) => r.st === 'ai' || r.noLink).sort((a, b) => (b.profile - a.profile) || (b.imp - a.imp));
+    const qLimit = S.queueAll ? qAll.length : 10;
+    const queue = qAll.slice(0, qLimit).map((r) => {
+      const c = chip(r.st);
+      return { name: r.name, metric: r.metric, value: r.value, chipText: c.text, chipStyle: c.style, why: r.st === 'ai' ? WHY.ai + (r.noLink ? ' Brak linku.' : '') : WHY.est, hasProfile: r.profile && !r.company, open: openFn(r.id) };
+    });
+
+    // rozbieżności
+    const alts = altNodes.map((n) => {
+      const prim = num(n.v25);
+      const items = [{ value: prim === null ? 'n/d' : fmt(prim, 2) + ' mld zł', st: DB.eff(n.status, n.link), source: (n.src && n.src.name) || domain(n.link) || 'brak źródła', def: (n.src && n.src.def) || 'brak definicji', pub: (n.src && n.src.pub) || 'brak', period: (n.src && n.src.period) || 'brak', leading: true }];
+      let maxd = null;
+      n.alts.forEach((a) => {
+        const v = num(a.v);
+        if (v !== null && prim !== null && prim > 0) { const dd = Math.abs(v - prim) / prim * 100; if (maxd === null || dd > maxd) maxd = dd; }
+        items.push({ value: v === null ? 'n/d' : fmt(v, 2) + ' mld zł', st: DB.eff(a.status, a.link), source: (a.source || 'brak źródła') + (DB.validLink(a.link) ? '' : ' (brak linku)'), def: a.def || 'brak definicji', pub: a.pub || 'brak', period: a.period || 'brak', leading: false });
+      });
+      return {
+        name: label(n), diff: maxd === null ? 'n/d' : fmt(maxd, 0) + '% względem wartości wiodącej', hasProfile: !!n.p, open: openFn(n.id),
+        items: items.map((it) => { const c = chip(it.st); return { value: it.value, chipText: c.text, chipStyle: c.style, source: it.source, def: it.def, pub: it.pub, period: it.period, leading: it.leading, boxStyle: 'border-radius:10px;padding:12px 14px;background:#fafbfd;border:' + (it.leading ? '2px solid #14181f' : '1px solid #e1e5ec') }; })
+      };
+    });
+
+    // rejestr: filtry i sortowanie
+    const q = S.q.trim().toLowerCase();
+    const alias = (id) => ((byId[id] && byId[id].aliases) || '').toLowerCase();
+    let list = rows.filter((r) => {
+      if (S.fStatus !== 'all' && r.st !== S.fStatus) return false;
+      if (S.onlyNoLink && !r.noLink) return false;
+      if (S.onlyProfile && !r.profile) return false;
+      if (q && r.name.toLowerCase().indexOf(q) < 0 && alias(r.id).indexOf(q) < 0 && r.metric.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    const dir = S.sortDir === 'asc' ? 1 : -1;
+    const RK = { ai: 1, est: 2, fc: 3, calc: 4, ok: 5 };
+    const key = { imp: (r) => r.imp, name: (r) => r.name.toLowerCase(), metric: (r) => r.metric.toLowerCase(), st: (r) => RK[r.st] || 0, pub: (r) => r.pub };
+    const kf = key[S.sortK] || key.imp;
+    list = list.map((r, i) => ({ r, i })).sort((a, b) => { const x = kf(a.r), y = kf(b.r); return (x < y ? -1 : x > y ? 1 : 0) * dir || (a.i - b.i); }).map((o) => o.r);
+    const shown = list.slice(0, S.limit);
+    const colDefs = [['name', 'Rynek / firma', true], ['metric', 'Metryka', true], ['imp', 'Wartość', true], ['src', 'Źródło', false], ['pub', 'Publikacja', true], ['period', 'Okres', false], ['def', 'Definicja', false], ['st', 'Status', true]];
+    const cols = colDefs.map((c) => ({
+      label: c[1], sortable: c[2], plain: !c[2], arrow: S.sortK === c[0] ? (S.sortDir === 'asc' ? '▲' : '▼') : '',
+      aria: S.sortK === c[0] ? (S.sortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      pick: () => this.setState(S.sortK === c[0] ? { sortDir: S.sortDir === 'asc' ? 'desc' : 'asc' } : { sortK: c[0], sortDir: c[0] === 'imp' ? 'desc' : 'asc' })
+    }));
+    const outRows = shown.map((r) => {
+      const c = r.chip;
+      return {
+        name: r.name, hasProfile: r.profile && !r.company, open: openFn(r.id), metric: r.metric, value: r.value,
+        hasLink: !!r.link, noLink: !r.link && !r.derived, derived: !!r.derived, link: r.link, source: r.src,
+        pub: r.pub || '—', period: r.period || '—', def: (r.def || '—') + (r.derived && r.dst ? ' · status wynika z najsłabszej liczby: ' + ST[r.dst][0] : ''), chipText: c.text, chipStyle: c.style
+      };
+    });
+    const rest = list.length - shown.length;
+    const filtered = S.q || S.fStatus !== 'all' || S.onlyNoLink || S.onlyProfile;
+
+    const legendTxt = {
+      ok: 'Liczba sprawdzona w źródle i opatrzona linkiem. Można jej używać w decyzjach, ale zerknij na rok i definicję.',
+      est: 'Przybliżenie lub liczba bez pełnego dowodu. Dobra do orientacji i porównań, nie do biznesplanu dla banku.',
+      ai: 'Podpowiedź z AI, nikt jej nie sprawdził. Traktuj jako punkt wyjścia do własnego researchu.',
+      fc: 'Prognoza, czyli przyszłość. Zakłada, że obecne trendy się utrzymają, więc zawsze obarczona niepewnością.',
+      calc: 'Policzona przez Flagler z innych liczb. Jest tak pewna jak najsłabsza z nich.'
+    };
+    const legend = ['ok', 'est', 'ai', 'fc', 'calc'].map((k) => { const c = chip(k); return { chipText: c.text, chipStyle: c.style, text: legendTxt[k] }; });
+
+    return {
+      dbMissing: false, tiles,
+      queue, queueCount: qAll.length, queueEmpty: qAll.length === 0, queueMore: qAll.length > 10, queueToggleText: S.queueAll ? 'Pokaż mniej' : 'Pokaż wszystkie (' + qAll.length + ')',
+      toggleQueue: () => this.setState({ queueAll: !S.queueAll }),
+      altCount: altNodes.length, altEmpty: altNodes.length === 0, alts,
+      q: S.q, onSearch: (e) => this.setState({ q: e.target.value, limit: 50 }),
+      fStatus: S.fStatus, onStatus: (e) => this.setState({ fStatus: e.target.value, limit: 50 }),
+      onlyNoLink: S.onlyNoLink, toggleNoLink: () => this.setState({ onlyNoLink: !S.onlyNoLink, limit: 50 }),
+      onlyProfile: S.onlyProfile, toggleProfile: () => this.setState({ onlyProfile: !S.onlyProfile, limit: 50 }),
+      clearFilters: () => this.setState({ q: '', fStatus: 'all', onlyNoLink: false, onlyProfile: false, limit: 50 }),
+      countText: 'Wiersze: ' + shown.length + ' z ' + list.length + (filtered ? ' (po filtrach; w bazie łącznie ' + rows.length + ')' : ''),
+      regEmpty: list.length === 0, cols, rows: outRows,
+      moreOn: rest > 0, moreText: 'Pokaż więcej (jeszcze ' + rest + ')', showMore: () => this.setState({ limit: S.limit + 50 }),
+      legend
+    };
+  }
+}
+</script>
+</body>
+</html>

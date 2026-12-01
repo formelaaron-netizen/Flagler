@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Mapa rynków</title>
+<script src="./support.js"></script>
+<script src="./flagler-db.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#14181f;background:#f3f5f9}
+a{color:#1f4fd8}a:hover{color:#16389c}
+button,select,input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #1f4fd8;outline-offset:2px}</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1500px;background:#f3f5f9">
+<nav aria-label="Główna nawigacja" style="flex:1 1 240px;max-width:240px;background:#0f1a2e;color:#c9d3e6;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px">
+    <div style="display:flex;align-items:center;gap:10px;padding:2px 12px 10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7da2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h12l-3 4 3 4H6"/></svg><span style="font-weight:700;font-size:20px;color:#ffffff;letter-spacing:-0.02em">Flagler</span></div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Odkrywaj</div>
+    <a href="Pulpit.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Pulpit</span></a>
+    <a href="Mapa.dc.html" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;background:#1f4fd8;color:#ffffff;font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Mapa rynków</span></a>
+    <a href="Okazje.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.01"/></svg><span>Okazje</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Analizuj</div>
+    <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Profil rynku</span></a>
+    <a href="Firma.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/></svg><span>Profil firmy</span></a>
+    <a href="Porownanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4M4 7h12M16 21l4-4-4-4M20 17H8"/></svg><span>Porównanie</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Zaufanie</div>
+    <a href="Zrodla.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Źródła i dowody</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Administracja</div>
+    <a href="Wprowadzanie.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Wprowadzanie danych</span></a>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fa0bf;padding:14px 12px 6px">Edukacja</div>
+    <a href="Nauka.dc.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#c9d3e6"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg><span>Nauka</span></a>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:16px 12px 0;border-top:1px solid #22304d">
+      <span style="width:34px;height:34px;border-radius:50%;background:#22304d;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AF</span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:14px;color:#ffffff;font-weight:600">Aron Formela</span><span style="font-size:12px;color:#8fa0bf">Administrator</span></span>
+    </div>
+  </nav>
+  <main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;background:#f3f5f9;max-width:1180px">
+
+    <sc-if value="{{dbMissing}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-radius:10px;background:#f8e1e1;color:#8a2a2a;margin-bottom:16px;font-size:14px">Brak modułu bazy danych (flagler-db.js). Ekran nie może wczytać mapy.</div>
+    </sc-if>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:4px">
+      <h1 style="margin:0;font-size:28px;letter-spacing:-0.02em;font-weight:700">Mapa rynków</h1>
+      <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#f8e1e1;color:#8a2a2a">Dane demonstracyjne</span>
+    </div>
+    <p style="margin:0 0 18px;color:#566170;font-size:14px;line-height:1.55;max-width:760px">Hierarchia oparta na PKD, od największych sekcji do własnych nisz. Wartości pochodzą z tabeli w Wprowadzaniu danych.</p>
+
+    <!-- filters -->
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566170">Obszar
+        <select style="padding:10px 12px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px"><option>Polska (PL)</option></select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566170;flex:1 1 280px;max-width:460px">Szukaj rynku, kodu PKD lub niszy
+        <input type="search" value="{{q}}" onInput="{{onSearch}}" placeholder="np. weterynaria, 75.00.Z, pilates" style="padding:10px 14px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px">
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;padding-bottom:10px">
+        <input type="checkbox" checked="{{only}}" onChange="{{toggleOnly}}" style="width:18px;height:18px">
+        Tylko z profilem
+      </label>
+    </div>
+
+    <!-- filter panel -->
+    <section aria-label="Filtry mapy" style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,26,46,.05)">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600">Filtry</h2><span style="font-size:13px;color:#566170">{{filtersText}}</span></div>
+        <button type="button" onClick="{{clearFilters}}" style="padding:8px 14px;border-radius:10px;border:1px solid #d5dae3;background:#fff;color:#14181f;font-size:13px;font-weight:600;cursor:pointer">Wyczyść filtry</button>
+      </div>
+      <div style="font-size:12px;color:#566170;margin-bottom:6px">Grupa gospodarki (własny podział sekcji PKD, do zmiany)</div>
+      <div role="group" aria-label="Grupa gospodarki" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="6"><button type="button" onClick="{{g.pick}}" style="{{g.style}}">{{g.label}} <span style="font-weight:500;opacity:.8">{{g.count}}</span></button></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566170">Wartość rynku
+          <select value="{{val}}" onChange="{{onVal}}" style="padding:9px 12px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px">
+            <option value="all">Dowolna</option><option value="gt1000">Powyżej 1 000 mld zł</option><option value="m100">100 do 1 000 mld zł</option><option value="m10">10 do 100 mld zł</option><option value="lt10">Poniżej 10 mld zł</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566170">Wzrost CAGR 2020–25
+          <select value="{{gr}}" onChange="{{onGr}}" style="padding:9px 12px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px">
+            <option value="all">Dowolny</option><option value="3">co najmniej 3%</option><option value="5">co najmniej 5%</option><option value="7">co najmniej 7%</option><option value="10">co najmniej 10%</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566170">Status wartości rynku
+          <select value="{{st}}" onChange="{{onSt}}" style="padding:9px 12px;border:1px solid #d5dae3;border-radius:10px;background:#fff;color:#14181f;font-size:14px">
+            <option value="all">Dowolny</option><option value="ok">Zweryfikowane</option><option value="est">Szacunek</option><option value="ai">AI · niezweryfikowane</option><option value="none">Brak danych</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px"><input type="checkbox" checked="{{hasVal}}" onChange="{{toggleHasVal}}" style="width:18px;height:18px">Tylko z wartością rynku</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px"><input type="checkbox" checked="{{hasFirms}}" onChange="{{toggleHasFirms}}" style="width:18px;height:18px">Tylko z danymi o firmach</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px"><input type="checkbox" checked="{{flat}}" onChange="{{toggleFlat}}" style="width:18px;height:18px">Wszystkie poziomy naraz (filtry przeszukują całą bazę)</label>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#566170">Filtry liczbowe pomijają pozycje bez danych (n/d), a nie zgadują ich wartości. Wyszukiwarka uwzględnia tylko filtr grupy.</p>
+    </section>
+
+    <!-- KPI -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px">
+      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,26,46,.05);display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:13px;color:#566170">{{k.label}}</div>
+          <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">{{k.value}} <span style="font-size:14px;font-weight:500;color:#566170">{{k.unit}}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="{{k.statusStyle}}">{{k.statusText}}</span><span style="font-size:12px;color:#566170">{{k.sub}}</span></div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- search results -->
+    <sc-if value="{{hasSearch}}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #c9d8fb;border-radius:14px;padding:8px;margin-bottom:16px">
+        <div style="font-size:12px;font-weight:600;color:#566170;padding:8px 10px">Wyniki wyszukiwania ({{resultCount}}). Wyszukiwanie obejmuje wszystkie poziomy, także pozycje bez profilu.</div>
+        <sc-for list="{{results}}" as="s" hint-placeholder-count="3">
+          <button type="button" onClick="{{s.pick}}" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;width:100%;text-align:left;cursor:pointer;padding:10px 12px;border:0;background:transparent;border-radius:10px;color:#14181f">
+            <span style="font-size:14px;font-weight:600">{{s.name}}</span>
+            <span style="font-size:12px;color:#566170">{{s.pathText}}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;font-size:14px;color:#566170">Brak wyników. Sprawdź pisownię.</div></sc-if>
+      </section>
+    </sc-if>
+
+    <!-- compare basket -->
+    <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:14px 18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,26,46,.05);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+      <div style="font-size:14px;font-weight:600">Do porównania: {{cmpCount}} z 5</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;flex:1 1 280px;min-width:0">
+        <sc-for list="{{cmpChips}}" as="c" hint-placeholder-count="3">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:99px;background:#e8eeff;color:#1a43bd;font-size:13px;font-weight:600">{{c.label}}<button type="button" onClick="{{c.remove}}" aria-label="{{c.aria}}" style="border:0;background:transparent;color:#1a43bd;cursor:pointer;font-size:16px;line-height:1;padding:4px 6px">×</button></span>
+        </sc-for>
+        <sc-if value="{{cmpEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#566170">Zaznacz pozycje w tabeli (dowolny poziom: sekcje, działy, segmenty, nisze).</span></sc-if>
+      </div>
+      <button type="button" onClick="{{clearCmp}}" style="padding:9px 14px;border-radius:10px;border:1px solid #d5dae3;background:#fff;color:#14181f;font-size:13px;font-weight:600;cursor:pointer">Wyczyść</button>
+      <a href="Porownanie.dc.html" style="padding:10px 16px;border-radius:10px;background:#1f4fd8;color:#fff;text-decoration:none;font-size:14px;font-weight:600">Przejdź do porównania</a>
+    </section>
+
+    <!-- tabs + breadcrumb -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #dde2ea;margin-bottom:14px">
+      <div role="tablist" aria-label="Widok mapy" style="display:flex;gap:4px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+          <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+      <nav aria-label="Ścieżka" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;padding-bottom:10px">
+        <sc-for list="{{crumbs}}" as="c" hint-placeholder-count="2">
+          <span style="display:inline-flex;align-items:center;gap:4px"><button type="button" onClick="{{c.go}}" style="{{c.style}}">{{c.label}}</button><span aria-hidden="true" style="color:#566170">{{c.sep}}</span></span>
+        </sc-for>
+      </nav>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:10px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">{{levelTitle}}</h2>
+      <span style="font-size:13px;color:#566170">{{countText}}</span>
+    </div>
+
+    <!-- treemap -->
+    <sc-if value="{{treemapOn}}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(15,26,46,.05);margin-bottom:16px">
+        <sc-for list="{{tmRows}}" as="row" hint-placeholder-count="3">
+          <div style="{{row.style}}">
+            <sc-for list="{{row.tiles}}" as="t" hint-placeholder-count="4">
+              <button type="button" onClick="{{t.pick}}" title="{{t.title}}" style="{{t.style}}">
+                <span style="{{t.nameStyle}}">{{t.name}}</span>
+                <span style="{{t.sizeStyle}}">{{t.sizeText}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <sc-if value="{{noTiles}}" hint-placeholder-val="{{ false }}"><div style="padding:22px;font-size:14px;color:#566170;line-height:1.55">{{emptyText}}</div></sc-if>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:6px 4px 0;font-size:12px;color:#3a424f">
+          <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;background:#dfe9ff;border:1px solid #9db6f5;display:inline-block;box-sizing:border-box"></span>Zawiera profil rynku</span>
+          <span style="display:inline-flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;background:#eceef2;border:1px solid #d5d9e0;display:inline-block;box-sizing:border-box"></span>Bez profilu</span>
+          <span style="color:#566170">Pole = wartość rynku. Kolor = czy mamy już profil, a nie wielkość.</span>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- table -->
+    <sc-if value="{{tableOn}}" hint-placeholder-val="{{ true }}">
+      <section style="background:#fff;border:1px solid #e1e5ec;border-radius:14px;padding:6px 8px;box-shadow:0 1px 2px rgba(15,26,46,.05);overflow-x:auto;margin-bottom:16px">
+        <div style="min-width:1080px">
+          <div style="{{gridStyle}};padding:10px 8px;font-size:12px;font-weight:600;color:#566170;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #e1e5ec">
+            <span>Porównaj</span>
+            <button type="button" onClick="{{sortCode}}" style="all:unset;cursor:pointer">{{codeHead}}</button>
+            <button type="button" onClick="{{sortName}}" style="all:unset;cursor:pointer">{{nameHead}}</button>
+            <button type="button" onClick="{{sortSize}}" style="all:unset;cursor:pointer">{{sizeHead}}</button>
+            <button type="button" onClick="{{sortCagr}}" style="all:unset;cursor:pointer">{{cagrHead}}</button>
+            <span>{{shareHead}}</span><span>Status danych</span><span>Profil</span>
+          </div>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+            <div style="{{r.rowStyle}}">
+              <label style="display:flex;align-items:center;justify-content:center;min-height:44px"><input type="checkbox" checked="{{r.inCmp}}" onChange="{{r.toggleCmp}}" aria-label="{{r.cmpLabel}}" style="width:18px;height:18px"></label>
+              <span style="font-size:13px;color:#566170;font-variant-numeric:tabular-nums">{{r.code}}</span>
+              <div style="min-width:0">
+                <sc-if value="{{r.canDrill}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{r.pick}}" style="all:unset;cursor:pointer;font-size:15px;font-weight:600;line-height:1.35;color:#14181f;text-decoration:underline;text-decoration-color:#c9ced6;text-underline-offset:3px">{{r.name}}</button></sc-if>
+                <sc-if value="{{r.cannotDrill}}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;font-weight:600;line-height:1.35">{{r.name}}</span></sc-if>
+                <div style="font-size:12px;color:#566170;margin-top:2px">{{r.sub}}</div>
+              </div>
+              <span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums">{{r.sizeText}}</span>
+              <span style="font-size:14px;font-variant-numeric:tabular-nums">{{r.cagrText}}</span>
+              <div><div style="font-size:12px;color:#3a424f;font-variant-numeric:tabular-nums">{{r.shareText}}</div><div style="height:5px;border-radius:3px;background:#e6e9ef;margin-top:4px"><div style="{{r.barStyle}}"></div></div></div>
+              <span><span style="{{r.statusStyle}}">{{r.statusText}}</span></span>
+              <div>
+                <sc-if value="{{r.hasProfile}}" hint-placeholder-val="{{ false }}"><a href="Main.dc.html" onClick="{{r.onOpen}}" style="font-size:13px;font-weight:600">Otwórz</a></sc-if>
+                <sc-if value="{{r.profileInside}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#1a43bd;font-weight:600">{{r.insideText}}</span></sc-if>
+                <sc-if value="{{r.noProfile}}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#566170">brak</span></sc-if>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding:22px 14px;font-size:14px;line-height:1.55;color:#566170">{{emptyText}}</div></sc-if>
+        </div>
+      </section>
+    </sc-if>
+
+    <p style="margin:0 4px;font-size:13px;color:#566170;line-height:1.6">Wartości w mld zł rocznie, wymyślone na potrzeby makiety. CAGR liczy się tylko tam, gdzie baza ma wartości z 2020 i 2025. Kody PKD wzorowane na PKD 2007, do sprawdzenia z wersją obowiązującą u GUS. Segmenty i nisze to własna warstwa Flaglera i mogą się nakładać.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  chip(st) {
+    const M = { ai: ['AI · niezweryfikowane', '#fcefd0', '#7a4d00'], est: ['Szacunek', '#e9e6fb', '#4338a0'], ok: ['Zweryfikowane', '#dff3e8', '#0b6b41'], none: ['Brak danych', '#eceef2', '#566170'] };
+    const m = M[st] || M.none;
+    return { text: m[0], style: 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:' + m[1] + ';color:' + m[2] };
+  }
+  empty() {
+    return { dbMissing: true, q: '', only: true, onSearch: () => {}, toggleOnly: () => {}, kpis: [], hasSearch: false, results: [], resultCount: 0, noResults: false, tabs: [], crumbs: [], levelTitle: '', countText: '', treemapOn: false, tmRows: [], noTiles: false, tableOn: true, gridStyle: '', codeHead: '', nameHead: '', sizeHead: '', cagrHead: '', sortCode: () => {}, sortName: () => {}, sortSize: () => {}, sortCagr: () => {}, rows: [], showEmpty: false, emptyText: '' };
+  }
+  renderVals() {
+    const DB = typeof window !== 'undefined' ? window.FlaglerDB : null;
+    if (!DB) return this.empty();
+    const db = DB.load();
+    const S = Object.assign({ path: [], q: '', only: false, tab: 'table', sortK: 'v', sortD: -1, focus: null, cmp: null, grp: 'all', val: 'all', gr: 'all', st: 'all', hasVal: false, hasFirms: false, flat: false }, this.state || {});
+    const fmt = DB.fmt;
+    const cmp = Array.isArray(S.cmp) ? S.cmp : DB.getCompare();
+    const setCmp = (ids) => { DB.setCompare(ids); this.setState({ cmp: ids }); };
+    const nodes = db.nodes;
+    const byId = {};
+    nodes.forEach((n) => { byId[n.id] = n; });
+    const kidsOf = (id) => nodes.filter((n) => n.parent === id);
+    const memo = {};
+    const inside = (n) => {
+      if (memo[n.id] !== undefined) return memo[n.id];
+      let c = 0;
+      kidsOf(n.id).forEach((k) => { if (k.p) c++; c += inside(k); });
+      memo[n.id] = c;
+      return c;
+    };
+    const go = (path, focus) => () => this.setState({ path, q: '', focus: focus || null });
+    const levels = ['Sekcje PKD', 'Działy PKD', 'Klasy PKD', 'Segmenty (własne)', 'Nisze (własne)'];
+
+    // path
+    const chain = [];
+    let list = S.flat ? nodes.slice() : nodes.filter((n) => !n.parent);
+    for (const id of (S.flat ? [] : S.path)) {
+      const f = list.find((x) => x.id === id);
+      if (!f) break;
+      chain.push(f);
+      list = kidsOf(f.id);
+    }
+    const depth = chain.length;
+    const idsPath = chain.map((c) => c.id);
+    const filterActive = S.only && !chain.some((c) => c.p);
+    const pathNames = (n) => { const a = []; let c = n.parent ? byId[n.parent] : null; let g = 0; while (c && g++ < 8) { a.unshift(c.name); c = c.parent ? byId[c.parent] : null; } return a.join(' › ') || 'najwyższy poziom'; };
+    const flatGo = (n) => () => { const a = []; let c = n; let g = 0; while (c && g++ < 8) { a.unshift(c.id); c = c.parent ? byId[c.parent] : null; } this.setState({ flat: false, path: a, q: '' }); };
+    const dcache = {};
+    const dOf = (x) => dcache[x.id] || (dcache[x.id] = DB.derive(db, x.id));
+    const firmNodes = {};
+    db.companies.forEach((c) => Object.keys(c.rev || {}).forEach((k) => { if ((DB.num(c.rev[k]) || 0) > 0) firmNodes[k] = true; }));
+    const fmemo = {};
+    const firmsIn = (n) => {
+      if (fmemo[n.id] !== undefined) return fmemo[n.id];
+      let r = !!firmNodes[n.id];
+      if (!r) kidsOf(n.id).forEach((k) => { if (!r && firmsIn(k)) r = true; });
+      fmemo[n.id] = r;
+      return r;
+    };
+    const extraPass = (x) => {
+      if (S.grp !== 'all' && DB.groupOf(db, x) !== S.grp) return false;
+      const d = dOf(x);
+      const sz = d.size;
+      if (S.hasVal && sz === null) return false;
+      if (S.val !== 'all') {
+        if (sz === null) return false;
+        if (S.val === 'gt1000' && !(sz > 1000)) return false;
+        if (S.val === 'm100' && !(sz >= 100 && sz <= 1000)) return false;
+        if (S.val === 'm10' && !(sz >= 10 && sz < 100)) return false;
+        if (S.val === 'lt10' && !(sz < 10)) return false;
+      }
+      if (S.gr !== 'all' && (d.cagr === null || d.cagr < parseFloat(S.gr))) return false;
+      if (S.st !== 'all') {
+        const stx = sz === null ? 'none' : d.sizeSt;
+        if (stx !== S.st) return false;
+      }
+      if (S.hasFirms && !firmsIn(x)) return false;
+      return true;
+    };
+    const visible = list.filter((x) => (!filterActive || x.p || inside(x) > 0) && extraPass(x));
+    const filtersOn = (S.grp !== 'all' ? 1 : 0) + (S.val !== 'all' ? 1 : 0) + (S.gr !== 'all' ? 1 : 0) + (S.st !== 'all' ? 1 : 0) + (S.hasVal ? 1 : 0) + (S.hasFirms ? 1 : 0) + (S.only ? 1 : 0);
+    const total = list.reduce((s, x) => s + (DB.num(x.v25) || 0), 0) || 1;
+    const max = Math.max(1, ...visible.map((x) => DB.num(x.v25) || 0));
+
+    const items = visible.map((x) => {
+      const d = DB.derive(db, x.id);
+      const kids = kidsOf(x.id).length;
+      const ins = inside(x);
+      let sub;
+      if (S.flat) sub = ['Sekcja', 'Dział', 'Klasa', 'Segment', 'Nisza'][Math.min(x.level, 4)] + ' · ' + pathNames(x);
+      else if (kids) sub = kids + ' pozycji w środku';
+      else if (x.level <= 1) sub = 'Podział PKD: do zaimportowania';
+      else if (x.level === 2) sub = 'Brak segmentów własnych';
+      else if (x.level === 3) sub = 'Nie rozbito na nisze';
+      else sub = 'Najniższy poziom';
+      return { x, d, kids, ins, sub, size: DB.num(x.v25), cagr: d.cagr };
+    });
+    const dir = S.sortD;
+    items.sort((a, b) => {
+      if (S.sortK === 'n') return a.x.name.localeCompare(b.x.name, 'pl') * dir;
+      if (S.sortK === 'c') return String(a.x.code).localeCompare(String(b.x.code), 'pl', { numeric: true }) * dir;
+      if (S.sortK === 'g') { if (a.cagr === null && b.cagr === null) return 0; if (a.cagr === null) return 1; if (b.cagr === null) return -1; return (a.cagr - b.cagr) * dir; }
+      return ((a.size || 0) - (b.size || 0)) * dir;
+    });
+
+    const gridStyle = 'display:grid;grid-template-columns:64px 96px minmax(0,1.5fr) 120px 100px 150px 170px 90px;gap:12px;align-items:center';
+    const rows = (S.flat ? items.slice(0, 40) : items).map((it) => {
+      const st = this.chip(it.size === null ? 'none' : it.d.sizeSt);
+      const par = S.flat && it.x.parent && byId[it.x.parent] ? DB.num(byId[it.x.parent].v25) : null;
+      const denom = S.flat ? par : total;
+      const sh = it.size === null || !denom ? null : 100 * it.size / denom;
+      return {
+        code: it.x.code, name: it.x.name, sub: it.sub,
+        sizeText: it.size === null ? 'n/d' : fmt(it.size, 2) + ' mld zł',
+        cagrText: it.cagr === null ? 'n/d' : '+' + fmt(it.cagr, 1) + '%',
+        shareText: sh === null ? 'n/d' : fmt(sh, 1) + '%',
+        barStyle: 'height:5px;border-radius:3px;background:#9db6f5;width:' + (sh === null ? 0 : Math.max(2, Math.round(S.flat ? Math.min(100, sh) : 100 * it.size / max))) + '%',
+        statusText: st.text, statusStyle: st.style,
+        rowStyle: gridStyle + ';padding:12px 8px;border-bottom:1px solid #edf0f5;background:' + (S.focus === it.x.id ? '#fff8e1' : 'transparent'),
+        inCmp: cmp.includes(it.x.id), cmpLabel: 'Porównaj: ' + it.x.name,
+        toggleCmp: () => setCmp(cmp.includes(it.x.id) ? cmp.filter((z) => z !== it.x.id) : (cmp.length >= 5 ? cmp : cmp.concat([it.x.id]))),
+        canDrill: it.kids > 0 || S.flat, cannotDrill: it.kids === 0 && !S.flat, pick: S.flat ? flatGo(it.x) : go(idsPath.concat([it.x.id])),
+        hasProfile: !!it.x.p, onOpen: () => DB.setSelected(it.x.id), profileInside: !it.x.p && it.ins > 0, noProfile: !it.x.p && it.ins === 0,
+        insideText: it.ins === 1 ? '1 w środku' : it.ins + ' w środku'
+      };
+    });
+
+    // KPI
+    const sections = nodes.filter((n) => !n.parent);
+    const sumSections = sections.reduce((s, n) => s + (DB.num(n.v25) || 0), 0);
+    const withProfile = sections.filter((n) => n.p || inside(n) > 0).length;
+    const profiles = nodes.filter((n) => n.p).length;
+    const own = nodes.filter((n) => n.level >= 3).length;
+    const k = (label, value, unit, st, sub) => { const c = this.chip(st); return { label, value, unit, statusText: c.text, statusStyle: c.style, sub }; };
+    const sectionStatus = DB.minStatus(sections.map((n) => DB.eff(n.status, n.link)));
+    const kpis = [
+      k('Wartość sekcji PKD (suma)', fmt(sumSections, 0), 'mld zł', sectionStatus, 'suma sekcji, nie TAM'),
+      k('Sekcje z profilem', withProfile + ' z ' + sections.length, '', 'none', 'pokrycie badań'),
+      k('Gotowe profile rynków', String(profiles), '', 'none', 'otwierane z tabeli'),
+      k('Segmenty i nisze własne', String(own), '', 'none', 'dodane poniżej klas PKD')
+    ];
+    kpis[1].statusText = 'Własne dane'; kpis[2].statusText = 'Własne dane'; kpis[3].statusText = 'Własne dane';
+    const ownStyle = 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#e8eeff;color:#1a43bd';
+    kpis[1].statusStyle = ownStyle; kpis[2].statusStyle = ownStyle; kpis[3].statusStyle = ownStyle;
+
+    // search
+    const q = (S.q || '').trim().toLowerCase();
+    const hasSearch = q.length > 0;
+    let results = [];
+    if (hasSearch) {
+      const pathOf = (n) => { const a = []; let c = n.parent ? byId[n.parent] : null; let g = 0; while (c && g++ < 8) { a.unshift(c); c = c.parent ? byId[c.parent] : null; } return a; };
+      results = nodes.filter((n) => (n.name.toLowerCase().includes(q) || String(n.code).toLowerCase().includes(q)) && (S.grp === 'all' || DB.groupOf(db, n) === S.grp)).slice(0, 8).map((n) => {
+        const anc = pathOf(n);
+        return { name: n.name, pathText: (anc.length ? anc.map((a) => a.name).join(' › ') : 'Sekcja PKD') + (n.code && n.code !== '—' ? ' · ' + n.code : ''), pick: go(anc.map((a) => a.id), n.id) };
+      });
+    }
+
+    // crumbs
+    const crumbStyle = (on) => 'font-size:13px;cursor:pointer;border:0;background:transparent;padding:4px 6px;border-radius:6px;color:' + (on ? '#1f4fd8' : '#14181f') + ';font-weight:' + (on ? 500 : 600);
+    const crumbs = [{ label: 'Wszystkie sekcje', go: go([]), sep: chain.length ? '›' : '', style: crumbStyle(chain.length > 0) }].concat(chain.map((c, i) => ({
+      label: (c.code && c.code !== '—' ? c.code + ' · ' : '') + c.name, go: go(idsPath.slice(0, i + 1)), sep: i < chain.length - 1 ? '›' : '', style: crumbStyle(i < chain.length - 1)
+    })));
+
+    // treemap
+    const treemapOn = S.tab === 'treemap' && !S.flat;
+    const tmRows = [];
+    if (treemapOn) {
+      const its = items.slice().sort((a, b) => (b.size || 0) - (a.size || 0)).filter((i) => i.size);
+      const tot = its.reduce((s, i) => s + i.size, 0) || 1;
+      const H = 380;
+      const raw = [];
+      let cur = [], sum = 0;
+      its.forEach((i) => {
+        cur.push(i); sum += i.size;
+        if (sum >= tot / 3 && raw.length < 2) { raw.push({ items: cur, sum }); cur = []; sum = 0; }
+      });
+      if (cur.length) raw.push({ items: cur, sum });
+      raw.forEach((rw) => {
+        tmRows.push({
+          style: 'display:flex;gap:4px;margin-bottom:4px;height:' + Math.max(64, Math.round(H * rw.sum / tot)) + 'px',
+          tiles: rw.items.map((i) => {
+            const rel = i.size / rw.sum;
+            const prof = i.x.p || i.ins > 0;
+            const show = rel >= 0.08;
+            return {
+              name: show ? i.x.name : '', sizeText: show ? fmt(i.size, 1) + ' mld zł · ' + fmt(100 * i.size / tot, 1) + '%' : '',
+              title: i.x.name + ' · ' + fmt(i.size, 2) + ' mld zł',
+              style: 'flex:' + i.size + ' 1 0;min-width:0;overflow:hidden;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:8px;box-sizing:border-box;border:1px solid ' + (prof ? '#9db6f5' : '#d5d9e0') + ';background:' + (prof ? '#dfe9ff' : '#eceef2') + ';color:#14181f',
+              nameStyle: 'font-size:13px;font-weight:600;line-height:1.3;overflow:hidden', sizeStyle: 'font-size:12px;color:#3a424f',
+              pick: go(idsPath.concat([i.x.id]))
+            };
+          })
+        });
+      });
+    }
+
+    const arrow = (kk) => (S.sortK === kk ? (S.sortD === 1 ? ' ↑' : ' ↓') : '');
+    const sortBy = (kk) => () => this.setState({ sortK: kk, sortD: S.sortK === kk ? -S.sortD : (kk === 'v' || kk === 'g' ? -1 : 1) });
+    let emptyText = '';
+    if (rows.length === 0) {
+      emptyText = list.length === 0
+        ? 'Ta pozycja nie ma jeszcze podziału na niższy poziom. Podział PKD zostanie zaimportowany, a segmenty i nisze dodasz w tabeli Wprowadzania danych.'
+        : 'Żadna pozycja nie spełnia aktywnych filtrów (' + filtersOn + '). Poluzuj je albo użyj „Wyczyść filtry”.';
+    }
+    const tabStyle = (on) => 'padding:10px 16px;border:0;background:transparent;cursor:pointer;font-size:14px;font-weight:' + (on ? 600 : 500) + ';color:' + (on ? '#1a43bd' : '#3a424f') + ';border-bottom:3px solid ' + (on ? '#1f4fd8' : 'transparent') + ';margin-bottom:-1px';
+    const lvl = list.length ? list[0].level : Math.min(depth, 4);
+    return {
+      dbMissing: false, q: S.q, only: S.only,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      toggleOnly: () => this.setState({ only: !S.only }),
+      kpis, hasSearch, results, resultCount: results.length, noResults: hasSearch && results.length === 0,
+      tabs: [{ label: 'Struktura rynku', selected: S.tab === 'table', pick: () => this.setState({ tab: 'table' }), style: tabStyle(S.tab === 'table') }, { label: 'Treemap', selected: S.tab === 'treemap', pick: () => this.setState({ tab: 'treemap' }), style: tabStyle(S.tab === 'treemap') }],
+      crumbs,
+      levelTitle: S.flat ? 'Wszystkie poziomy hierarchii' : levels[Math.min(lvl, 4)] + (depth > 0 ? ' w: ' + chain[chain.length - 1].name : ''),
+      flat: S.flat, toggleFlat: () => this.setState({ flat: !S.flat, path: [], tab: 'table', q: '' }), shareHead: S.flat ? 'Udział w rodzicu' : 'Udział w poziomie',
+      countText: 'Pokazano ' + (S.flat ? Math.min(40, visible.length) : visible.length) + ' z ' + list.length + (S.flat && visible.length > 40 ? ' (pierwsze 40 według sortowania, zawęź filtrami)' : '') +(visible.length < list.length ? ' (aktywne filtry: ' + filtersOn + ')' : ''),
+      treemapOn, tmRows, noTiles: treemapOn && tmRows.length === 0, tableOn: !treemapOn,
+      gridStyle, codeHead: 'Kod' + arrow('c'), nameHead: 'Nazwa' + arrow('n'), sizeHead: 'Wartość 2025' + arrow('v'), cagrHead: 'CAGR 20–25' + arrow('g'),
+      sortCode: sortBy('c'), sortName: sortBy('n'), sortSize: sortBy('v'), sortCagr: sortBy('g'),
+      rows, showEmpty: rows.length === 0, emptyText,
+      groups: [{ id: 'all', label: 'Wszystkie', count: sections.length }].concat(DB.GROUPS.map((g) => ({ id: g.id, label: g.label, count: sections.filter((s) => DB.groupOf(db, s) === g.id).length }))).map((g) => ({
+        label: g.label, count: g.count,
+        style: 'font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;cursor:pointer;border:1px solid ' + (S.grp === g.id ? '#1f4fd8' : '#c9ced6') + ';background:' + (S.grp === g.id ? '#e8eeff' : '#fff') + ';color:' + (S.grp === g.id ? '#1a43bd' : '#14181f'),
+        pick: () => this.setState({ grp: g.id, path: [], q: '' })
+      })),
+      val: S.val, gr: S.gr, st: S.st, hasVal: S.hasVal, hasFirms: S.hasFirms,
+      onVal: (e) => this.setState({ val: e.target.value }), onGr: (e) => this.setState({ gr: e.target.value }), onSt: (e) => this.setState({ st: e.target.value }),
+      toggleHasVal: () => this.setState({ hasVal: !S.hasVal }), toggleHasFirms: () => this.setState({ hasFirms: !S.hasFirms }),
+      filtersOn, filtersText: filtersOn === 0 ? 'brak aktywnych filtrów' : 'aktywnych filtrów: ' + filtersOn,
+      clearFilters: () => this.setState({ grp: 'all', val: 'all', gr: 'all', st: 'all', hasVal: false, hasFirms: false, only: false }),
+      cmpCount: cmp.length, cmpEmpty: cmp.length === 0, clearCmp: () => setCmp([]),
+      cmpChips: cmp.filter((cid) => byId[cid]).map((cid) => ({ label: byId[cid].name, aria: 'Usuń z porównania: ' + byId[cid].name, remove: () => setCmp(cmp.filter((z) => z !== cid)) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
