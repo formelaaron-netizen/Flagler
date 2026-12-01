@@ -44,6 +44,14 @@ function exportFlaglerDb(db) {
       fcg: fco && fco.value !== null ? str(fco.value) : '', bar: mn.barriers !== undefined ? String(mn.barriers) : '',
       p: !!sg.is_profiled, yLatest: v25o ? +v25o.period : null
     };
+    // Rzeczywiste (nie-DEMO) obserwacje w PLN i liczbach do pokazania w UI. Kwoty w EUR nie wychodzą do klienta.
+    const real = {};
+    list.forEach((o) => {
+      if (o.src_name === 'Dane demonstracyjne makiety (nie fakty)' || /^DEMO:/.test(o.definition_note || '')) return;
+      if (o.metric_id === 'eu_turnover' || o.metric_id === 'eu_value_added' || o.metric_id === 'eu27_turnover' || o.metric_id === 'eu27_value_added' || o.metric_id === 'fx_eur_pln') return;
+      (real[o.metric_id] = real[o.metric_id] || []).push({ period: o.period, value: o.value, status: o.status, source: o.src_name || '', url: o.src_url || '', locator: o.source_locator || '', note: o.definition_note || '' });
+    });
+    if (Object.keys(real).length) node.real = real;
     if (sg.aliases) { try { node.aliases = JSON.parse(sg.aliases).join(', '); } catch (e) { node.aliases = sg.aliases; } }
     const srcObs = v25o || v20o;
     if (srcObs && srcObs.src_name && srcObs.src_name !== 'Dane demonstracyjne makiety (nie fakty)') {
