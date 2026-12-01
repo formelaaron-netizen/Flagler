@@ -1,0 +1,3 @@
+{ "name": "flagler-backend", "version": "0.1.0", "private": true, "type": "commonjs",
+  "scripts": { "test": "node --test test/*.test.js", "start": "node src/server.js", "seed": "node src/seed.js", "import": "node src/importers/run.js" },
+  "engines": { "node": ">=22" } }
