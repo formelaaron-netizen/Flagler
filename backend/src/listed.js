@@ -139,7 +139,7 @@ function handle(ctx) {
     if (q) list = list.filter((s) => s.name.toLowerCase().includes(q));
     if (seg) list = list.filter((s) => (all[s.id].group || '') === seg);
     const key = { revenue: 'revenue_mln', margin: 'ebitda_margin_pct', growth: 'growth_pct' }[sort];
-    if (key) list.sort((a, b) => (b[key] === null) - (a[key] === null) || (b[key] - a[key]) || a.name.localeCompare(b.name, 'pl'));
+    if (key) list.sort((a, b) => (a[key] === null) - (b[key] === null) || (b[key] - a[key]) || a.name.localeCompare(b.name, 'pl'));
     else list.sort((a, b) => a.name.localeCompare(b.name, 'pl'));
     return send(res, 200, {
       total: list.length, companies: list.slice(0, 500),
