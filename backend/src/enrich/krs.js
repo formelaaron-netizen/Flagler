@@ -5,6 +5,7 @@ const BASE = 'https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/';
 
 const code = (p) => p.kodDzial + '.' + p.kodKlasa + '.' + p.kodPodklasa;
 function parseKrs(text) {
+  if (!text || !text.trim()) return null; // HTTP 204: brak aktualnego odpisu w rejestrze przedsiębiorców
   const j = JSON.parse(text);
   const od = j.odpis; if (!od) return null;
   const d = od.dane || {};

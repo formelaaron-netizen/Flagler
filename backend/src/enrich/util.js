@@ -16,7 +16,7 @@ async function getCached(url, tag, opts) {
   const text = await res.text();
   if (!res.ok) { const e = new Error('HTTP ' + res.status + ' ' + url); e.status = res.status; throw e; }
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(file, text);
+  if (text.trim()) fs.writeFileSync(file, text);
   if (o.delayMs) await sleep(o.delayMs);
   return { text, cached: false, file, hash: crypto.createHash('sha256').update(text).digest('hex') };
 }

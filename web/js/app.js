@@ -5,13 +5,14 @@ const ROUTES = [
   { re: /^\/?$/, key: 'pulpit', mod: () => import('./views/pulpit.js') },
   { re: /^\/mapa(?:\/(.+))?$/, key: 'mapa', mod: () => import('./views/mapa.js') },
   { re: /^\/rynek(?:\/(.+))?$/, key: 'rynek', mod: () => import('./views/rynek.js') },
+  { re: /^\/gielda(?:\/(.+))?$/, key: 'gielda', mod: () => import('./views/gielda.js') },
   { re: /^\/zrodla$/, key: 'zrodla', mod: () => import('./views/zrodla.js') },
   { re: /^\/porownanie$/, key: 'porownanie', mod: () => import('./views/porownanie.js') },
   { re: /^\/zapis$/, key: 'zapis', mod: () => import('./views/zapis.js') }
 ];
 const NAV = [
   ['Odkrywaj', [['pulpit', '#/', 'Pulpit'], ['mapa', '#/mapa', 'Mapa rynków']]],
-  ['Analizuj', [['rynek', null, 'Profil rynku'], ['porownanie', '#/porownanie', 'Porównanie']]],
+  ['Analizuj', [['rynek', null, 'Profil rynku'], ['gielda', '#/gielda', 'Spółki giełdowe'], ['porownanie', '#/porownanie', 'Porównanie']]],
   ['Zaufanie', [['zrodla', '#/zrodla', 'Źródła i dowody']]],
   ['Dostęp', [['zapis', '#/zapis', 'Lista oczekujących']]]
 ];
