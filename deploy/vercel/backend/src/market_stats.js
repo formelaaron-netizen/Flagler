@@ -16,7 +16,8 @@ const KPI = [
   { id: 'personnel_cost_pln', label: 'Koszty osobowe', unit: 'mln zł', digits: 0 },
   { id: 'avg_revenue_per_firm_pln', label: 'Średni przychód na firmę', unit: 'mln zł', digits: 2 },
   { id: 'revenue_per_employee_pln', label: 'Przychód na pracującego', unit: 'tys. zł', digits: 0 },
-  { id: 'avg_wage_pln', label: 'Średnie wynagrodzenie roczne', unit: 'zł', digits: 0 },
+  { id: 'avg_wage_pln', label: 'Przeciętne wynagrodzenie miesięczne (szacunek)', unit: 'zł', digits: 0, note: 'płace ogółem / pracujący / 12; w liczniku są też właściciele, więc to zaniżenie' },
+  { id: 'labour_cost_per_employee_pln', label: 'Koszt pracy na pracującego', unit: 'tys. zł', digits: 1, note: 'koszty osobowe / pracujący, rocznie; to nie jest wynagrodzenie brutto' },
   { id: 'margin_proxy_pct', label: 'Marża operacyjna (proxy)', unit: '%', digits: 1, note: 'nadwyżka operacyjna brutto / obrót, to nie EBITDA' },
   { id: 'gor_pct', label: 'Nadwyżka operacyjna brutto / obrót', unit: '%', digits: 1, note: 'to nie EBITDA' }
 ];

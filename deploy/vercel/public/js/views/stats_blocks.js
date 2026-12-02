@@ -2,7 +2,7 @@
 import { h, svg, card, badge, demoBadge, note, link, ext } from '../ui.js';
 import { fmt } from '../model.js';
 
-const KPI_TILES = ['entities_count', 'turnover_pln', 'avg_revenue_per_firm_pln', 'revenue_per_employee_pln', 'avg_wage_pln', 'margin_proxy_pct'];
+const KPI_TILES = ['entities_count', 'turnover_pln', 'avg_revenue_per_firm_pln', 'revenue_per_employee_pln', 'avg_wage_pln', 'labour_cost_per_employee_pln', 'margin_proxy_pct'];
 const SIZE_COLORS = ['#abbff3', '#86a0ee', '#3d68e0', '#1a43bd'];
 const SIZE_LABELS = { size_micro_pct: 'mikro', size_small_pct: 'małe', size_medium_pct: 'średnie', size_large_pct: 'duże' };
 
@@ -12,7 +12,8 @@ export function money(metric, v, digits) {
   if (metric === 'turnover_pln' || metric === 'value_added_pln' || metric === 'personnel_cost_pln') return v >= 1000 ? fmt(v / 1000, 1) + ' mld zł' : fmt(v, 0) + ' mln zł';
   if (metric === 'avg_revenue_per_firm_pln') return fmt(v, v < 10 ? 2 : 1) + ' mln zł';
   if (metric === 'revenue_per_employee_pln') return fmt(v, 0) + ' tys. zł';
-  if (metric === 'avg_wage_pln') return fmt(v, 0) + ' zł rocznie';
+  if (metric === 'avg_wage_pln') return fmt(v, 0) + ' zł mies.';
+  if (metric === 'labour_cost_per_employee_pln') return fmt(v, 1) + ' tys. zł rocznie';
   if (metric === 'entities_count') return fmt(v, 0);
   if (/_pct$/.test(metric)) return fmt(v, digits === undefined ? 1 : digits) + '%';
   return fmt(v, digits === undefined ? 1 : digits);
