@@ -66,3 +66,25 @@ Dane o technologiach (np. wykorzystanie chmury, AI, e-commerce, ERP w przedsięb
 - Czy wartość rynku w produkcie ma być obrotem SBS (Eurostat) czy przychodami GUS? To zmienia, które metryki UI pokazuje jako główne.
 - Czy deflować CAGR (CPI) i przeliczać w stałym kursie, czy zostać przy nominalnym z jawnym opisem?
 - Jak pokazywać działy bez danych (10 z 88)?
+
+## Płace wg działów PKD (GUS BDL) i koszt pracy na pracującego (2026-12-02)
+
+**Źródło:** BDL, temat `P2869` (strukturalna statystyka przedsiębiorstw wg PKD 2007, jednostki lokalne): 288 zmiennych = 96 sekcji i działów × 3 wskaźniki
+("jednostki lokalne", "płace i wynagrodzenia" w tys. zł, "liczba osób pracujących" w osobach). Dane roczne, lata 2008–2024, Polska.
+Importer: `cd backend && node src/importers/run.js --only wages` (wznawialny, cache w `backend/data/raw/bdl-wages-*`).
+
+**Nie znalazłem w BDL zmiennej "przeciętne wynagrodzenie" wg działów PKD.** Istnieje tylko wg klas wielkości firm (P2303, P2895, P2898). Dlatego
+`avg_wage_pln` jest OBLICZONE: płace i wynagrodzenia ogółem × 1000 / liczba osób pracujących / 12 (zł miesięcznie, status `est`).
+Ograniczenie: dzielnik obejmuje wszystkich pracujących (także właścicieli), więc wynik jest niższy niż przeciętne wynagrodzenie brutto wg GUS
+(przykład 2024: weterynaria 3 932 zł, oprogramowanie J62 8 815 zł, gastronomia I56 4 060 zł). Nie porównywać wprost z oficjalnymi statystykami płac.
+
+**Pokrycie:** płace i pracujący dla wszystkich 96 sekcji i działów; `avg_wage_pln` dla 96 segmentów (lata zależnie od dostępności).
+Flagi BDL: `attrId 91` (x, tajemnica statystyczna) zapisane jako NULL (86 komórek); `attrId 11` (M, zmiany metodologiczne) zapisane z wartością i notą o przerwie
+w serii (150 komórek; nota trafia też do obliczonej płacy). Nie liczyć wzrostu płac przez rok z flagą M bez ostrzeżenia.
+
+**Limity API:** listing zmiennych 3 zapytania + 192 zapytania o dane + 14 ponowień po przejściowych błędach HTTP 500 (BDL zwracał 500 dla 14 zmiennych,
+przy ponownej próbie odpowiedziały). Łącznie ok. 215 zapytań w tej sesji; nie napotkano 429. Anonimowy limit: 100/15 min, 1000/12 h (nagłówek `X-Rate-Limit` pokazywał limit 7-dniowy z zapasem).
+
+**Koszt pracy na pracującego (Eurostat, bez nowych zapytań):** `labour_cost_per_employee_pln` = koszty świadczeń pracowniczych (PLN) × 1000 / pracujący SBS,
+tys. zł rocznie, status `est`, lineage w `source_locator`. 94 segmenty, lata 2021–2024. To koszt pracodawcy na pracującego, a nie wynagrodzenie brutto.
+Uwaga: `GET /api/market-stats/:id` nie pokazuje jeszcze tej metryki w kafelkach (pokazuje `avg_wage_pln`).

@@ -1,0 +1,8 @@
+{"_uwaga":"SYNTETYCZNE: kształt odpowiedzi BDL variables?subject-id=P2869, wartości wymyślone do testów","results":[
+{"id":9001,"subjectId":"P2869","n1":"płace i wynagrodzenia","n2":"Sekcja M dział 75","measureUnitName":"tys. zł"},
+{"id":9002,"subjectId":"P2869","n1":"liczba osób pracujących","n2":"Sekcja M dział 75","measureUnitName":"osoba"},
+{"id":9003,"subjectId":"P2869","n1":"jednostki lokalne","n2":"Sekcja M dział 75","measureUnitName":"-"},
+{"id":9004,"subjectId":"P2869","n1":"płace i wynagrodzenia","n2":"Sekcja M","measureUnitName":"tys. zł"},
+{"id":9005,"subjectId":"P2869","n1":"liczba osób pracujących","n2":"Sekcja M","measureUnitName":"osoba"},
+{"id":9006,"subjectId":"P2869","n1":"płace i wynagrodzenia","n2":"Sekcja U dział 99","measureUnitName":"tys. zł"}
+],"links":{}}

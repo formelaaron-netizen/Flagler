@@ -1,9 +1,9 @@
 'use strict';
-// Użycie: node src/importers/run.js [--only bdl|eurostat|nbp|csv] [--db plik.sqlite]
+// Użycie: node src/importers/run.js [--only bdl|eurostat|nbp|macro|wages|csv] [--db plik.sqlite]
 // Kolejność: eurostat -> nbp (potrzebuje obrotu Eurostat) -> bdl -> csv. Idempotentne.
 const D = require('../db');
-const ORDER = ['eurostat', 'nbp', 'macro', 'bdl', 'csv', 'esef', 'ict'];  // esef tylko z --only esef (ok. 880 raportów, wolne)
-const MOD = { eurostat: './eurostat', nbp: './nbp', macro: './macro', bdl: './bdl', csv: './csv_manual', esef: './esef', ict: './ict' };
+const ORDER = ['eurostat', 'nbp', 'macro', 'wages', 'bdl', 'csv', 'esef', 'ict'];  // esef tylko z --only esef (ok. 880 raportów, wolne)
+const MOD = { eurostat: './eurostat', nbp: './nbp', macro: './macro', wages: './wages', bdl: './bdl', csv: './csv_manual', esef: './esef', ict: './ict' };
 
 async function main() {
   const a = process.argv.slice(2);
