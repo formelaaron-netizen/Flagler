@@ -107,6 +107,9 @@ async function main() {
   const log = (m) => console.log(m);
   await applyMigrations(ref, log);
   if (a.includes('--schema-only')) return;
+  // Kopiowanie danych z pliku SQLite to tryb historyczny (pierwsza migracja). Dane publiczne importujemy teraz przez
+  // src/pg/import_supabase.js (Supabase jako jedyne źródło prawdy, numery nadaje baza). Ten tryb wymaga jawnej flagi.
+  if (!a.includes('--legacy-copy')) throw new Error('Kopiowanie danych z SQLite jest wyłączone. Użyj src/pg/import_supabase.js (albo --legacy-copy, jeśli naprawdę wiesz, co robisz).');
   const sqlite = new DatabaseSync(file, { readOnly: true });
   const res = await copyData(ref, sqlite, { tables }, log);
   const bad = Object.entries(res).filter(([, v]) => typeof v === 'object' && v.postgres < v.sqlite);

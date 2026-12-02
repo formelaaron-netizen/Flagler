@@ -34,15 +34,9 @@ async function fetchAll(base, key, table, order, f) {
   }
 }
 
-// Zwraca bazę SQLite w pamięci z danymi publicznymi. Rzuca błąd, gdy któraś tabela się nie pobierze.
-async function hydrate(opts) {
-  const o = opts || {};
-  const base = o.url || process.env.SUPABASE_URL, key = o.key || process.env.SUPABASE_ANON_KEY;
-  if (!base || !key) throw new Error('Brak SUPABASE_URL lub SUPABASE_ANON_KEY');
-  const f = o.fetch || fetch;
-  const started = Date.now();
-  const data = await Promise.all(PUBLIC_TABLES.map((t) => fetchAll(base, key, t.name, t.order, f)));
-  const db = D.open(':memory:');
+// Buduje bazę SQLite (w pamięci albo w pliku) z pobranych wierszy tabel publicznych: data[i] odpowiada PUBLIC_TABLES[i].
+function buildDb(data, file) {
+  const db = D.open(file || ':memory:');
   migrate(db);
   // Tabele tożsamości i PKD spółek (w SQLite tworzone przez moduł enrich, którego nie ma w paczce Vercel).
   db.exec(`CREATE TABLE IF NOT EXISTS company_identity (company_id TEXT PRIMARY KEY, lei TEXT, krs TEXT, nip TEXT, regon TEXT, legal_name TEXT,
@@ -66,7 +60,19 @@ async function hydrate(opts) {
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
   db.exec('PRAGMA foreign_keys = ON');
+  return { db, counts };
+}
+
+// Zwraca bazę SQLite w pamięci z danymi publicznymi (Data API, klucz publiczny). Rzuca błąd, gdy któraś tabela się nie pobierze.
+async function hydrate(opts) {
+  const o = opts || {};
+  const base = o.url || process.env.SUPABASE_URL, key = o.key || process.env.SUPABASE_ANON_KEY;
+  if (!base || !key) throw new Error('Brak SUPABASE_URL lub SUPABASE_ANON_KEY');
+  const f = o.fetch || fetch;
+  const started = Date.now();
+  const data = await Promise.all(PUBLIC_TABLES.map((t) => fetchAll(base, key, t.name, t.order, f)));
+  const { db, counts } = buildDb(data);
   return { db, counts, ms: Date.now() - started };
 }
 
-module.exports = { hydrate, PUBLIC_TABLES };
+module.exports = { hydrate, buildDb, PUBLIC_TABLES };
