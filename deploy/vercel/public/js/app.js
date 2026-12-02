@@ -3,7 +3,7 @@ import { getDb, getMe } from './api.js';
 import { consumeRedirect, currentUser } from './sb.js';
 
 const ROUTES = [
-  { re: /^\/(?:start)?$/, key: 'pulpit', mod: () => import('./views/pulpit.js') },
+  { re: /^\/start$/, key: 'pulpit', mod: () => import('./views/pulpit.js') },
   { re: /^\/mapa(?:\/(.+))?$/, key: 'mapa', mod: () => import('./views/mapa.js') },
   { re: /^\/rynek(?:\/(.+))?$/, key: 'rynek', mod: () => import('./views/rynek.js') },
   { re: /^\/gielda(?:\/(.+))?$/, key: 'gielda', mod: () => import('./views/gielda.js') },
@@ -11,11 +11,13 @@ const ROUTES = [
   { re: /^\/porownanie$/, key: 'porownanie', mod: () => import('./views/porownanie.js') },
   { re: /^\/kapital$/, key: 'kapital', mod: () => import('./views/kapital.js') },
   { re: /^\/firma$/, key: 'firma', mod: () => import('./views/firma.js') },
+  { re: /^\/(?:potencjal)?$/, key: 'potencjal', mod: () => import('./views/potencjal.js') },
   { re: /^\/zapis$/, key: 'zapis', mod: () => import('./views/zapis.js') }
 ];
 // Nawigacja według zadań użytkownika (nie według źródeł danych). Ikony: proste ścieżki SVG 24×24.
 const ICON = {
   firma: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4',
+  potencjal: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
   pulpit: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
   mapa: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   rynek: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
@@ -26,12 +28,13 @@ const ICON = {
 };
 const NAV = [
   ['Twoja firma', [['firma', '#/firma', 'Moja firma']]],
-  ['Rynki', [['pulpit', '#/start', 'Start'], ['mapa', '#/mapa', 'Przegląd rynków'], ['rynek', null, 'Profil rynku'], ['porownanie', '#/porownanie', 'Porównanie rynków']]],
+  ['Rynki', [['potencjal', '#/potencjal', 'Mapa potencjału'], ['mapa', '#/mapa', 'Przegląd rynków'], ['rynek', null, 'Profil rynku'], ['porownanie', '#/porownanie', 'Porównanie rynków']]],
   ['Konkurencja i kapitał', [['gielda', '#/gielda', 'Spółki giełdowe'], ['kapital', '#/kapital', 'Kapitał VC']]],
   ['Zaufanie', [['zrodla', '#/zrodla', 'Źródła danych']]]
 ];
 const GROUP_OF = {}; NAV.forEach(([g, items]) => items.forEach(([k]) => { GROUP_OF[k] = g; }));
 let me = null;
+let lastPath = null;
 
 function icon(k) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -52,13 +55,14 @@ function renderNav(active) {
 
 async function route() {
   let path = (location.hash || '#/').slice(1) || '/';
-  // Strona startowa: dla zalogowanego jego firma, dla gościa przegląd rynków.
-  if (path === '/' && currentUser()) { history.replaceState(null, '', '#/firma'); path = '/firma'; }
+  // Strona startowa: Mapa potencjału (centralne pytanie: gdzie jest największy potencjał).
   const main = document.getElementById('main');
   let hit = null, m = null;
   for (const r of ROUTES) { m = path.match(r.re); if (m) { hit = r; break; } }
   renderNav(hit ? hit.key : '');
-  main.replaceChildren(loading());
+  // Ponowne renderowanie tej samej strony (filtry, zakładki): bez ekranu ładowania i bez przewijania na górę.
+  const samePage = path === lastPath; lastPath = path;
+  if (!samePage) main.replaceChildren(loading());
   if (!hit) { main.replaceChildren(h('h1', null, 'Nie ma takiej strony'), h('p', null, link('#/', 'Wróć na Pulpit'))); return; }
   try {
     const [mod, db] = await Promise.all([hit.mod(), hit.key === 'zapis' ? Promise.resolve(null) : getDb()]);
@@ -68,8 +72,7 @@ async function route() {
     if (h1 && GROUP_OF[hit.key] && !node.querySelector('.eyebrow')) h1.parentNode.insertBefore(h('span', { class: 'eyebrow' }, GROUP_OF[hit.key]), h1);
     main.replaceChildren(node);
     document.title = (node.dataset && node.dataset.title ? node.dataset.title + ' | ' : '') + 'Flagler';
-    main.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    if (!samePage) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   } catch (e) {
     main.replaceChildren(h('h1', null, 'Nie udało się wczytać widoku'), note('err', e.message || String(e)),
       h('button', { class: 'btn', type: 'button', onClick: () => { location.reload(); } }, 'Spróbuj ponownie'));

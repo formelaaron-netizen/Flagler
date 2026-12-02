@@ -17,14 +17,14 @@ const TABLES = [
   { name: 'segment', pk: ['id'], order: 'level, rowid' },
   { name: 'segment_code_binding', pk: ['segment_id', 'classification_id', 'code'] },
   { name: 'metric', pk: ['id'] },
-  { name: 'source_document', pk: ['id'], identity: true },
+  { name: 'source_document', pk: ['id'], identity: true, key: ['name'] },
   { name: 'company', pk: ['id'] },
   { name: 'company_identity', pk: ['company_id'] },
   { name: 'company_pkd', pk: ['company_id', 'classification_id', 'code'] },
-  { name: 'observation', pk: ['id'], identity: true },
+  { name: 'observation', pk: ['id'], identity: true, key: ['segment_id', 'company_id', 'metric_id', 'period'] },
   { name: 'manual_input', pk: ['segment_id', 'key'] },
-  { name: 'capital_investment', pk: ['id'], identity: true },
-  { name: 'edit_log', pk: ['id'], identity: true }
+  { name: 'capital_investment', pk: ['id'], identity: true, key: ['country', 'stage', 'period', 'measure'] },
+  { name: 'edit_log', pk: ['id'], identity: true, insertOnly: true }
 ];
 
 async function sql(ref, query, opts) {
@@ -76,7 +76,20 @@ async function copyData(ref, sqlite, opts, log) {
     const cols = sqlite.prepare('PRAGMA table_info("' + t.name + '")').all().map((c) => c.name).filter((c) => pgCols[t.name] && pgCols[t.name].has(c));
     const rows = sqlite.prepare('SELECT ' + cols.map((c) => '"' + c + '"').join(', ') + ' FROM "' + t.name + '" ORDER BY ' + (t.order || 'rowid')).all();
     const batch = o.batch || 400;
-    for (let i = 0; i < rows.length; i += batch) await sql(ref, upsertSql(t.name, cols, t.pk, rows.slice(i, i + batch).map((r) => Object.assign({}, r))));
+    for (let i = 0; i < rows.length; i += batch) {
+      const part = rows.slice(i, i + batch).map((r) => Object.assign({}, r));
+      // Ochrona przed kolizją: do Supabase piszą też inne procesy (np. sesje badawcze). Jeśli rekord o tym samym id
+      // opisuje coś innego (inna nazwa źródła, inna metryka/okres), przerywamy zamiast nadpisywać cudze dane.
+      if (t.key) {
+        const ids = part.map((r) => Number(r.id)).filter(Number.isFinite);
+        const existing = ids.length ? await sql(ref, 'SELECT id, ' + t.key.map((k) => '"' + k + '"').join(', ') + ' FROM public."' + t.name + '" WHERE id IN (' + ids.join(',') + ')') : [];
+        const local = new Map(part.map((r) => [Number(r.id), r]));
+        const clash = existing.filter((e) => t.key.some((k) => String(e[k] ?? '') !== String(local.get(Number(e.id))[k] ?? '')));
+        if (clash.length) throw new Error('Kolizja identyfikatorów w ' + t.name + ' (id: ' + clash.slice(0, 10).map((e) => e.id).join(', ') + '): w Supabase są pod nimi inne dane. Synchronizacja przerwana, nic nie nadpisano w tej paczce.');
+      }
+      const q = upsertSql(t.name, cols, t.pk, part);
+      await sql(ref, t.insertOnly ? q.replace(/DO UPDATE SET [\s\S]*;$/, 'DO NOTHING;') : q);
+    }
     if (t.identity && rows.length) await sql(ref, "SELECT setval(pg_get_serial_sequence('public.\"" + t.name + "\"', 'id'), (SELECT max(id) FROM public.\"" + t.name + '"));');
     const cnt = await sql(ref, 'SELECT count(*)::int AS c FROM public."' + t.name + '"');
     out[t.name] = { sqlite: rows.length, postgres: cnt[0].c };

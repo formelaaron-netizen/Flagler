@@ -216,3 +216,20 @@ ul.plain li { margin: 3px 0; }
 /* Wykresy SVG skalują się z szerokością: ograniczamy, żeby napisy nie rosły na szerokich ekranach. */
 .card svg[role="img"][viewBox] { max-width: 860px; height: auto; }
 .kpi svg[role="img"], .scale svg { max-width: none; }
+
+/* Mapa potencjału: wiersz rankingu */
+.cap { font: 600 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.opp { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.opp:last-of-type { border-bottom: 0; }
+.opp-rank { font: 700 15px/1 var(--mono); color: var(--faint); text-align: right; }
+.opp-name { font-weight: 650; font-size: 14.5px; color: var(--ink); }
+.opp-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.why { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface-3); color: var(--ink-2); }
+.why.plus { background: var(--ok-bg); color: var(--ok); }
+.why.minus { background: var(--warn-bg); color: var(--warn); }
+.opp-score { text-align: center; min-width: 84px; }
+.opp-num { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.opp-score .bar { margin: 4px auto 5px; }
+.opp-act { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 96px; }
+input[type=range] { accent-color: var(--accent); width: 100%; }
+@media (max-width: 860px) { .opp { grid-template-columns: 26px 1fr; } .opp-score, .opp-act { grid-column: 2; flex-direction: row; text-align: left; } .opp-score { display: flex; align-items: center; gap: 10px; } }
