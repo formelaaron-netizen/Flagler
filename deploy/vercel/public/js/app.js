@@ -1,5 +1,6 @@
 import { h, link, note, loading, getSelected } from './ui.js';
 import { getDb, getMe } from './api.js';
+import { consumeRedirect } from './sb.js';
 
 const ROUTES = [
   { re: /^\/?$/, key: 'pulpit', mod: () => import('./views/pulpit.js') },
@@ -9,9 +10,11 @@ const ROUTES = [
   { re: /^\/zrodla$/, key: 'zrodla', mod: () => import('./views/zrodla.js') },
   { re: /^\/porownanie$/, key: 'porownanie', mod: () => import('./views/porownanie.js') },
   { re: /^\/kapital$/, key: 'kapital', mod: () => import('./views/kapital.js') },
+  { re: /^\/firma$/, key: 'firma', mod: () => import('./views/firma.js') },
   { re: /^\/zapis$/, key: 'zapis', mod: () => import('./views/zapis.js') }
 ];
 const NAV = [
+  ['Twoja firma', [['firma', '#/firma', 'Moja firma']]],
   ['Odkrywaj', [['pulpit', '#/', 'Pulpit'], ['mapa', '#/mapa', 'Mapa rynków']]],
   ['Analizuj', [['rynek', null, 'Profil rynku'], ['gielda', '#/gielda', 'Spółki giełdowe'], ['porownanie', '#/porownanie', 'Porównanie'], ['kapital', '#/kapital', 'Kapitał VC']]],
   ['Zaufanie', [['zrodla', '#/zrodla', 'Źródła i dowody']]],
@@ -52,4 +55,5 @@ async function route() {
   }
 }
 window.addEventListener('hashchange', route);
-getMe().then((u) => { me = u && u.email ? u : null; }).finally(route);
+// Link potwierdzający konto (Supabase) wraca z tokenami we fragmencie adresu: najpierw je odbieramy.
+consumeRedirect().catch(() => null).then(() => getMe()).then((u) => { me = u && u.email ? u : null; }).finally(route);

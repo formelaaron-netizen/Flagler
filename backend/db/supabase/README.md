@@ -26,3 +26,9 @@ Audytor bezpieczeństwa Supabase: brak ostrzeżeń, tylko informacje o tabelach 
 - Przełączenie API aplikacji z SQLite na Postgres (warstwa `backend/src/db.js` i zapytania w modułach).
 - Magazyn surowych kopii źródeł (Supabase Storage, prywatny bucket).
 - Tabele „Moja firma” z RLS na właściciela (`auth.uid()`).
+
+## Stan 2026-12-02 (po wdrożeniu „Moja firma”)
+- `003_moja_firma.sql`: `user_company`, `user_company_industry`, `user_company_category`, `user_company_kpi`, `user_watch`; RLS na właściciela (`auth.uid()`), bez funkcji SECURITY DEFINER. Izolację sprawdzono dwoma kontami testowymi (odczyt, zapis, zmiana, usunięcie cudzych danych: odrzucone; anon: brak dostępu).
+- Aplikacja (Vercel, region dub1): dane publiczne ładowane z Supabase do pamięci (`src/pg/hydrate.js`), start z kopii zapasowej i podmiana w tle, odświeżanie co 15 min; stan: `GET /api/data-status`, nagłówek `X-Flagler-Data`.
+- Przeglądarka loguje się przez Supabase Auth i zapisuje dane firmy bezpośrednio w Supabase (`web/js/sb.js`).
+- Do zrobienia przed udostępnieniem klientom: własny serwer pocztowy SMTP w Supabase Auth (wbudowany pozwala na ok. 2 e-maile/h), minimalna długość hasła 8 w ustawieniach Auth (aplikacja już wymaga 8).

@@ -27,4 +27,16 @@ if (!html.includes(appTag) || !html.includes('href="/css/app.css"')) throw new E
 html = html.replace(appTag, map + '<script type="module" src="' + imports['/js/app.js'] + '"></script>')
   .replace('href="/css/app.css"', 'href="/css/app.css?v=' + hash(path.join(SRC, 'css/app.css')) + '"');
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-console.log(JSON.stringify({ out: path.relative(ROOT, OUT), files: files.length, modules: Object.keys(imports).length }));
+
+// CSP: wbudowany import map musi mieć swój skrót w script-src, inaczej przeglądarka go zablokuje.
+const mapBody = JSON.stringify({ imports });
+const mapHash = "'sha256-" + crypto.createHash('sha256').update(mapBody).digest('base64') + "'";
+const vjPath = path.join(OUT, '..', 'vercel.json');
+if (fs.existsSync(vjPath)) {
+  const vj = JSON.parse(fs.readFileSync(vjPath, 'utf8'));
+  for (const h of vj.headers || []) for (const kv of h.headers || []) {
+    if (kv.key === 'Content-Security-Policy') kv.value = kv.value.replace(/script-src [^;]*/, "script-src 'self' " + mapHash);
+  }
+  fs.writeFileSync(vjPath, JSON.stringify(vj, null, 2) + '\n');
+}
+console.log(JSON.stringify({ out: path.relative(ROOT, OUT), files: files.length, modules: Object.keys(imports).length, importmap_hash: mapHash }));

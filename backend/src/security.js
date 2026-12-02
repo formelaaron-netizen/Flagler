@@ -21,13 +21,13 @@ function createLimiter(opts) {
   };
 }
 
-const STRICT = [/^\/api\/auth\/login$/, /^\/api\/waitlist$/];
+const STRICT = [/^\/api\/auth\/login$/, /^\/api\/waitlist$/, /^\/api\/lookup\//];
 const isStrict = (p) => STRICT.some((r) => r.test(p));
 
 function baseHeaders() {
   return {
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; connect-src 'self'" + (process.env.SUPABASE_URL ? ' ' + process.env.SUPABASE_URL : '')
   };
 }
 

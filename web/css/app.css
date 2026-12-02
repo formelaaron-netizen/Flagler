@@ -97,3 +97,8 @@ table.map td.name { min-width: 220px; }
 table.map td.n { white-space: nowrap; }
 table.map td, table.map th { padding-left: 8px; padding-right: 8px; }
 tr.hl td { background: #fff7ed; }
+.b-user { background: #f3e8ff; color: #6b21a8; }
+.linkbtn { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; font-size: 13px; }
+.linkbtn:focus-visible { outline: 2px solid var(--accent); }
+.stackform { display: grid; gap: 10px; max-width: 420px; }
+.stackform input { width: 100%; box-sizing: border-box; }
