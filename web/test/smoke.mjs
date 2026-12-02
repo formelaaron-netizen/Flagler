@@ -30,7 +30,7 @@ try {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  const views = [['pulpit', '#/'], ['mapa', '#/mapa'], ['rynek', '#/rynek/M75'], ['zrodla', '#/zrodla'], ['porownanie', '#/porownanie'], ['zapis', '#/zapis']];
+  const views = [['pulpit', '#/'], ['mapa', '#/mapa'], ['rynek', '#/rynek/M75'], ['zrodla', '#/zrodla'], ['porownanie', '#/porownanie'], ['kapital', '#/kapital'], ['zapis', '#/zapis']];
   for (const [name, hash] of views) {
     await page.goto(BASE + '/' + hash); await page.waitForSelector('main h1', { timeout: 8000 });
     await page.waitForTimeout(250);

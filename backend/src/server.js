@@ -274,6 +274,7 @@ function createServer(db, opts) {
     }
     if (p.startsWith('/api/listed')) return require('./listed').handle({ db, req, res, p, m, url, send, requireWriter, HttpError, readBody, needLogin });
     if (p.startsWith('/api/market-stats')) return require('./market_stats').handle({ db, req, res, p, m, url, send, HttpError, needLogin });
+    if (p === '/api/capital') return require('./capital').handle({ db, req, res, p, m, url, send, HttpError, needLogin });
     if (p.startsWith('/api/ingest')) return require('./ingest/routes').handle({ db, req, res, p, m, url, send, requireWriter, HttpError });
     if (p.startsWith('/api')) throw new HttpError(404, 'Nie ma takiego zasobu');
 

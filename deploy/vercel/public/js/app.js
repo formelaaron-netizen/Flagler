@@ -8,11 +8,12 @@ const ROUTES = [
   { re: /^\/gielda(?:\/(.+))?$/, key: 'gielda', mod: () => import('./views/gielda.js') },
   { re: /^\/zrodla$/, key: 'zrodla', mod: () => import('./views/zrodla.js') },
   { re: /^\/porownanie$/, key: 'porownanie', mod: () => import('./views/porownanie.js') },
+  { re: /^\/kapital$/, key: 'kapital', mod: () => import('./views/kapital.js') },
   { re: /^\/zapis$/, key: 'zapis', mod: () => import('./views/zapis.js') }
 ];
 const NAV = [
   ['Odkrywaj', [['pulpit', '#/', 'Pulpit'], ['mapa', '#/mapa', 'Mapa rynków']]],
-  ['Analizuj', [['rynek', null, 'Profil rynku'], ['gielda', '#/gielda', 'Spółki giełdowe'], ['porownanie', '#/porownanie', 'Porównanie']]],
+  ['Analizuj', [['rynek', null, 'Profil rynku'], ['gielda', '#/gielda', 'Spółki giełdowe'], ['porownanie', '#/porownanie', 'Porównanie'], ['kapital', '#/kapital', 'Kapitał VC']]],
   ['Zaufanie', [['zrodla', '#/zrodla', 'Źródła i dowody']]],
   ['Dostęp', [['zapis', '#/zapis', 'Lista oczekujących']]]
 ];

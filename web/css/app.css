@@ -96,3 +96,4 @@ td sup { color: #1a43bd; }
 table.map td.name { min-width: 220px; }
 table.map td.n { white-space: nowrap; }
 table.map td, table.map th { padding-left: 8px; padding-right: 8px; }
+tr.hl td { background: #fff7ed; }
