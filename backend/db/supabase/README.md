@@ -1,0 +1,28 @@
+# Supabase (Postgres): schemat i synchronizacja
+
+Projekt: `oowzwcvaimrinortjrag` (region eu-west-1). Identyfikator projektu nie jest sekretem; klucze i tokeny nie trafiają do repo.
+
+## Migracje
+Pliki `NNN_nazwa.sql`, idempotentne, uruchamiane w kolejności:
+- `001_core.sql`: tabele danych publicznych i operacyjnych, RLS na wszystkich, odczyt publiczny tylko dla danych publicznych.
+- `002_hardening.sql`: role `anon` i `authenticated` mają wyłącznie SELECT na 11 tabelach danych publicznych; brak domyślnych uprawnień dla nowych tabel.
+
+Konta użytkowników: Supabase Auth (`auth.users`), nie tabele `users`/`sessions` z SQLite.
+
+## Synchronizacja danych SQLite -> Supabase
+```bash
+cd backend
+NODE_USE_ENV_PROXY=1 SUPABASE_PROJECT_REF=oowzwcvaimrinortjrag node src/pg/supabase_sync.js            # migracje + dane
+NODE_USE_ENV_PROXY=1 SUPABASE_PROJECT_REF=oowzwcvaimrinortjrag node src/pg/supabase_sync.js --schema-only
+```
+- Przez Supabase Management API. Token: w środowisku chmurowym dokleja go proxy (`NODE_USE_ENV_PROXY=1`, bo wbudowany fetch Node nie czyta HTTPS_PROXY); lokalnie zmienna `SUPABASE_ACCESS_TOKEN`.
+- Upsert po kluczu głównym, więc można uruchamiać wielokrotnie. Na końcu porównuje liczbę rekordów.
+- Nie kopiuje danych osobowych (`waitlist`, `outbox`, `users`, `sessions`).
+
+Stan 2026-12-02: przeniesione 1:1 (m.in. 13 628 obserwacji, 331 firm, 4206 rekordów VC, 471 źródeł); suma wartości obserwacji zgodna.
+Audytor bezpieczeństwa Supabase: brak ostrzeżeń, tylko informacje o tabelach operacyjnych celowo bez polityk.
+
+## Do zrobienia
+- Przełączenie API aplikacji z SQLite na Postgres (warstwa `backend/src/db.js` i zapytania w modułach).
+- Magazyn surowych kopii źródeł (Supabase Storage, prywatny bucket).
+- Tabele „Moja firma” z RLS na właściciela (`auth.uid()`).
