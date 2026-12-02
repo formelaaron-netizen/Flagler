@@ -25,3 +25,4 @@ function cached(key, path) {
 }
 export const getMarketStats = (id) => cached('s:' + id, '/api/market-stats/' + encodeURIComponent(id));
 export const getMarketList = (level) => cached('l:' + level, '/api/market-stats?level=' + encodeURIComponent(level) + '&sort=turnover_pln');
+export const getListed = (segment) => cached('g:' + segment, '/api/listed?sort=revenue&segment=' + encodeURIComponent(segment));

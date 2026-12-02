@@ -38,7 +38,16 @@ const TECH = [
   { id: 'ict_iot_pct', label: 'Internet rzeczy (IoT)', unit: '%', digits: 0 },
   { id: 'ict_robots_pct', label: 'Roboty', unit: '%', digits: 0 }
 ];
-const ALL = KPI.concat(SIZE, TECH);
+// Wyniki finansowe GUS (P2695): tylko sekcje PKD, firmy 50+; działy dziedziczą wartość sekcji z jawnym oznaczeniem.
+const FIN = [
+  { id: 'gus_fin_net_margin_pct', label: 'Rentowność obrotu netto', unit: '%', digits: 1, note: 'wynik netto / przychody ogółem' },
+  { id: 'gus_fin_gross_margin_pct', label: 'Rentowność obrotu brutto', unit: '%', digits: 1, note: 'wynik brutto / przychody ogółem' },
+  { id: 'gus_fin_profitable_pct', label: 'Firmy z zyskiem netto', unit: '%', digits: 1, note: 'odsetek firm w badaniu' },
+  { id: 'gus_fin_liquidity1_pct', label: 'Płynność finansowa I stopnia', unit: '%', digits: 0, note: 'inwestycje krótkoterminowe / zobowiązania krótkoterminowe' },
+  { id: 'gus_fin_net_sales', label: 'Przychody netto ze sprzedaży (firmy 50+)', unit: 'mln zł', digits: 0 },
+  { id: 'gus_fin_firms', label: 'Firmy w badaniu GUS', unit: 'firm', digits: 0 }
+];
+const ALL = KPI.concat(SIZE, TECH, FIN);
 const DEF = {};
 ALL.forEach((m) => { DEF[m.id] = m; });
 const TECH_IDS = new Set(TECH.map((m) => m.id));
@@ -142,6 +151,7 @@ function ancestors(db, id) {
 function reasonMissing(def, own) {
   if (own && own.length && own.every((p) => !isNum(p.value))) return 'wartość poufna lub niedostępna w źródle (tajemnica statystyczna)';
   if (TECH_IDS.has(def.id)) return 'Eurostat nie podaje tego wskaźnika dla tej branży ani jej agregatu';
+  if (/^gus_fin_/.test(def.id)) return 'GUS publikuje wyniki finansowe tylko dla sekcji PKD; ta sekcja nie ma ich w badaniu (np. rolnictwo, finanse)';
   return 'brak zaimportowanych danych dla tego działu';
 }
 
@@ -167,15 +177,16 @@ function statsFor(db, id) {
     missing.push({ metric: def.id, label: def.label, reason: reasonMissing(def, pts) });
     return null;
   }).filter(Boolean);
-  const kpi = build(KPI, false), size = build(SIZE, false), tech = build(TECH, true);
+  const kpi = build(KPI, false), size = build(SIZE, false), tech = build(TECH, true), fin = build(FIN, true);
   return {
     segment: { id: self.id, name: self.name, level: self.level, code, parent_id: self.parent_id },
-    kpi, size, tech, missing,
-    coverage: { kpi_have: kpi.length, kpi_total: KPI.length, size_have: size.length, size_total: SIZE.length, tech_have: tech.length, tech_total: TECH.length },
+    kpi, size, tech, fin, missing,
+    coverage: { kpi_have: kpi.length, kpi_total: KPI.length, size_have: size.length, size_total: SIZE.length, tech_have: tech.length, tech_total: TECH.length, fin_have: fin.length, fin_total: FIN.length },
     notes: {
       currency: 'Wszystkie kwoty w PLN, dane dotyczą Polski.',
       tech: 'Eurostat podaje odsetek firm stosujących typ technologii, nie konkretne produkty ani dostawców.',
-      margin: 'Marża operacyjna jest przybliżeniem (nadwyżka operacyjna brutto / obrót), to nie EBITDA.'
+      margin: 'Marża operacyjna jest przybliżeniem (nadwyżka operacyjna brutto / obrót), to nie EBITDA.',
+      fin: 'Wyniki finansowe GUS dotyczą przedsiębiorstw niefinansowych objętych badaniem F-01/I-01 (zasadniczo 50+ pracujących) i są publikowane dla sekcji PKD, nie dla działów.'
     }
   };
 }
@@ -239,4 +250,4 @@ function handle(ctx) {
 }
 const res = (ctx) => ctx.res;
 
-module.exports = { handle, statsFor, listStats, KPI, SIZE, TECH };
+module.exports = { handle, statsFor, listStats, KPI, SIZE, TECH, FIN };

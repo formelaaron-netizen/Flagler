@@ -13,7 +13,8 @@ export function money(metric, v, digits) {
   if (metric === 'avg_revenue_per_firm_pln') return fmt(v, v < 10 ? 2 : 1) + ' mln zł';
   if (metric === 'revenue_per_employee_pln') return fmt(v, 0) + ' tys. zł';
   if (metric === 'avg_wage_pln') return fmt(v, 0) + ' zł rocznie';
-  if (metric === 'entities_count') return fmt(v, 0);
+  if (metric === 'entities_count' || metric === 'gus_fin_firms') return fmt(v, 0);
+  if (metric === 'gus_fin_net_sales' || metric === 'gus_fin_revenue' || metric === 'gus_fin_net_result') return Math.abs(v) >= 1000 ? fmt(v / 1000, 1) + ' mld zł' : fmt(v, 0) + ' mln zł';
   if (/_pct$/.test(metric)) return fmt(v, digits === undefined ? 1 : digits) + '%';
   return fmt(v, digits === undefined ? 1 : digits);
 }
@@ -104,4 +105,18 @@ export function parentHint(db, node, byIdFn) {
   let x = node.parent && byIdFn[node.parent], g = 0;
   while (x && g++ < 6) { if (x.level === 1 || x.level === 0) return link('#/rynek/' + encodeURIComponent(x.id), 'Zobacz wskaźniki działu nadrzędnego: ' + x.name + '.'); x = x.parent && byIdFn[x.parent]; }
   return null;
+}
+
+// Wyniki finansowe branży z GUS (P2695): dane zweryfikowane, ale dla sekcji PKD i firm 50+.
+const FIN_TILES = ['gus_fin_net_margin_pct', 'gus_fin_profitable_pct', 'gus_fin_gross_margin_pct', 'gus_fin_liquidity1_pct', 'gus_fin_net_sales', 'gus_fin_firms'];
+export function finCard(stats) {
+  const head = 'Rentowność i kondycja finansowa branży (GUS)';
+  const fin = (stats.fin || []);
+  const tiles = FIN_TILES.map((id) => fin.find((m) => m.metric === id)).filter(Boolean);
+  if (!tiles.length) return card(head, note('info', 'GUS nie publikuje wyników finansowych dla tej sekcji PKD (np. rolnictwo, finanse i ubezpieczenia, administracja publiczna).'));
+  const inh = tiles[0].inherited;
+  return card(head,
+    h('p', { class: 'small muted' }, 'Dane GUS w złotych, z linkiem do źródła. Obejmują przedsiębiorstwa niefinansowe w badaniu F-01/I-01 (zasadniczo 50+ pracujących), więc pokazują kondycję średnich i dużych firm, a nie wielkość całego rynku.'),
+    inh ? note('warn', 'GUS publikuje te dane tylko dla sekcji PKD. Liczby dotyczą całej sekcji „' + inh.node_name + '”, a nie tego rynku. Traktuj je jako tło porównawcze.') : null,
+    h('div', { class: 'grid g3' }, tiles.map(tile)));
 }

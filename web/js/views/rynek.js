@@ -1,8 +1,8 @@
 import { h, svg, card, badge, demoBadge, note, link, ext, setSelected, getSelected, getCompare, setCompare } from '../ui.js';
 import { derive, score, fmt, num, validLink, isDemoNode, pathOf, indexDb, series, forecastUsable, plausibility, scoreText, FACTOR_LABELS, MISSING_TEXT, WEIGHTS, THRESH } from '../model.js';
 import { conclusion } from './pulpit.js';
-import { getMarketStats } from '../api.js';
-import { statsCard, techCard, parentHint } from './stats_blocks.js';
+import { getMarketStats, getListed } from '../api.js';
+import { statsCard, techCard, finCard, parentHint } from './stats_blocks.js';
 
 const open = { how: false, tab: 'przeglad' };
 
@@ -57,6 +57,26 @@ function realCard(n) {
         h('td', null, badge(o.status === 'est' ? 'calc' : o.status), ' ', o.url ? ext(o.url, 'źródło') : h('span', { class: 'small muted' }, o.locator ? 'obliczone' : 'brak linku')))))))));
 }
 
+// Spółki giełdowe z działu PKD: prawdziwe liczby z raportów rocznych, bez liczenia udziału w rynku.
+function listedCard(j, div) {
+  if (!div) return null;
+  const head = 'Spółki giełdowe z tej branży (PKD ' + div + ')';
+  if (!j || !j.companies || !j.companies.length) return card(head, note('info', 'W bazie nie ma spółek giełdowych z kodem PKD ' + div + '. Prywatnych firm nie pokazujemy: ich sprawozdania z KRS nie są dostępne hurtowo.'));
+  const list = j.companies.filter((c) => c.revenue_mln !== null).slice(0, 10);
+  const mln = (v) => (Math.abs(v) >= 1000 ? fmt(v / 1000, 2) + ' mld zł' : fmt(v, 0) + ' mln zł');
+  return card(head,
+    h('p', { class: 'small muted' }, 'Dane z raportów rocznych spółek (ESEF). To przychody skonsolidowane grup kapitałowych, często także spoza Polski i z innych branż, dlatego nie liczymy z nich udziału w rynku ani CR5. Kod PKD to kod spółki dominującej.'),
+    h('div', { class: 'tbl-wrap' }, h('table', null,
+      h('thead', null, h('tr', null, h('th', null, 'Spółka'), h('th', { class: 'n' }, 'Rok'), h('th', { class: 'n' }, 'Przychody'), h('th', { class: 'n' }, 'Wzrost r/r'), h('th', { class: 'n' }, 'Marża EBITDA'), h('th', null, 'Dowód'))),
+      h('tbody', null, list.map((c) => h('tr', null,
+        h('td', null, link('#/gielda/' + encodeURIComponent(c.id), c.name), c.stale ? [' ', h('span', { class: 'badge b-warn' }, 'stary raport')] : null),
+        h('td', { class: 'n' }, c.year || 'n/d'), h('td', { class: 'n' }, mln(c.revenue_mln)),
+        h('td', { class: 'n' }, c.growth_pct === null ? 'n/d' : (c.growth_pct > 0 ? '+' : '') + fmt(c.growth_pct) + '%'),
+        h('td', { class: 'n' }, c.ebitda_margin_pct === null ? 'n/d' : fmt(c.ebitda_margin_pct) + '%'),
+        h('td', null, c.status ? badge(c.status) : 'brak')))))),
+    j.total > list.length ? h('p', { class: 'small' }, link('#/gielda', 'Wszystkie spółki z tej branży (' + j.total + ')')) : null);
+}
+
 export async function render({ db, arg, rerender }) {
   const byId = indexDb(db);
   let id = arg && byId[arg] ? arg : (getSelected() && byId[getSelected()] ? getSelected() : 'M75');
@@ -67,7 +87,12 @@ export async function render({ db, arg, rerender }) {
   const profiled = db.nodes.filter((x) => x.p);
   const demo = isDemoNode(n);
   let stats = null, statsErr = null;
-  try { stats = await getMarketStats(id); } catch (e) { statsErr = e; }
+  // Dział PKD (2 cyfry) najbliższego przodka z kodem: do listy spółek giełdowych z tej branży.
+  const div = (() => { for (let i = path.length - 1; i >= 0; i--) { const m = /^(\d{2})/.exec(path[i].code || ''); if (m) return m[1]; } return null; })();
+  const [st, listed] = await Promise.all([
+    getMarketStats(id).catch((e) => { statsErr = e; return null; }),
+    div ? getListed('pkd:' + div).catch(() => null) : Promise.resolve(null)]);
+  stats = st;
 
   const sel = h('select', { 'aria-label': 'Wybierz rynek', onChange: (e) => { location.hash = '#/rynek/' + encodeURIComponent(e.target.value); } },
     profiled.concat(n.p ? [] : [n]).map((x) => h('option', Object.assign({ value: x.id }, x.id === id ? { selected: 'selected' } : {}), x.name)));
@@ -139,6 +164,6 @@ export async function render({ db, arg, rerender }) {
     h('p', { class: 'muted' }, 'Rynek polski · PKD ' + n.code + ' '), h('label', { class: 'f', style: 'max-width:340px;margin-bottom:12px' }, 'Zmień rynek', sel),
     demo ? note('warn', 'Dane tego profilu są w większości demonstracyjne (źródła oznaczone „demo”). Nie traktuj ich jako faktów.') : null,
     verdict, kpis, altBar, card('Wartość rynku w czasie', chart(d)), attr, structure, leaders, realCard(n),
-    stats ? [statsCard(stats, parentHint(db, n, byId)), techCard(stats)] : card('Wskaźniki rynku (Polska, PLN)', note('warn', 'Nie udało się wczytać wskaźników rynku: ' + (statsErr && statsErr.message ? statsErr.message : 'błąd serwera') + '. Reszta profilu działa.')),
-    chain, hyp, kidsCard, steps);
+    stats ? [statsCard(stats, parentHint(db, n, byId)), finCard(stats), techCard(stats)] : card('Wskaźniki rynku (Polska, PLN)', note('warn', 'Nie udało się wczytać wskaźników rynku: ' + (statsErr && statsErr.message ? statsErr.message : 'błąd serwera') + '. Reszta profilu działa.')),
+    listedCard(listed, div), chain, hyp, kidsCard, steps);
 }

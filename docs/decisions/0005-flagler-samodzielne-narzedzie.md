@@ -38,3 +38,10 @@ Definicja robocza „wartości rynku” z `backend/README.md` (przychody działu
 - Pierwsza grupa docelowa narzędzia samodzielnego (konsultant, MŚP, PE/VC, analityk kredytowy).
 - Zasady pakietu z kursem (czas dostępu Pro, cena przedłużenia).
 - Licencje: GUS/Eurostat/KRS do weryfikacji prawnej przed komercyjnym startem (patrz ADR 0003).
+
+## Postęp etapu 2 (2026-12-02)
+- **Zrobione:** wyniki finansowe GUS dla 16 sekcji PKD (2016–2025, status „Zweryfikowane”): rentowność netto i brutto, odsetek firm z zyskiem, płynność, przychody firm 50+. W profilu rynku jako „Rentowność i kondycja finansowa branży”, dla działów z jawnym oznaczeniem, że dotyczy całej sekcji. Szczegóły: `docs/data-findings-gus-wyniki-finansowe.md`.
+- **Zrobione:** w profilu rynku prawdziwe spółki giełdowe z działu PKD (raporty ESEF), bez liczenia z nich udziału w rynku (przychody skonsolidowane).
+- **Zrobione:** wersjonowanie modułów JS (import map z hashem zawartości, `deploy/sync-web.mjs`), żeby wdrożenie nie mieszało starych i nowych plików.
+- **Zablokowane:** finanse spółek prywatnych z eKRS. Brak legalnego dostępu hurtowego (RDF odrzuca automaty, zasada: nie omijamy zabezpieczeń). Drogi: wniosek do MS o ponowne wykorzystanie (szkic: `docs/pismo-do-ministerstwa-sprawozdania.md`), płatny pośrednik z licencją, wgrywanie pojedynczych sprawozdań (`src/ingest`) dla top 10 firm w wybranych rynkach.
+- **Częściowo:** obrót działów PKD w PLN dla wszystkich firm. BDL go nie publikuje; do zrobienia import XLSX z publikacji GUS „Działalność przedsiębiorstw niefinansowych”, który podniesie wartości rynku do statusu „Zweryfikowane”.
