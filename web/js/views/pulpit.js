@@ -47,8 +47,8 @@ export async function render({ db }) {
         h('button', { class: 'btn sec', type: 'button', onClick: (e) => { const c = getCompare(); if (!c.includes(n.id)) setCompare(c.concat([n.id])); e.target.textContent = 'Dodano do porównania'; } }, 'Dodaj do porównania')));
   };
 
-  const el = h('div', { 'data-title': 'Pulpit' },
-    h('h1', null, 'Pulpit'),
+  const el = h('div', { 'data-title': 'Start' },
+    h('h1', null, 'Start'),
     h('p', { class: 'lead' }, 'Zacznij od pytania, na które chcesz odpowiedzieć. Wszystkie kwoty dotyczą rynku polskiego i są w złotych.'),
     note('info', 'Wartości rynku pochodzą przede wszystkim z oficjalnej statystyki (Eurostat, GUS). Liczby demonstracyjne mają plakietkę DEMO. Przy każdej wartości widzisz jej status dowodu.'),
     h('div', { class: 'grid g3' },

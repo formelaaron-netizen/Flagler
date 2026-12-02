@@ -32,6 +32,8 @@ o('M','ict_cloud_pct',2024,55,'ok','SYNTETYCZNE agregat M');o('M','ict_ai_pct',2
 o('J62','turnover_pln',2024,90000,'est');
 "`, { cwd: TMP + '/backend', env, stdio: 'ignore' });
 const srv = spawn('node', ['src/server.js'], { cwd: TMP + '/backend', env, stdio: 'ignore' });
+// Profil rynku ma zakładki: zbieramy tekst ze wszystkich.
+const allTabs = async (page) => { let out = await page.locator('main').innerText(); const n = await page.locator('[role=tab]').count(); for (let i = 0; i < n; i++) { await page.locator('[role=tab]').nth(i).click(); await page.waitForTimeout(150); out += '\n' + await page.locator('main').innerText(); } await page.locator('[role=tab]').first().click().catch(() => {}); return out; };
 let fail = 0;
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FAIL ') + m); if (!c) fail++; };
 try {
@@ -43,10 +45,10 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   await page.goto(BASE + '/#/rynek/M75'); await page.waitForSelector('main h1'); await page.waitForTimeout(400);
-  const t = await page.locator('main').innerText();
+  const t = await allTabs(page);
   ok(/Wskaźniki rynku \(Polska, PLN\)/.test(t), 'Profil M75: sekcja wskaźników rynku');
   ok(/7,4 mld zł/.test(t), 'obrót 7,4 mld zł (z 7 400 mln zł)');
-  ok(/Średni przychód na firmę/.test(t) && /0,8 mln zł|0,80 mln zł/.test(t), 'średni przychód na firmę policzony (7400/9200 = 0,80 mln zł)');
+  ok(/Średni przychód na firmę/i.test(t) && /0,8 mln zł|0,80 mln zł/.test(t), 'średni przychód na firmę policzony (7400/9200 = 0,80 mln zł)');
   ok(/to nie EBITDA/.test(t), 'marża z podpisem "to nie EBITDA"');
   ok(/wzrost nominalny w PLN/.test(t), 'wzrost nominalny w PLN przy >=3 latach');
   ok(/poufne w źródle: 2024/.test(t), 'poufny rok oznaczony, nie zero');
@@ -56,9 +58,9 @@ try {
   ok(!/EUR|€/.test(t), 'brak kwot w EUR');
   await page.screenshot({ path: SHOTS + '/stats-rynek.png', fullPage: true });
   await page.goto(BASE + '/#/rynek/J62'); await page.waitForSelector('main h1'); await page.waitForTimeout(400);
-  ok(/za mało lat danych/.test(await page.locator('main').innerText()), 'J62: brak CAGR przy 1 roku ("za mało lat danych")');
+  ok(/za mało lat danych/.test(await allTabs(page)), 'J62: brak CAGR przy 1 roku ("za mało lat danych")');
   await page.goto(BASE + '/#/rynek/R9313'); await page.waitForSelector('main h1'); await page.waitForTimeout(400);
-  const f = await page.locator('main').innerText();
+  const f = await allTabs(page);
   ok(/brak zaimportowanych wskaźników|węższe rynki/.test(f), 'węższy rynek: nazwany stan pusty');
   ok(/działu nadrzędnego/i.test(f), 'węższy rynek: link do działu nadrzędnego, bez dziedziczenia liczb');
   await page.goto(BASE + '/#/mapa'); await page.waitForSelector('main table'); await page.waitForTimeout(400);

@@ -154,16 +154,30 @@ export async function render({ db, arg, rerender }) {
   const kidsCard = d.children.length ? card('Segmenty w środku', h('div', { class: 'tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Segment'), h('th', { class: 'n' }, 'Wartość, mld zł'), h('th', null, 'Status'))), h('tbody', null, d.children.map((c) => h('tr', null, h('td', null, c.name), h('td', { class: 'n' }, c.size === null ? 'n/d' : fmt(c.size)), h('td', null, c.size === null ? '' : badge(c.status)))))))) : null;
 
   const steps = card('Następne kroki', h('div', { class: 'row' },
-    h('a', { class: 'btn sec', href: '#/rynek/' + encodeURIComponent(id), onClick: () => { open.tab = 'liderzy'; } }, 'Zobacz liderów'),
+    h('button', { class: 'btn sec', type: 'button', onClick: () => { open.tab = 'konkurencja'; rerender(); } }, 'Zobacz konkurencję'),
     h('a', { class: 'btn sec', href: '#/porownanie', onClick: () => { const c = getCompare(); if (!c.includes(id)) setCompare(c.concat([id])); } }, 'Porównaj z innym rynkiem'),
     h('a', { class: 'btn sec', href: '#/zrodla' }, 'Sprawdź źródła')));
 
+  // Zakładki zamiast jednej bardzo długiej strony.
+  const statsBlocks = stats ? null : card('Wskaźniki rynku (Polska, PLN)', note('warn', 'Nie udało się wczytać wskaźników rynku: ' + (statsErr && statsErr.message ? statsErr.message : 'błąd serwera') + '. Reszta profilu działa.'));
+  const TABS = [
+    ['przeglad', 'Przegląd', () => [verdict, kpis, altBar, card('Wartość rynku w czasie', chart(d)), attr]],
+    ['konkurencja', 'Konkurencja', () => [structure, leaders, listedCard(listed, div)]],
+    ['finanse', 'Finanse i skala', () => (stats ? [statsCard(stats, parentHint(db, n, byId)), finCard(stats), realCard(n)] : [statsBlocks, realCard(n)])],
+    ['technologie', 'Technologie', () => (stats ? [techCard(stats)] : [statsBlocks])],
+    ['lancuch', 'Łańcuch wartości', () => [chain || card('Łańcuch wartości', note('info', 'Dla tego rynku nie opisano jeszcze łańcucha wartości.')), hyp]],
+    ['segmenty', 'Segmenty', () => [kidsCard || card('Segmenty w środku', note('info', 'Ten rynek nie ma węższych segmentów w hierarchii.'))]]
+  ];
+  if (!TABS.some((t) => t[0] === open.tab)) open.tab = 'przeglad';
+  const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Sekcje profilu rynku' },
+    TABS.map(([k, lab]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(open.tab === k), onClick: () => { open.tab = k; rerender(); } }, lab)));
+  const active = TABS.find((t) => t[0] === open.tab);
   return h('div', { 'data-title': n.name },
     h('div', { class: 'crumbs' }, path.map((p, i) => [i ? ' › ' : '', p.id === id ? p.name : link('#/mapa/' + encodeURIComponent(p.id), p.name)])),
-    h('div', { class: 'row' }, h('h1', { style: 'margin:0' }, n.name), demo ? demoBadge() : null),
-    h('p', { class: 'muted' }, 'Rynek polski · PKD ' + n.code + ' '), h('label', { class: 'f', style: 'max-width:340px;margin-bottom:12px' }, 'Zmień rynek', sel),
+    h('div', { class: 'pagehead' },
+      h('div', null, h('span', { class: 'eyebrow' }, 'Profil rynku'), h('div', { class: 'row' }, h('h1', null, n.name), demo ? demoBadge() : null),
+        h('div', { class: 'meta' }, h('span', null, 'Rynek polski'), h('span', null, 'PKD ' + n.code), d.official ? h('span', { class: 'badge b-official' }, 'dane oficjalne') : null)),
+      h('label', { class: 'f', style: 'min-width:260px' }, 'Zmień rynek', sel)),
     demo ? note('warn', 'Dane tego profilu są w większości demonstracyjne (źródła oznaczone „demo”). Nie traktuj ich jako faktów.') : null,
-    verdict, kpis, altBar, card('Wartość rynku w czasie', chart(d)), attr, structure, leaders, realCard(n),
-    stats ? [statsCard(stats, parentHint(db, n, byId)), finCard(stats), techCard(stats)] : card('Wskaźniki rynku (Polska, PLN)', note('warn', 'Nie udało się wczytać wskaźników rynku: ' + (statsErr && statsErr.message ? statsErr.message : 'błąd serwera') + '. Reszta profilu działa.')),
-    listedCard(listed, div), chain, hyp, kidsCard, steps);
+    tabs, h('div', { role: 'tabpanel' }, active[2]()), steps);
 }

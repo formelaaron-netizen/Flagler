@@ -1,9 +1,9 @@
 import { h, link, note, loading, getSelected } from './ui.js';
 import { getDb, getMe } from './api.js';
-import { consumeRedirect } from './sb.js';
+import { consumeRedirect, currentUser } from './sb.js';
 
 const ROUTES = [
-  { re: /^\/?$/, key: 'pulpit', mod: () => import('./views/pulpit.js') },
+  { re: /^\/(?:start)?$/, key: 'pulpit', mod: () => import('./views/pulpit.js') },
   { re: /^\/mapa(?:\/(.+))?$/, key: 'mapa', mod: () => import('./views/mapa.js') },
   { re: /^\/rynek(?:\/(.+))?$/, key: 'rynek', mod: () => import('./views/rynek.js') },
   { re: /^\/gielda(?:\/(.+))?$/, key: 'gielda', mod: () => import('./views/gielda.js') },
@@ -13,29 +13,47 @@ const ROUTES = [
   { re: /^\/firma$/, key: 'firma', mod: () => import('./views/firma.js') },
   { re: /^\/zapis$/, key: 'zapis', mod: () => import('./views/zapis.js') }
 ];
+// Nawigacja według zadań użytkownika (nie według źródeł danych). Ikony: proste ścieżki SVG 24×24.
+const ICON = {
+  firma: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4',
+  pulpit: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  mapa: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  rynek: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  porownanie: 'M8 3v18M16 3v18M3 8h5M16 8h5M3 16h5M16 16h5',
+  gielda: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  kapital: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  zrodla: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4'
+};
 const NAV = [
   ['Twoja firma', [['firma', '#/firma', 'Moja firma']]],
-  ['Odkrywaj', [['pulpit', '#/', 'Pulpit'], ['mapa', '#/mapa', 'Mapa rynków']]],
-  ['Analizuj', [['rynek', null, 'Profil rynku'], ['gielda', '#/gielda', 'Spółki giełdowe'], ['porownanie', '#/porownanie', 'Porównanie'], ['kapital', '#/kapital', 'Kapitał VC']]],
-  ['Zaufanie', [['zrodla', '#/zrodla', 'Źródła i dowody']]],
-  ['Dostęp', [['zapis', '#/zapis', 'Lista oczekujących']]]
+  ['Rynki', [['pulpit', '#/start', 'Start'], ['mapa', '#/mapa', 'Przegląd rynków'], ['rynek', null, 'Profil rynku'], ['porownanie', '#/porownanie', 'Porównanie rynków']]],
+  ['Konkurencja i kapitał', [['gielda', '#/gielda', 'Spółki giełdowe'], ['kapital', '#/kapital', 'Kapitał VC']]],
+  ['Zaufanie', [['zrodla', '#/zrodla', 'Źródła danych']]]
 ];
+const GROUP_OF = {}; NAV.forEach(([g, items]) => items.forEach(([k]) => { GROUP_OF[k] = g; }));
 let me = null;
 
+function icon(k) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const g = document.createElementNS(ns, 'svg'); g.setAttribute('viewBox', '0 0 24 24'); g.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(ns, 'path'); p.setAttribute('d', ICON[k] || ''); g.appendChild(p); return g;
+}
 function renderNav(active) {
   const nav = document.getElementById('nav');
   nav.replaceChildren(
-    h('a', { class: 'brand', href: '#/', 'aria-label': 'Flagler, strona główna' }, 'Flagler'),
+    h('a', { class: 'brand', href: '#/', 'aria-label': 'Flagler, strona główna' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, 'F'), 'Flagler', h('small', null, 'beta')),
     ...NAV.map(([t, items]) => [
       h('h3', null, t),
-      ...items.map(([k, href, label]) => h('a', Object.assign({ class: 'nav', href: href || ('#/rynek/' + (getSelected() || 'M75')) }, k === active ? { 'aria-current': 'page' } : {}), label))
+      ...items.map(([k, href, label]) => h('a', Object.assign({ class: 'nav', href: href || ('#/rynek/' + (getSelected() || 'M75')) }, k === active ? { 'aria-current': 'page' } : {}), icon(k), label))
     ]).flat(),
-    h('div', { class: 'who' }, me && me.email ? 'Zalogowano: ' + me.email : 'Dane demonstracyjne i testowe. Wersja robocza.')
+    h('div', { class: 'who' }, me && me.email ? 'Zalogowano: ' + me.email : 'Wersja beta. Część danych jest demonstracyjna i jest tak oznaczona.', h('br'), h('a', { href: '#/zapis' }, 'Lista oczekujących'))
   );
 }
 
 async function route() {
-  const path = (location.hash || '#/').slice(1) || '/';
+  let path = (location.hash || '#/').slice(1) || '/';
+  // Strona startowa: dla zalogowanego jego firma, dla gościa przegląd rynków.
+  if (path === '/' && currentUser()) { history.replaceState(null, '', '#/firma'); path = '/firma'; }
   const main = document.getElementById('main');
   let hit = null, m = null;
   for (const r of ROUTES) { m = path.match(r.re); if (m) { hit = r; break; } }
@@ -45,6 +63,9 @@ async function route() {
   try {
     const [mod, db] = await Promise.all([hit.mod(), hit.key === 'zapis' ? Promise.resolve(null) : getDb()]);
     const node = await mod.render({ db, arg: m[1] ? decodeURIComponent(m[1]) : null, rerender: route });
+    // Etykieta sekcji nad tytułem (jak na landingu): "RYNKI", "TWOJA FIRMA"...
+    const h1 = node.querySelector && node.querySelector('h1');
+    if (h1 && GROUP_OF[hit.key] && !node.querySelector('.eyebrow')) h1.parentNode.insertBefore(h('span', { class: 'eyebrow' }, GROUP_OF[hit.key]), h1);
     main.replaceChildren(node);
     document.title = (node.dataset && node.dataset.title ? node.dataset.title + ' | ' : '') + 'Flagler';
     main.focus({ preventScroll: true });

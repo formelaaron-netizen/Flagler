@@ -156,32 +156,50 @@ function kpiCard(c, rerender) {
     h('button', { class: 'btn', type: 'button', onClick: save, disabled: st.busy ? 'disabled' : null }, 'Zapisz wskaźniki'));
 }
 
-const VERDICT = { better: ['Lepiej niż branża', 'b-ok'], worse: ['Słabiej niż branża', 'b-warn'], similar: ['Podobnie jak branża', 'b-calc'], info: ['', ''], unknown: ['', ''] };
+const VERDICT = { better: ['Lepiej niż branża', 'v-better'], worse: ['Słabiej niż branża', 'v-worse'], similar: ['Podobnie jak branża', 'v-similar'], info: ['Informacyjnie', 'v-info'], unknown: ['', ''] };
 function fmtVal(it, v) {
   if (v === null || v === undefined || isNaN(v)) return 'n/d';
   if (it.unit === '%') return fmt(v, it.key === 'share' && Math.abs(v) < 1 ? 3 : 1) + '%';
   if (it.unit === 'mln zł') return v >= 1000 ? fmt(v / 1000, 2) + ' mld zł' : fmt(v, v < 10 ? 2 : 1) + ' mln zł';
   return fmt(v, 0) + ' ' + it.unit;
 }
+// Skala pozycji: znacznik branży i Twojej firmy na wspólnej osi (od min(0, wartości) do max * 1,15).
+function scale(it) {
+  if (it.branch === null || it.branch === undefined || it.you === null) return null;
+  const lo = Math.min(0, it.you, it.branch), hi = Math.max(it.you, it.branch) * 1.15 || 1;
+  const pos = (v) => (100 * (v - lo) / (hi - lo)).toFixed(2) + '%';
+  const a = Math.min(it.you, it.branch), b = Math.max(it.you, it.branch);
+  return h('div', { class: 'scale', role: 'img', 'aria-label': 'Twoja firma ' + fmtVal(it, it.you) + ', branża ' + fmtVal(it, it.branch) },
+    h('span', { class: 'track' }), h('span', { class: 'fill', style: 'left:' + pos(a) + ';width:calc(' + pos(b) + ' - ' + pos(a) + ')' }),
+    h('span', { class: 'mk them', style: 'left:' + pos(it.branch), title: 'Branża: ' + fmtVal(it, it.branch) }),
+    h('span', { class: 'mk you', style: 'left:' + pos(it.you), title: 'Twoja firma: ' + fmtVal(it, it.you) }));
+}
 function benchCard(res, segName) {
-  if (!res.year) return card('Na tle branży', note('info', 'Wpisz przychody (i najlepiej zysk netto oraz zatrudnienie) za ostatni rok, a pokażemy, jak Twoja firma wypada na tle branży.'));
+  if (!res.year) return card('Na tle branży', h('div', { class: 'empty' }, h('strong', null, 'Wpisz przychody za ostatni rok'), 'Najlepiej także zysk netto i zatrudnienie. Pokażemy, jak Twoja firma wypada na tle branży: wielkość, wydajność, rentowność i dynamikę.'));
   if (!res.items.length) return card('Na tle branży', note('warn', 'Dla branży „' + segName + '” nie ma jeszcze danych porównawczych. Wybierz dział PKD wyżej w hierarchii.'));
-  return card('Na tle branży: ' + segName + ' (Twoje dane za ' + res.year + ')',
-    h('div', { class: 'grid g3' }, res.items.map((it) => {
+  const counts = { better: 0, worse: 0, similar: 0 };
+  res.items.forEach((it) => { if (counts[it.verdict] !== undefined) counts[it.verdict]++; });
+  return h('section', { class: 'card' },
+    h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:6px' },
+      h('h2', { style: 'margin:0' }, 'Na tle branży: ' + segName),
+      h('div', { class: 'row small' }, counts.better ? h('span', { class: 'verdict v-better' }, counts.better + ' lepiej') : null, counts.similar ? h('span', { class: 'verdict v-similar' }, counts.similar + ' podobnie') : null, counts.worse ? h('span', { class: 'verdict v-worse' }, counts.worse + ' słabiej') : null)),
+    h('p', { class: 'small muted', style: 'margin:0 0 4px' }, 'Twoje dane za ' + res.year + '. Niebieski znacznik to Twoja firma, szary to branża. Porównujemy tylko wskaźniki o zgodnych definicjach.'),
+    res.items.map((it) => {
       const [vlab, vcls] = VERDICT[it.verdict] || ['', ''];
       const bm = it.branchMeta || {};
-      return h('div', { class: 'card kpi', style: 'margin-bottom:0' },
-        h('div', { class: 'lbl' }, it.label),
-        h('div', { class: 'row', style: 'gap:18px;align-items:baseline' },
-          h('div', null, h('div', { class: 'val' }, fmtVal(it, it.you)), h('div', { class: 'sub' }, 'Twoja firma, ' + it.youPeriod)),
-          it.branch !== null ? h('div', null, h('div', { class: 'val', style: 'font-size:20px;color:var(--muted)' }, fmtVal(it, it.branch)), h('div', { class: 'sub' }, 'branża, ' + (bm.period || ''))) : null),
-        it.key === 'size' && it.ratio ? h('p', { class: 'small' }, 'Twoja firma ma ' + fmt(it.ratio, it.ratio < 10 ? 1 : 0) + ' raza ' + (it.ratio >= 1 ? 'większe' : 'mniejsze') + ' przychody niż przeciętna firma w branży.') : null,
-        it.key === 'share' && it.extra ? h('p', { class: 'small' }, 'Obrót całej branży: ' + fmtVal({ unit: 'mln zł' }, it.extra.turnover_mln) + ' (' + bm.period + ').') : null,
-        vlab ? h('span', { class: 'badge ' + vcls }, vlab) : null,
-        h('p', { class: 'small muted', style: 'margin-top:6px' }, it.note, bm.inherited ? ' Dane dla agregatu: ' + bm.inherited + '.' : ''),
-        h('div', { class: 'small' }, h('span', { class: 'badge b-user', title: 'Liczby wpisane przez Ciebie' }, 'Twoje dane'), ' vs ', badge(bm.status || 'est'), ' ', bm.url ? ext(bm.url, 'źródło') : null));
-    })),
-    h('p', { class: 'small muted' }, 'Porównujemy tylko wskaźniki o zgodnych definicjach. Gdy lata się różnią, mówimy o tym przy wskaźniku.'));
+      const extra = it.key === 'size' && it.ratio ? 'Przychody ' + fmt(it.ratio, it.ratio < 10 ? 1 : 0) + '× ' + (it.ratio >= 1 ? 'wyższe' : 'niższe') + ' niż przeciętnej firmy.'
+        : it.key === 'share' && it.extra ? 'Obrót całej branży: ' + fmtVal({ unit: 'mln zł' }, it.extra.turnover_mln) + ' (' + bm.period + ').' : null;
+      return h('div', { class: 'cmp' },
+        h('div', { class: 'name' }, it.label, h('span', { class: 'small muted' }, it.note)),
+        h('div', null,
+          h('div', { class: 'vals' },
+            h('div', null, h('span', { class: 'cap' }, 'Ty · ' + it.youPeriod), h('span', { class: 'you' }, fmtVal(it, it.you))),
+            it.branch !== null ? h('div', null, h('span', { class: 'cap' }, 'Branża · ' + (bm.period || '')), h('span', { class: 'them' }, fmtVal(it, it.branch))) : null),
+          scale(it),
+          extra ? h('div', { class: 'small muted', style: 'margin-top:4px' }, extra) : null,
+          h('div', { class: 'small', style: 'margin-top:6px' }, badge(bm.status || 'est'), bm.inherited ? h('span', { class: 'muted' }, ' dotyczy: ' + bm.inherited + ' ') : ' ', bm.url ? ext(bm.url, 'źródło') : null)),
+        vlab ? h('span', { class: 'verdict ' + vcls }, vlab) : h('span'));
+    }));
 }
 
 function peersCard(listed, c, Y, div) {
@@ -216,7 +234,7 @@ function industriesCard(db, c, rerender) {
 
 function categoriesCard(db, c, rerender) {
   const name = h('input', { 'aria-label': 'Nazwa kategorii', placeholder: 'np. karma dla psów premium' });
-  const share = h('input', { type: 'number', min: '0', max: '100', 'aria-label': 'Udział w przychodach, %', placeholder: '% przychodów', style: 'max-width:130px' });
+  const share = h('input', { type: 'number', min: '0', max: '100', 'aria-label': 'Udział w przychodach, %', placeholder: '% przychodów', style: 'max-width:150px' });
   const seg = segmentSelect(db, { 'aria-label': 'Branża kategorii (opcjonalnie)' });
   const cats = c.user_company_category || [];
   const byId = indexDb(db);
@@ -250,9 +268,11 @@ async function dashboard(db, c, companies, rerender) {
     h('div', { class: 'row', style: 'justify-content:space-between' },
       h('div', { class: 'row' }, switcher, h('button', { class: 'btn sec', type: 'button', onClick: () => { st.adding = true; done(rerender); } }, '+ Dodaj firmę')),
       h('span', { class: 'small muted' }, SB.currentUser().email, ' · ', h('button', { class: 'linkbtn', type: 'button', onClick: async () => { await SB.signOut(); done(rerender); } }, 'Wyloguj'))),
-    h('h1', { style: 'margin-bottom:4px' }, c.name),
-    h('p', { class: 'muted' }, [c.legal_form, c.nip ? 'NIP ' + c.nip : null, c.krs ? 'KRS ' + c.krs : null].filter(Boolean).join(' · ') || 'Firma dodana ręcznie',
-      c.source === 'krs' ? [' ', h('span', { class: 'badge b-ok', title: 'Dane rejestrowe pobrane z KRS Open API' }, 'dane z KRS')] : null),
+    h('div', { class: 'pagehead', style: 'margin-top:14px' }, h('div', null,
+      h('span', { class: 'eyebrow' }, 'Twoja firma'),
+      h('h1', null, c.name),
+      h('div', { class: 'meta' }, [c.legal_form, c.nip ? 'NIP ' + c.nip : null, c.krs ? 'KRS ' + c.krs : null].filter(Boolean).map((x) => h('span', null, x)),
+        c.source === 'krs' ? h('span', { class: 'badge b-ok', title: 'Dane rejestrowe pobrane z KRS Open API' }, 'dane z KRS') : h('span', null, 'dodana ręcznie')))),
     ...flash(),
     ind.length > 1 ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Branża do porównania' }, ind.map((i) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(i.segment_id === chosen), onClick: () => { st.industry = i.segment_id; done(rerender); } }, (byId[i.segment_id] || {}).name || i.segment_id))) : null,
     benchCard(res, node && byId[node] ? byId[node].name : 'branża'),

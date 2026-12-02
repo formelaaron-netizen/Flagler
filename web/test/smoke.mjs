@@ -20,6 +20,8 @@ fs.rmSync(TMP + '/backend/data/flagler.sqlite-wal', { force: true });
 const env = Object.assign({}, process.env, { PORT: String(PORT), NODE_ENV: 'test' });
 if (!fs.existsSync(TMP + '/backend/data/flagler.sqlite')) execSync('node src/seed.js', { cwd: TMP + '/backend', env, stdio: 'ignore' });
 const srv = spawn('node', ['src/server.js'], { cwd: TMP + '/backend', env, stdio: 'ignore' });
+// Profil rynku ma zakładki: zbieramy tekst ze wszystkich.
+const allTabs = async (page) => { let out = await page.locator('main').innerText(); const n = await page.locator('[role=tab]').count(); for (let i = 0; i < n; i++) { await page.locator('[role=tab]').nth(i).click(); await page.waitForTimeout(150); out += '\n' + await page.locator('main').innerText(); } await page.locator('[role=tab]').first().click().catch(() => {}); return out; };
 let fail = 0;
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FAIL ') + m); if (!c) fail++; };
 try {
@@ -39,7 +41,7 @@ try {
     await page.screenshot({ path: SHOTS + '/web-' + name + '.png', fullPage: true });
   }
   await page.goto(BASE + '/#/rynek/M75'); await page.waitForSelector('main h1');
-  const t = await page.locator('main').innerText();
+  const t = await allTabs(page);
   ok(/Wniosek dla Ciebie/.test(t), 'Profil M75: karta "Wniosek dla Ciebie"');
   ok(/Wartość rynku w Polsce/.test(t) && /mld zł/.test(t), 'Profil M75: KPI wartości w mld zł');
   ok(/Dane rzeczywiste \(Polska, PLN\)/.test(t), 'Profil M75: sekcja danych rzeczywistych');

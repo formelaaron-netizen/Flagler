@@ -1,0 +1,3 @@
+Inter (Rasmus Andersson) i JetBrains Mono (JetBrains s.r.o.): SIL Open Font License, Version 1.1.
+Pliki woff2 pochodzą z pakietów @fontsource-variable/inter@5.2.5 i @fontsource-variable/jetbrains-mono@5.2.5.
+Pełny tekst licencji: https://openfontlicense.org/open-font-license-official-text/
