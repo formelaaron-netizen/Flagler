@@ -26,7 +26,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
  .m-menu[open] summary::after{content:"\25B4"}
  .m-menu .m-list{position:absolute;left:20px;right:20px;margin-top:8px;background:#FFFFFF;border:1px solid #E6D3A8;border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(41,62,54,.18);z-index:20}
  .m-menu .m-list a{padding:14px 16px;font-size:18px;font-weight:600;border-radius:10px;text-decoration:none}
- header nav>a:last-child{flex-basis:100%;justify-content:center;text-align:center}
+ header nav>a:last-child{display:none!important}
+ section>div[style*="72px"]{padding-top:24px!important;padding-bottom:32px!important}
  [style*="repeat(6"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  [style*="repeat(5"],[style*="repeat(3"],[style*="repeat(2"]{grid-template-columns:1fr!important}
  [style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
