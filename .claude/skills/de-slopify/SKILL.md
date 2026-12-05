@@ -24,7 +24,20 @@ Sources behind this skill (partial access): the free part of "How to Stop Your W
 4. **Fix** the first group with a real design decision, not a swap to the next fashionable look (cream and serif is where people land after leaving purple; changing only the colour moves a page between "flavours" and leaves the structure).
 5. **Re-check** at desktop and phone width. Re-count the tells.
 
-## The tells (author's frequency on 120 AI-built pages)
+## Anatomy of slop (Brennan's cheatsheet, 18 items)
+
+Gradient + glow buttons; emoji as icons (worse if floating); heavy shadows; boring layouts (everything centered, one card in the middle); overly verbose and visually dense (helper text, long labels); elements wrapped in cards; glassmorphism; rounded components everywhere; inconsistent spacing; basic fonts; no visual hierarchy (three equal buttons); default chart-library colours; purple/indigo or muted amber palette; decorative gradient orbs; no organic or textured shapes; side borders (coloured left stripe) on everything; weird floating animations; neon-on-dark.
+
+## Four levels of de-slopification (pick by scope)
+
+- **Level 0:** one-shot prompt. Expect every tell.
+- **Level 1, clean up:** remove the unnecessary (helper text, emojis, icons in buttons, drop shadow, outline on cards, gradients; flat colours). Then be specific about colour, font, graphics: a chosen palette (e.g. coolors.co), a distinctive Google Font, open-source icons (Lucide), real photos (Unsplash) or own graphics for an "analog" feel. Density is a pet peeve: remove fluff first.
+- **Level 2, define the aesthetic:** give a reference (pasted image or a verbal style). Rule: the more "digital" a style, the easier for AI; the more "organic" (hand illustration, distinctive brand, editorial), the harder, so supply the assets. Do not feed another designer's work in without permission.
+- **Level 3, design it for real:** for a whole website or brand, design from scratch (inspiration, hand wireframes, Figma frame by frame) and use that as the reference for the build. Whole product or brand means design system plus a human designer.
+
+For Wyprawa UTULI this means: level 1 is done (palette, font, shadows, radius); the remaining gap is organic material (Janek's illustrations and map, real photos), which only the owner and the illustrator can supply.
+
+## The tells (second author's frequency on 120 AI-built pages)
 
 1. Feature cards with an icon on top in a grid of 3 or 4 (63% of landing pages).
 2. One icon set and nothing else, usually Lucide (63%).
