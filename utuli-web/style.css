@@ -12,6 +12,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .m-menu{display:none}
 @media (max-width:760px){
  body{font-size:17px}
+ section:not([aria-label]) [style*="repeat(4"]{grid-template-columns:minmax(0,1fr)!important}
+ h1[style*="60px"],h1[style*="54px"]{font-size:38px!important;line-height:1.1!important}
  header{position:relative}
  section,footer,header nav{padding-left:20px!important;padding-right:20px!important}
  section{padding-top:56px!important;padding-bottom:48px!important}
