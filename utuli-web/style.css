@@ -5,35 +5,43 @@ img{max-width:100%}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #946640;outline-offset:3px}
 .form-status{margin:0;font-weight:600}
 @media (max-width:1100px){
- [style*="repeat(6,minmax(0,1fr))"],[style*="repeat(5,minmax(0,1fr))"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- [style*="repeat(4,minmax(0,1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- [style*="font-size:54px"]{font-size:44px!important}
+ [style*="repeat(6"],[style*="repeat(5"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ [style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ h1[style*="54px"]{font-size:44px!important}
 }
+.m-menu{display:none}
 @media (max-width:760px){
  body{font-size:17px}
+ header{position:relative}
  section,footer,header nav{padding-left:20px!important;padding-right:20px!important}
  section{padding-top:56px!important;padding-bottom:48px!important}
- header nav{gap:12px 20px!important;padding-top:12px!important;padding-bottom:12px!important}
- header nav>div{gap:8px 18px!important;order:3;flex-basis:100%!important}
- [style*="repeat(6,minmax(0,1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- [style*="repeat(3,minmax(0,1fr))"],[style*="repeat(2,minmax(0,1fr))"]{grid-template-columns:1fr!important}
- [style*="repeat(4,minmax(0,1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- h1,h2,h3,p,li,a{overflow-wrap:anywhere}
- [style*="width:"][style*="px"]:not(img):not(svg){max-width:100%}
- [style*="repeat(5,minmax(0,1fr))"]{grid-template-columns:1fr!important}
- [style*="font-size:54px"]{font-size:34px!important;line-height:1.12!important}
- [style*="font-size:48px"]{font-size:30px!important}
- [style*="font-size:40px"]{font-size:28px!important}
- [style*="font-size:30px;line-height:1.1"]{font-size:24px!important}
- [style*="font-size:26px;line-height:1.3"]{font-size:21px!important}
- [style*="font-size:21px"],[style*="font-size:20px"]{font-size:18px!important}
- [style*="gap:56px"],[style*="gap:48px"]{gap:28px!important}
- [style*="padding:40px"]{padding:24px!important}
- [style*="margin-top:64px"]{margin-top:32px!important}
- a[style*="border-radius:999px"]{text-align:center}
+ section>div,section>ul,section>ol{padding-left:0!important;padding-right:0!important}
+ header nav{gap:12px 16px!important;padding-top:12px!important;padding-bottom:12px!important}
+ header nav>a:first-child{font-size:22px!important}
+ .d-links{display:none!important}
+ .m-menu{display:block;margin-left:auto}
+ .m-menu summary{list-style:none;cursor:pointer;font-weight:700;font-size:16px;border:1.5px solid #293E36;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box}
+ .m-menu summary::-webkit-details-marker{display:none}
+ .m-menu summary::after{content:"\25BE"}
+ .m-menu[open] summary::after{content:"\25B4"}
+ .m-menu .m-list{position:absolute;left:20px;right:20px;margin-top:8px;background:#FFFFFF;border:1px solid #E6D3A8;border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(41,62,54,.18);z-index:20}
+ .m-menu .m-list a{padding:14px 16px;font-size:18px;font-weight:600;border-radius:10px;text-decoration:none}
+ header nav>a:last-child{flex-basis:100%;justify-content:center;text-align:center}
+ [style*="repeat(6"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ [style*="repeat(5"],[style*="repeat(3"],[style*="repeat(2"]{grid-template-columns:1fr!important}
+ [style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ h1,h2,h3,p,li{overflow-wrap:break-word}
+ h1[style*="54px"]{font-size:34px!important;line-height:1.12!important}
+ h2[style*="48px"]{font-size:30px!important}
+ h2[style*="40px"]{font-size:28px!important}
+ strong[style*="30px"]{font-size:24px!important}
+ p[style*="26px"]{font-size:21px!important}
+ p[style*="21px"],p[style*="20px"]{font-size:18px!important}
+ [style*="56px"],[style*="48px"]{gap:28px!important}
+ div[style*="40px"]{padding:24px!important}
+ a[style*="999px"]{text-align:center}
  form button{width:100%;align-self:stretch!important}
  *{min-width:0}
  img,svg,table{max-width:100%}
- [style*="flex:1 1 4"],[style*="flex:1 1 5"],[style*="flex:1 1 6"]{flex-basis:100%!important}
+ [style*="1 1 4"],[style*="1 1 5"],[style*="1 1 6"]{flex-basis:100%!important}
 }
-
